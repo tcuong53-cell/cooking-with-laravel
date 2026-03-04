@@ -27,7 +27,7 @@ const submit = () => {
     <div class="p-8 md:p-12 lg:p-16 flex items-center justify-center min-h-screen">
       <div class="w-full sm:w-3/4 max-w-md">
         <div class="text-center mb-8">
-          <a class="text-3xl text-[#eb4a36] font-bold tracking-tight" href="/">Kocina</a>
+          <a class="text-3xl text-[#eb4a36] font-title tracking-tight no-underline" href="/">{{ $page.props.appName }}</a>
         </div>
         <div class="text-center mb-10">
           <h1 class="text-3xl font-bold tracking-tight text-gray-900">{{ $t("auth.register") }}</h1>
@@ -83,7 +83,9 @@ const submit = () => {
 
         <form class="space-y-6" @submit.prevent="submit">
           <div>
-            <label class="block text-sm text-center font-medium text-gray-700 mb-2" for="name">{{ $t("auth.name") }}</label>
+            <label class="block text-sm text-center font-medium text-gray-700 mb-2" for="name">{{
+              $t("auth.name")
+            }}</label>
             <input
               id="name"
               v-model="form.name"
@@ -95,7 +97,9 @@ const submit = () => {
             />
           </div>
           <div>
-            <label class="block text-sm text-center font-medium text-gray-700 mb-2" for="email">{{ $t("auth.email") }}</label>
+            <label class="block text-sm text-center font-medium text-gray-700 mb-2" for="email">{{
+              $t("auth.email")
+            }}</label>
             <input
               id="email"
               v-model="form.email"
@@ -106,7 +110,9 @@ const submit = () => {
             />
           </div>
           <div>
-            <label class="block text-sm text-center font-medium text-gray-700 mb-2" for="password">{{ $t("auth.password") }}</label>
+            <label class="block text-sm text-center font-medium text-gray-700 mb-2" for="password">{{
+              $t("auth.password")
+            }}</label>
             <input
               id="password"
               v-model="form.password"
