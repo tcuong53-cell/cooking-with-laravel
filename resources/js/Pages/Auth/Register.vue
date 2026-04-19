@@ -27,7 +27,9 @@ const submit = () => {
     <div class="p-8 md:p-12 lg:p-16 flex items-center justify-center min-h-screen">
       <div class="w-full sm:w-3/4 max-w-md">
         <div class="text-center mb-8">
-          <a class="text-3xl text-[#eb4a36] font-title tracking-tight no-underline" href="/">{{ $page.props.appName }}</a>
+          <a class="text-3xl text-[#eb4a36] font-title tracking-tight no-underline" href="/">
+            {{ $page.props.appName }}
+          </a>
         </div>
         <div class="text-center mb-10">
           <h1 class="text-3xl font-bold tracking-tight text-gray-900">{{ $t("auth.register") }}</h1>
@@ -137,7 +139,7 @@ const submit = () => {
           </div>
           <div>
             <button
-              class="w-full bg-[#eb4a36] text-white py-4 px-8 rounded-full font-bold hover:bg-black transition-colors duration-300 disabled:opacity-50"
+              class="w-full bg-[#eb4a36] text-white py-4 px-8 rounded-full font-bold hover:bg-[#e9351f] hover:scale-110 active:scale-100 transition-all duration-300 disabled:opacity-50 focus:outline-none focus:outline-2 focus:outline-offset-4 focus:outline-[#eb4a36]"
               :disabled="form.processing"
             >
               {{ $t("auth.register") }}
@@ -146,8 +148,7 @@ const submit = () => {
           <div class="text-center">
             <p class="text-sm text-gray-600">
               {{ $t("auth.agree_terms") }}
-              <a class="text-[#eb4a36] hover:underline" href="#">{{ $t("auth.terms") }}</a
-              >.
+              <a class="text-[#eb4a36] hover:underline" href="#">{{ $t("auth.terms") }}</a>.
             </p>
           </div>
         </form>
@@ -166,7 +167,7 @@ const submit = () => {
           <div>
             <Link
               :href="route(`login.${attrs.locale}`)"
-              class="inline-block bg-[#eb4a36] text-white py-4 px-12 rounded-full font-bold hover:bg-white hover:text-black transition-colors duration-300"
+              class="inline-block bg-[#eb4a36] text-white py-4 px-12 rounded-full font-bold hover:bg-[#e9351f] no-underline hover:text-white hover:scale-110 active:scale-100 transition-all duration-300 focus:outline-none focus:outline-2 focus:outline-offset-4 focus:outline-[#eb4a36]"
             >
               {{ $t("auth.login.title") }}
             </Link>
