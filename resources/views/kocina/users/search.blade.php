@@ -3,7 +3,7 @@
 <x-kocina.layout>
     <div class="container page">
         <div class="search">
-            <x-kocina.search-bar class="search-bar" :search-key="$searchKey" />
+            <x-kocina.search-bar class="search-bar" :search-key="$searchKey" :action="route('users.search.' . app()->getLocale(), $user->public_url)" />
 
             <h1 class="search-title">{{ __('recipes.search.title') }}</h1>
 
