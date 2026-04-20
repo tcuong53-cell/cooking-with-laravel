@@ -4,28 +4,16 @@
       <div class="hero hero-plates-mirrored">
         <div class="hero-overlay"></div>
         <h1 class="hero-title">
-          @if(app()->getLocale() === 'nl')
-            Saved Flavors van {{ $user->name }}
-          @else
-            Saved Flavors by {{ $user->name }}
-          @endif
+          {{ __('recipes.user.hero_title', ['name' => $user->name]) }}
         </h1>
         <p class="hero-text">
-          @if(app()->getLocale() === 'nl')
-            Ontdek de heerlijke recepten van {{ $user->name }}
-          @else
-            Discover the delicious recipes by {{ $user->name }}
-          @endif
+          {{ __('recipes.user.hero_text', ['name' => $user->name]) }}
         </p>
       </div>
 
       <div class="recipes-grid">
         <h2 class="recipes-title">
-          @if(app()->getLocale() === 'nl')
-            Recepten van {{ $user->name }}
-          @else
-            Recipes by {{ $user->name }}
-          @endif
+          {{ __('recipes.user.recipes_title', ['name' => $user->name]) }}
         </h2>
 
         <x-kocina.search-bar class="recipes-search" />
@@ -44,20 +32,12 @@
       <div class="hero hero-plates-mirrored">
         <div class="hero-overlay"></div>
         <h1 class="hero-title">
-          @if(app()->getLocale() === 'nl')
-            Saved Flavours van {{ $user->name }}
-          @else
-            Saved Flavours by {{ $user->name }}
-          @endif
+          {{ __('recipes.user.no_recipes_hero_title', ['name' => $user->name]) }}
         </h1>
       </div>
 
       <p>
-        @if(app()->getLocale() === 'nl')
-          {{ __('recipes.no_recipes') }}
-        @else
-          {{ __('recipes.no_recipes') }}
-        @endif
+        {{ __('recipes.no_recipes') }}
       </p>
     @endif
   </div>

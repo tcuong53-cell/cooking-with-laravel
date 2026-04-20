@@ -97,4 +97,10 @@ return [
         'updated' => 'Het recept is succesvol gewijzigd! 🧑‍🍳',
         'deleted' => 'Het recept "<i>:title</i>" is succesvol verwijderd! 🧑‍🍳',
     ],
+    'user' => [
+        'hero_title' => 'Saved Flavors van :name',
+        'hero_text' => 'Ontdek de heerlijke recepten van :name',
+        'recipes_title' => 'Recepten van :name',
+        'no_recipes_hero_title' => 'Saved Flavors van :name',
+    ],
 ];
