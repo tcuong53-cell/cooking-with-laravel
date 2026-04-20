@@ -17,7 +17,7 @@
 
       <div class="recipes-grid">
         @foreach ($recipes->items() as $recipe)
-          <x-kocina.recipe-card :recipe="$recipe" />
+          <x-kocina.recipe-card :recipe="$recipe" :show_author="true" />
         @endforeach
       </div>
 

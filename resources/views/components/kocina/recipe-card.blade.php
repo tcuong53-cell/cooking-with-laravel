@@ -1,6 +1,7 @@
 @props([
   "recipe",
   "title_tag" => "h3",
+  "show_author" => false,
 ])
 
 <div class="recipe-card">
@@ -22,6 +23,12 @@
     {{-- @formatter:off --}}
     <{{ $title_tag }} class="recipe-card-title" lang="{{ $recipe["locale"] ?? "nl" }}">{{ $recipe["title"] }}</{{ $title_tag }}>
     {{-- @formatter:on --}}
+
+    <div class="recipe-card-meta">
+      @if ($show_author && ! empty($recipe["author"]))
+        <span>{{ __('recipes.user_suffix', ['author' => $recipe["author"]]) }}</span>
+      @endif
+    </div>
   </a>
 
   @auth

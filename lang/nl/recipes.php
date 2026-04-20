@@ -6,6 +6,7 @@ return [
         'hero_title' => 'Ontdek mijn favoriete gerechten',
         'hero_text' => 'Mijn culinaire schatkamer, waar smaak en passie samenkomen! Hier vind je een zorgvuldig samengestelde collectie van mijn meest geliefde recepten, stuk voor stuk pareltjes die ik met veel plezier met je deel.',
     ],
+    'user_suffix' => 'van :author',
     'card_image_alt' => 'Een foto van \':title\'',
     'no_recipes' => 'Er zijn nog geen recepten toegevoegd.',
     'add_first' => 'Voeg je eerste recept toe',

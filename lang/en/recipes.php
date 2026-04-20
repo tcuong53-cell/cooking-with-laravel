@@ -6,6 +6,7 @@ return [
         'hero_title' => 'Discover my favorite dishes',
         'hero_text' => 'My culinary treasure trove, where flavor and passion come together! Here you will find a carefully curated collection of my most beloved recipes, each one a gem that I share with great pleasure.',
     ],
+    'user_suffix' => 'by :author',
     'card_image_alt' => 'A picture of \':title\'',
     'no_recipes' => 'No recipes have been added yet.',
     'add_first' => 'Add your first recipe',

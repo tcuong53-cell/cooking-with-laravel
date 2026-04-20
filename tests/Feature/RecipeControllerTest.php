@@ -91,10 +91,26 @@ class RecipeControllerTest extends TestCase
             'instructions' => '[]',
         ]);
 
-        $response = $this->get(route('home')); // Assuming home is index
+        $response = $this->get(route('home'));
 
         $response->assertStatus(200);
         $response->assertSee('My Recipe');
+    }
+
+    public function test_recipe_index_page_shows_recipe_author_when_enabled_on_card()
+    {
+        $user = User::factory()->create([
+            'name' => 'Jane Cook',
+        ]);
+
+        Recipe::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertStatus(200);
+        $response->assertSee(__('users.public_url_suffix').' Jane Cook');
     }
 
     public function test_edit_recipe_page_loads_for_authenticated_user()
