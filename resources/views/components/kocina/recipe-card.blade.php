@@ -24,11 +24,11 @@
     <{{ $title_tag }} class="recipe-card-title" lang="{{ $recipe["locale"] ?? "nl" }}">{{ $recipe["title"] }}</{{ $title_tag }}>
     {{-- @formatter:on --}}
 
-    <div class="recipe-card-meta">
-      @if ($show_author && ! empty($recipe["author"]))
-        <span>{{ __('recipes.user_suffix', ['author' => $recipe["author"]]) }}</span>
-      @endif
-    </div>
+    @if ($show_author && ! empty($recipe["author"]))
+      <div class="recipe-card-meta">
+        {{ __('recipes.user_suffix', ['author' => $recipe["author"]]) }}
+      </div>
+    @endif
   </a>
 
   @auth
