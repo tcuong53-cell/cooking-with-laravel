@@ -103,4 +103,10 @@ return [
         'updated' => 'The recipe was successfully updated! 🧑‍🍳',
         'deleted' => 'The recipe "<i>:title</i>" was successfully deleted! 🧑‍🍳',
     ],
+    'user' => [
+        'hero_title' => 'Saved Flavors by :name',
+        'hero_text' => 'Discover the delicious recipes by :name',
+        'recipes_title' => 'Recipes by :name',
+        'no_recipes_hero_title' => 'Saved Flavors by :name',
+    ],
 ];
