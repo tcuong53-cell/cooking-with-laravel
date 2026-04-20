@@ -1,3 +1,5 @@
+<p>Hi {{ auth()->user()->name }}!</p>
+
 <ul {{ $attributes }}>
     <x-kocina.nav-list-item label="{{ __('nav.edit_profile') }}" :route="route('users.edit.' . app()->getLocale(), auth()->user())"/>
     <x-kocina.nav-list-item label="{{ __('nav.settings') }}" :route="route('users.settings.edit.' . app()->getLocale())"/>
