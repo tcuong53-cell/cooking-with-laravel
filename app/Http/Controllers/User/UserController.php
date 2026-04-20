@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Models\Recipe;
 use App\Models\User;
 use App\Notifications\UserCreated;
 use Illuminate\Http\RedirectResponse;
@@ -115,6 +116,54 @@ class UserController extends Controller
         return redirect()->route('users.edit.'.app()->getLocale(), $user->id)->with('success', __('users.flash.updated', [
             'name' => $user->name,
         ]));
+    }
+
+    /**
+     * Display the specified user's recipes.
+     */
+    public function recipes(Request $request, string $public_url): \Illuminate\View\View
+    {
+        $user = User::where('public_url', $public_url)->firstOrFail();
+
+        $routeName = $request->route()->getName();
+        $locale = $routeName === 'users.recipes.nl' ? 'nl' : 'en';
+
+        // Set the app locale for this request
+        app()->setLocale($locale);
+
+        $query = Recipe::query()
+            ->with(['translations', 'media'])
+            ->where('user_id', $user->id);
+
+        // Apply visibility filtering
+        if (! auth()->check() || auth()->id() !== $user->id) {
+            // Non-authenticated users or different users can only see public recipes
+            $query->where('visibility', 'public');
+        }
+        // If authenticated as the user, show all recipes (no additional filtering needed)
+
+        $recipes = $query
+            ->whereHas('author')
+            ->orderBy('created_at', 'desc')
+            ->paginate(12)
+            ->through(function ($recipe) {
+                $translation = $recipe->primaryTranslation();
+
+                return [
+                    'id' => $recipe->id,
+                    'title' => $translation?->title ?? 'Untitled',
+                    'public_id' => $recipe->public_id,
+                    'slug' => $recipe->getSlugForLocale($translation?->locale),
+                    'locale' => $translation?->locale ?? config('app.fallback_locale'),
+                    'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
+                    'no_index' => $recipe->no_index,
+                ];
+            });
+
+        return view('kocina.users.recipes', [
+            'user' => $user,
+            'recipes' => $recipes,
+        ]);
     }
 
     /**
