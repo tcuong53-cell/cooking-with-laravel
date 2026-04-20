@@ -91,6 +91,12 @@ return [
         'subtitle_all' => 'tussen de :count recepten in onze database',
         'no_results' => 'Geen recepten gevonden met ":query". Probeer een andere zoekterm or :browse_link.',
         'browse' => 'blader door al onze recepten',
+        'user' => [
+            'subtitle_single' => 'Is dit je nieuwe favoriet van :name met ":query"?',
+            'subtitle_multiple' => 'tussen de :count recepten van :name met ":query"',
+            'subtitle_all' => 'tussen de :count recepten van :name',
+            'no_results' => 'Geen recepten gevonden van :name met ":query". Probeer een andere zoekterm of :browse_link.',
+        ],
     ],
     'not_found' => [
         'title' => 'Helaas, dit recept bestaat (nog) niet!',

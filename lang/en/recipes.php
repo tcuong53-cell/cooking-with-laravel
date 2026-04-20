@@ -90,6 +90,12 @@ return [
         'subtitle_all' => 'among the :count recipes in our database',
         'no_results' => 'No recipes found with ":query". Try a different search term or :browse_link.',
         'browse' => 'browse through all our recipes',
+        'user' => [
+            'subtitle_single' => 'Is this your new favorite by :name with ":query"?',
+            'subtitle_multiple' => 'among the :count recipes by :name with ":query"',
+            'subtitle_all' => 'among the :count recipes by :name',
+            'no_results' => 'No recipes found by :name with ":query". Try a different search term or :browse_link.',
+        ],
     ],
     'not_found' => [
         'title' => 'Unfortunately, this recipe does not exist (yet)!',
