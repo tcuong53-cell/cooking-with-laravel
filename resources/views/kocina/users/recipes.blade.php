@@ -1,16 +1,21 @@
 <x-kocina.layout>
   <div class="container recipes-page">
-    @if ($recipes->total() > 0)
       <div class="hero hero-plates-mirrored">
         <div class="hero-overlay"></div>
         <h1 class="hero-title">
-          {{ __('recipes.user.hero_title', ['name' => $user->name]) }}
+          @if ($recipes->total() > 0)
+            {{ __('recipes.user.hero_title', ['name' => $user->name]) }}
+          @else
+            {{ __('recipes.user.no_recipes_hero_title', ['name' => $user->name]) }}
+          @endif
         </h1>
-        <p class="hero-text">
-          {{ __('recipes.user.hero_text', ['name' => $user->name]) }}
-        </p>
+        @if ($recipes->total() > 0)
+          <p class="hero-text">
+            {{ __('recipes.user.hero_text', ['name' => $user->name]) }}
+          </p>
+        @endif
       </div>
-
+    @if ($recipes->total() > 0)
       <div class="recipes-grid">
         <h2 class="recipes-title">
           {{ __('recipes.user.recipes_title', ['name' => $user->name]) }}
@@ -29,13 +34,6 @@
         <x-kocina.pagination :paginator="$recipes" />
       @endif
     @else
-      <div class="hero hero-plates-mirrored">
-        <div class="hero-overlay"></div>
-        <h1 class="hero-title">
-          {{ __('recipes.user.no_recipes_hero_title', ['name' => $user->name]) }}
-        </h1>
-      </div>
-
       <p>
         {{ __('recipes.no_recipes') }}
       </p>
