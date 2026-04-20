@@ -24,7 +24,7 @@ class UserRecipesTest extends TestCase
         $response = $this->actingAs($user)->get("/by/{$user->public_url}");
 
         $response->assertStatus(200);
-        $response->assertSee('Saved Flavours by '.$user->name);
+        $response->assertSee('Saved Flavors by '.$user->name);
         // Should show all recipes for the owner
         $this->assertEquals(3, $user->recipes()->count());
     }
@@ -42,7 +42,7 @@ class UserRecipesTest extends TestCase
         $response = $this->actingAs($viewer)->get("/by/{$owner->public_url}");
 
         $response->assertStatus(200);
-        $response->assertSee('Saved Flavours by '.$owner->name);
+        $response->assertSee('Saved Flavors by '.$owner->name);
         // Should show only public recipes
     }
 
@@ -58,7 +58,7 @@ class UserRecipesTest extends TestCase
         $response = $this->get("/by/{$user->public_url}");
 
         $response->assertStatus(200);
-        $response->assertSee('Saved Flavours by '.$user->name);
+        $response->assertSee('Saved Flavors by '.$user->name);
         // Should show only public recipes
     }
 
@@ -78,6 +78,6 @@ class UserRecipesTest extends TestCase
         $response = $this->get("/van/{$user->public_url}");
 
         $response->assertStatus(200);
-        $response->assertSee('Saved Flavours van '.$user->name);
+        $response->assertSee('Saved Flavors van '.$user->name);
     }
 }

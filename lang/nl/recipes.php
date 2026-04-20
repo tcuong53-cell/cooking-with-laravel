@@ -6,6 +6,7 @@ return [
         'hero_title' => 'Ontdek mijn favoriete gerechten',
         'hero_text' => 'Mijn culinaire schatkamer, waar smaak en passie samenkomen! Hier vind je een zorgvuldig samengestelde collectie van mijn meest geliefde recepten, stuk voor stuk pareltjes die ik met veel plezier met je deel.',
     ],
+    'user_suffix' => 'van :author',
     'card_image_alt' => 'Een foto van \':title\'',
     'no_recipes' => 'Er zijn nog geen recepten toegevoegd.',
     'add_first' => 'Voeg je eerste recept toe',
@@ -91,6 +92,12 @@ return [
         'subtitle_all' => 'tussen de :count recepten in onze database',
         'no_results' => 'Geen recepten gevonden met ":query". Probeer een andere zoekterm or :browse_link.',
         'browse' => 'blader door al onze recepten',
+        'user' => [
+            'subtitle_single' => 'Is dit je nieuwe favoriet van :name met ":query"?',
+            'subtitle_multiple' => 'tussen de :count recepten van :name met ":query"',
+            'subtitle_all' => 'tussen de :count recepten van :name',
+            'no_results' => 'Geen recepten gevonden van :name met ":query". Probeer een andere zoekterm of :browse_link.',
+        ],
     ],
     'not_found' => [
         'title' => 'Helaas, dit recept bestaat (nog) niet!',

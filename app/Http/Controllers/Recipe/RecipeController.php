@@ -35,7 +35,7 @@ class RecipeController extends Controller
     {
         return view('kocina.recipes.index', [
             'recipes' => Recipe::query()
-                ->with(['translations', 'media'])
+                ->with(['author', 'translations', 'media'])
                 ->whereHas('author')
                 ->orderBy('created_at', 'desc')
                 ->paginate(12)
@@ -49,6 +49,7 @@ class RecipeController extends Controller
                         'slug' => $recipe->getSlugForLocale($translation?->locale),
                         'locale' => $translation?->locale ?? config('app.fallback_locale'),
                         'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
+                        'author' => $recipe->author->name,
                         'no_index' => $recipe->no_index,
                     ];
                 }),

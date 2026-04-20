@@ -74,6 +74,13 @@ Route::get('/by/{public_url}', [UserController::class, 'recipes'])
     ->where('public_url', '[a-z0-9-]+')
     ->name('users.recipes.en');
 
+Route::get('/van/{public_url}/zoeken', [UserController::class, 'search'])
+    ->where('public_url', '[a-z0-9-]+')
+    ->name('users.search.nl');
+Route::get('/by/{public_url}/search', [UserController::class, 'search'])
+    ->where('public_url', '[a-z0-9-]+')
+    ->name('users.search.en');
+
 Route::get('/over-mij', function () {
     return view('kocina.about-me');
 })->name('about-me.nl');

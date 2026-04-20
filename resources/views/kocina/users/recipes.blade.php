@@ -21,7 +21,7 @@
           {{ __('recipes.user.recipes_title', ['name' => $user->name]) }}
         </h2>
 
-        <x-kocina.search-bar class="recipes-search" />
+        <x-kocina.search-bar class="recipes-search" :action="route('users.search.' . app()->getLocale(), $user->public_url)" />
       </div>
 
       <div class="recipes-grid">

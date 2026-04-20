@@ -13,7 +13,9 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 use Inertia\Inertia;
+use ProtoneMedia\LaravelCrossEloquentSearch\Search;
 
 class UserController extends Controller
 {
@@ -163,6 +165,62 @@ class UserController extends Controller
         return view('kocina.users.recipes', [
             'user' => $user,
             'recipes' => $recipes,
+        ]);
+    }
+
+    /**
+     * Search the specified user's recipes.
+     */
+    public function search(Request $request, string $public_url): View
+    {
+        $user = User::where('public_url', $public_url)->firstOrFail();
+
+        $routeName = $request->route()->getName();
+        $locale = $routeName === 'users.search.nl' ? 'nl' : 'en';
+
+        // Set the app locale for this request
+        app()->setLocale($locale);
+
+        $searchKey = $request->get('q', '');
+
+        $query = Recipe::with('author', 'media', 'tags', 'translations')
+            ->whereHas('author')
+            ->where('user_id', $user->id);
+
+        // Apply visibility filtering
+        if (! auth()->check() || auth()->id() !== $user->id) {
+            // Non-authenticated users or different users can only see public recipes
+            $query->where('visibility', 'public');
+        }
+        // If authenticated as the user, show all recipes (no additional filtering needed)
+
+        $recipes = Search::new()
+            ->add(
+                $query,
+                ['translations.title', 'translations.ingredients', 'translations.instructions', 'tags.name']
+            )
+            ->paginate(12)
+            ->beginWithWildcard()
+            ->search(strtolower($searchKey))
+            ->withQueryString()
+            ->through(function ($recipe) {
+                $translation = $recipe->primaryTranslation();
+
+                return [
+                    'id' => $recipe->id,
+                    'public_id' => $recipe->public_id,
+                    'title' => $translation?->title ?? 'Untitled',
+                    'slug' => $recipe->getSlugForLocale($translation->locale),
+                    'locale' => $translation?->locale ?? config('app.fallback_locale'),
+                    'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
+                    'no_index' => $recipe->no_index,
+                ];
+            });
+
+        return view('kocina.users.search', [
+            'user' => $user,
+            'recipes' => $recipes,
+            'searchKey' => $searchKey,
         ]);
     }
 

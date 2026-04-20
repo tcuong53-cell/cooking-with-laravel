@@ -24,7 +24,7 @@
             @if ($recipes->total() > 0)
                 <div class="recipes-grid">
                     @foreach ($recipes->items() as $recipe)
-                        <x-kocina.recipe-card :recipe="$recipe" title_tag="h2" />
+                        <x-kocina.recipe-card :recipe="$recipe" title_tag="h2" :show_author="true" />
                     @endforeach
                 </div>
             @endif

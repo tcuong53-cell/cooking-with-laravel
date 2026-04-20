@@ -36,6 +36,7 @@ class SearchController extends Controller
                     'slug' => $recipe->getSlugForLocale($translation->locale),
                     'locale' => $translation?->locale ?? config('app.fallback_locale'),
                     'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
+                    'author' => $recipe->author->name,
                     'no_index' => $recipe->no_index,
                 ];
             });
