@@ -44,6 +44,7 @@ class RecipeController extends Controller
 
                     return [
                         'id' => $recipe->id,
+                        'user_id' => $recipe->user_id,
                         'title' => $translation?->title ?? 'Untitled',
                         'public_id' => $recipe->public_id,
                         'slug' => $recipe->getSlugForLocale($translation?->locale),
@@ -231,6 +232,10 @@ class RecipeController extends Controller
      */
     public function edit(Recipe $recipe)
     {
+        if (auth()->id() !== $recipe->user_id) {
+            abort(Response::HTTP_FORBIDDEN);
+        }
+
         $recipe->load('translations', 'tags');
         $translation = $recipe->primaryTranslation();
 

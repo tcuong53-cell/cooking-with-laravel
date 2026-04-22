@@ -32,8 +32,10 @@
   </a>
 
   @auth
-    <a href="{{ route('recipes.edit.' . app()->getLocale(), $recipe['id']) }}" class="recipe-card-edit">
-      <x-icon.pen />
-    </a>
+    @if (isset($recipe['user_id']) && auth()->id() === $recipe['user_id'])
+      <a href="{{ route('recipes.edit.' . app()->getLocale(), $recipe['id']) }}" class="recipe-card-edit">
+        <x-icon.pen />
+      </a>
+    @endif
   @endauth
 </div>
