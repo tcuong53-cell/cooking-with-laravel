@@ -52,6 +52,7 @@ class RecipeController extends Controller
                         'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
                         'author' => $recipe->author->name,
                         'no_index' => $recipe->no_index,
+                        'can_update' => auth()->check() ? auth()->user()->can('update', $recipe) : false,
                     ];
                 }),
         ]);
@@ -188,6 +189,7 @@ class RecipeController extends Controller
                 'source_link' => $recipe->source_link,
                 'created_at' => $recipe->created_at,
                 'no_index' => $recipe->no_index,
+                'can_update' => auth()->check() ? auth()->user()->can('update', $recipe) : false,
             ],
             'open_graph' => [
                 'title' => $translation->title,
@@ -406,6 +408,7 @@ class RecipeController extends Controller
                     'slug' => $recipe->getSlugForLocale($result->locale),
                     'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
                     'no_index' => $recipe->no_index,
+                    'can_update' => auth()->check() ? auth()->user()->can('update', $recipe) : false,
                 ];
             }
 
@@ -422,6 +425,7 @@ class RecipeController extends Controller
                 'slug' => $result->getSlugForLocale($translation->locale),
                 'image' => $result->getFirstMediaUrl('recipe_image', 'card'),
                 'no_index' => $result->no_index,
+                'can_update' => auth()->check() ? auth()->user()->can('update', $result) : false,
             ];
         })->filter();
 

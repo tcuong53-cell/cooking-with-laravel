@@ -164,6 +164,7 @@ class UserController extends Controller
                     'locale' => $translation?->locale ?? config('app.fallback_locale'),
                     'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
                     'no_index' => $recipe->no_index,
+                    'can_update' => auth()->check() ? auth()->user()->can('update', $recipe) : false,
                 ];
             });
 
@@ -219,6 +220,7 @@ class UserController extends Controller
                     'locale' => $translation?->locale ?? config('app.fallback_locale'),
                     'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
                     'no_index' => $recipe->no_index,
+                    'can_update' => auth()->check() ? auth()->user()->can('update', $recipe) : false,
                 ];
             });
 

@@ -60,12 +60,14 @@
             {{ __('recipes.show.added_by') }} {{ $recipe['author'] }}
         </div>
 
-        @if ($recipe['user_id'] === auth()->id())
-            <div class="recipe-management">
-                <a href="{{ route('recipes.edit.' . app()->getLocale(), $recipe['id']) }}" class="button button-primary button-small">
-                    {{ __('recipes.show.edit') }}
-                </a>
-            </div>
-        @endif
+        @auth
+            @if (!empty($recipe['can_update']))
+                <div class="recipe-management">
+                    <a href="{{ route('recipes.edit.' . app()->getLocale(), $recipe['id']) }}" class="button button-primary button-small">
+                        {{ __('recipes.show.edit') }}
+                    </a>
+                </div>
+            @endif
+        @endauth
     </div>
 </div>
