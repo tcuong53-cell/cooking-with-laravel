@@ -38,6 +38,7 @@ class SearchController extends Controller
                     'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
                     'author' => $recipe->author->name,
                     'no_index' => $recipe->no_index,
+                    'can_update' => auth()->check() ? auth()->user()->can('update', $recipe) : false,
                 ];
             });
 

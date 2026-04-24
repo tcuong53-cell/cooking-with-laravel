@@ -32,7 +32,7 @@
   </a>
 
   @auth
-    @if (isset($recipe['user_id']) && auth()->id() === $recipe['user_id'])
+    @if (!empty($recipe['can_update']))
       <a href="{{ route('recipes.edit.' . app()->getLocale(), $recipe['id']) }}" class="recipe-card-edit">
         <x-icon.pen />
       </a>
