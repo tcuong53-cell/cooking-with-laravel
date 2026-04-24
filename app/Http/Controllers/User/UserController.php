@@ -26,6 +26,7 @@ class UserController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorize('viewAny', User::class);
         return Inertia::render('Users/Index', [
             'users' => User::query()
                 ->when($request->input('search'), function ($query, $search) {
@@ -49,6 +50,7 @@ class UserController extends Controller
      */
     public function create()
     {
+        $this->authorize('create', User::class);
         return Inertia::render('Users/Create');
     }
 
@@ -59,6 +61,7 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize('create', User::class);
         $attributes = $request->validate([
             'name' => 'required',
             'email' => ['required', 'email', 'unique:users'],
@@ -94,6 +97,7 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
+        $this->authorize('update', $user);
         return Inertia::render('Users/Edit', [
             'id' => $user->id,
             'name' => $user->name,
@@ -108,6 +112,7 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
+        $this->authorize('update', $user);
         $attributes = $request->validate([
             'name' => 'required',
             'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
@@ -229,6 +234,7 @@ class UserController extends Controller
      */
     public function destroy(User $user): RedirectResponse
     {
+        $this->authorize('delete', $user);
         if ($user->id === auth()->id()) {
             return redirect()->route('users.index.'.app()->getLocale())->with('error', __('users.flash.cannot_delete_self'));
         }

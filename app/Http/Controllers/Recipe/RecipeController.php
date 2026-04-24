@@ -232,9 +232,7 @@ class RecipeController extends Controller
      */
     public function edit(Recipe $recipe)
     {
-        if (auth()->id() !== $recipe->user_id) {
-            abort(Response::HTTP_FORBIDDEN);
-        }
+        $this->authorize('update', $recipe);
 
         $recipe->load('translations', 'tags');
         $translation = $recipe->primaryTranslation();
@@ -276,6 +274,8 @@ class RecipeController extends Controller
      */
     public function update(RecipeRequest $request, Recipe $recipe)
     {
+        $this->authorize('update', $recipe);
+
         $attributes = $request->validated();
 
         DB::transaction(function () use ($attributes, $request, $recipe) {
@@ -353,6 +353,8 @@ class RecipeController extends Controller
      */
     public function destroy(Recipe $recipe)
     {
+        $this->authorize('delete', $recipe);
+
         $recipe->load('translations');
         $translation = $recipe->primaryTranslation();
 
