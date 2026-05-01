@@ -113,5 +113,6 @@ return [
         'hero_text' => 'Discover the delicious recipes by :name',
         'recipes_title' => 'Recipes by :name',
         'no_recipes_hero_title' => 'Saved Flavors by :name',
+        'me' => 'me',
     ],
 ];

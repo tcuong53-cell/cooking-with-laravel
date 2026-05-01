@@ -114,5 +114,6 @@ return [
         'hero_text' => 'Ontdek de heerlijke recepten van :name',
         'recipes_title' => 'Recepten van :name',
         'no_recipes_hero_title' => 'Saved Flavors van :name',
+        'me' => 'mij',
     ],
 ];
