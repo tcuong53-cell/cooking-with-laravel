@@ -18,4 +18,5 @@ return [
     'add_recipe_mobile' => 'Add a recipe',
     'user_menu_mobile' => 'User menu',
     'privacy' => 'Privacy',
+    'register' => 'Register',
 ];

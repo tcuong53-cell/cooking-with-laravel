@@ -30,8 +30,8 @@
   flex: 1;
 
   .usp-title {
-    font-family: 'Leckerli One', cursive;
-    font-size: 2rem;
+    font-family: var(--kocina-font-heading);
+    font-size: 1.5rem;
     color: var(--color-primary);
     margin-bottom: 1rem;
   }
@@ -45,16 +45,14 @@
 
 .usp-visual {
   flex: 1;
-  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  position: relative;
-  min-height: 250px;
-  background-color: var(--color-accent);
-  border-radius: 1rem;
-  padding: 2rem;
   overflow: hidden;
+
+  img {
+    border-radius: 2rem;
+  }
 
   .usp-icon-wrapper {
     font-size: 4rem;
@@ -131,5 +129,21 @@
         width: 40%;
       }
     }
+  }
+}
+
+.cta-section {
+  display: flex;
+  flex-direction: column;;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-accent);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  border-radius: 0.5rem;
+  gap: 1rem;
+
+  h3, p {
+    margin: 0;
   }
 }
