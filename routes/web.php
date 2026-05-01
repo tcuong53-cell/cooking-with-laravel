@@ -26,6 +26,8 @@ Route::get('/recepten', [RecipeController::class, 'index'])->name('recipes.index
 Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index.en');
 
 Route::middleware(['auth', 'verified'])->group(function () {
+    Route::get('/van/mij', [UserController::class, 'myRecipes'])->name('users.my-recipes.nl');
+    Route::get('/by/me', [UserController::class, 'myRecipes'])->name('users.my-recipes.en');
     Route::get('/recepten/toevoegen', [RecipeController::class, 'create'])->name('recipes.create.nl');
     Route::get('/recipes/create', [RecipeController::class, 'create'])->name('recipes.create.en');
     Route::post('/recepten', [RecipeController::class, 'store'])->name('recipes.store.nl');

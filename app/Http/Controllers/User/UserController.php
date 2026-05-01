@@ -126,15 +126,36 @@ class UserController extends Controller
     }
 
     /**
+     * Display the authenticated user's recipes.
+     */
+    public function myRecipes(Request $request): View
+    {
+        $user = auth()->user();
+
+        $routeName = $request->route()->getName();
+        $locale = str_ends_with($routeName, '.nl') ? 'nl' : 'en';
+
+        return $this->getRecipesView($request, $user, $locale);
+    }
+
+    /**
      * Display the specified user's recipes.
      */
-    public function recipes(Request $request, string $public_url): \Illuminate\View\View
+    public function recipes(Request $request, string $public_url): View
     {
         $user = User::where('public_url', $public_url)->firstOrFail();
 
         $routeName = $request->route()->getName();
-        $locale = $routeName === 'users.recipes.nl' ? 'nl' : 'en';
+        $locale = str_ends_with($routeName, '.nl') ? 'nl' : 'en';
 
+        return $this->getRecipesView($request, $user, $locale);
+    }
+
+    /**
+     * Common method to get the recipes view for a user.
+     */
+    private function getRecipesView(Request $request, User $user, string $locale): View
+    {
         // Set the app locale for this request
         app()->setLocale($locale);
 
