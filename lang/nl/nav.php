@@ -19,4 +19,5 @@ return [
     'user_menu_mobile' => 'Gebruikersmenu',
     'privacy' => 'Privacy',
     'register' => 'Registreren',
+    'my_recipes' => 'Mijn recepten',
 ];

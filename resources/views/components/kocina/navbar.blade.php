@@ -1,7 +1,7 @@
 <div id="navbar" class="navbar" x-data="navbar" x-bind="events" :class="{ 'navbar-search-open' : openSearch }">
     <div class="container navbar-container">
         <div class="navbar-left">
-            <a href="{{ route('home') }}" class="navbar-title">{{ config('app.name') }}</a>
+            <a href="{{ Auth::check() ? route('recipes.index.' . app()->getLocale()) : route('home') }}" class="navbar-title">{{ config('app.name') }}</a>
             <nav class="navbar-menu-list">
                 <x-kocina.nav-list />
             </nav>
@@ -31,6 +31,8 @@
                 @endguest
 
                 @auth
+                    <a href="{{ route('recipes.index.' . app()->getLocale()) }}" class="button button-primary" style="margin-right: 0.5rem;">{{ __('nav.my_recipes') }}</a>
+
                     <button class="navbar-button navbar-user-button" @click="toggleAddRecipeMenu()">
                         <x-icon.plus width="24" height="24" />
                     </button>
@@ -112,6 +114,7 @@
             @endguest
 
             @auth
+                <a href="{{ route('recipes.index.' . app()->getLocale()) }}" class="button button-primary" style="display: inline-block; margin-bottom: 1rem;">{{ __('nav.my_recipes') }}</a>
                 <x-kocina.nav-list-add-recipe />
                 <x-kocina.nav-list-user />
             @endauth
