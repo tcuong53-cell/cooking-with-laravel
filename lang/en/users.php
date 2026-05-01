@@ -42,6 +42,7 @@ return [
         'default_visibility' => 'Default visibility',
         'default_visibility_help' => 'This is the default visibility when you add a new recipe.',
         'save' => 'Save',
+        'public_url_reserved' => 'This word is reserved and cannot be used.',
     ],
     'flash' => [
         'created_warning' => 'User “<i>:name</i>” was successfully added, but we could not send an email with instructions to create a password. The following message was returned: <em>:status</em>',

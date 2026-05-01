@@ -3,8 +3,6 @@
 return [
     'index' => [
         'title' => 'Recepten',
-        'hero_title' => 'Ontdek mijn favoriete gerechten',
-        'hero_text' => 'Mijn culinaire schatkamer, waar smaak en passie samenkomen! Hier vind je een zorgvuldig samengestelde collectie van mijn meest geliefde recepten, stuk voor stuk pareltjes die ik met veel plezier met je deel.',
     ],
     'user_suffix' => 'van :author',
     'card_image_alt' => 'Een foto van \':title\'',
@@ -116,5 +114,6 @@ return [
         'hero_text' => 'Ontdek de heerlijke recepten van :name',
         'recipes_title' => 'Recepten van :name',
         'no_recipes_hero_title' => 'Saved Flavors van :name',
+        'me' => 'mij',
     ],
 ];
