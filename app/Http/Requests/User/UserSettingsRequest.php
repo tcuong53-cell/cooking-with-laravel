@@ -21,6 +21,7 @@ class UserSettingsRequest extends FormRequest
                 'string',
                 'max:50',
                 'alpha_dash',
+                Rule::notIn(['me', 'mij']),
                 Rule::unique('users', 'public_url')->ignore($this->user()->id),
             ],
             'default_language' => [
@@ -31,6 +32,18 @@ class UserSettingsRequest extends FormRequest
                 'required',
                 Rule::in(['private', 'direct_link', 'public']),
             ],
+        ];
+    }
+
+    /**
+     * Get the error messages for the defined validation rules.
+     *
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'public_url.not_in' => __('users.settings.public_url_reserved'),
         ];
     }
 }
