@@ -224,8 +224,10 @@ class UserController extends Controller
         $recipes = Search::new()
             ->add(
                 $query,
-                ['translations.title', 'translations.ingredients', 'translations.instructions', 'tags.name']
+                ['translations.title', 'translations.ingredients', 'translations.instructions', 'tags.name'],
+                'created_at'
             )
+            ->orderByDesc()
             ->paginate(12)
             ->beginWithWildcard()
             ->search(strtolower($searchKey))

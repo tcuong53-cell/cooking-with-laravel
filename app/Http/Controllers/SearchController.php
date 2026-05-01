@@ -20,8 +20,10 @@ class SearchController extends Controller
             ->add(
                 Recipe::with('author', 'media', 'tags', 'translations')
                     ->whereHas('author'),
-                ['translations.title', 'translations.ingredients', 'translations.instructions', 'tags.name']
+                ['translations.title', 'translations.ingredients', 'translations.instructions', 'tags.name'],
+                'created_at'
             )
+            ->orderByDesc()
             ->paginate(12)
             ->beginWithWildcard()
             ->search(strtolower($searchKey))
