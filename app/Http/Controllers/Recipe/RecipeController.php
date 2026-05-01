@@ -163,9 +163,13 @@ class RecipeController extends Controller
 
         $this->setJsonLdData($recipe, $translation);
 
-        $alternateUrls = $recipe->getAlternateUrls();
-        $canonicalUrl = route_recipe_show($recipe->public_id, $canonicalSlug, $translation->locale);
+        $canonicalUrl = localized_canonical_url(route_recipe_show($recipe->public_id, $canonicalSlug, $translation->locale), $translation->locale);
         $ogLocale = $this->formatOpenGraphLocale($translation->locale);
+
+        $alternateUrls = [];
+        foreach ($recipe->getAlternateUrls() as $loc => $url) {
+            $alternateUrls[$loc] = localized_canonical_url($url, $loc);
+        }
 
         return view('kocina.recipes.show', [
             'recipe' => [
