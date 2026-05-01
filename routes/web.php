@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\Controller;
+use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Recipe\ImportController;
 use App\Http\Controllers\Recipe\RecipeController;
 use App\Http\Controllers\SearchController;
@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/', [Controller::class, 'index'])->name('home');
+Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::get('/recepten', [RecipeController::class, 'index'])->name('recipes.index.nl');
 Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index.en');
