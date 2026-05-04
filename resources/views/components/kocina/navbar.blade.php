@@ -27,7 +27,7 @@
                 @endguest
 
                 @auth
-                    <a href="{{ route('users.my-recipes.' . app()->getLocale()) }}" class="button button-primary" style="margin-right: 0.5rem;">{{ __('nav.my_recipes') }}</a>
+                    <a href="{{ route('users.my-recipes.' . app()->getLocale()) }}" class="button button-primary">{{ __('nav.my_recipes') }}</a>
 
                     <button class="navbar-button navbar-user-button" @click="toggleAddRecipeMenu()">
                         <x-icon.plus width="24" height="24" />
