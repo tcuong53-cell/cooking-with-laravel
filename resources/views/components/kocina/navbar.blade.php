@@ -10,10 +10,6 @@
         <div class="navbar-right">
             <x-language-switcher />
             
-            <button class="navbar-button navbar-search-button" @click="toggleSearch()">
-                <x-icon.magnify-glass width="24" height="24" />
-            </button>
-
             <button
                 aria-label="{{ __('nav.expand_menu') }}"
                 class="navbar-button navbar-nav-button"
@@ -66,27 +62,6 @@
                     </nav>
                 @endauth
             </div>
-        </div>
-
-        <div
-            class="navbar-search-bar"
-            x-cloak
-            x-collapse
-            x-show="openSearch"
-            x-transition
-            x-trap="openSearch"
-            @keyup.escape="if(openSearch) openSearch = false"
-        >
-            <x-kocina.search-bar>
-                <button
-                    type="button"
-                    class="navbar-search-bar-close-button"
-                    @click="openSearch = false"
-                >
-                    <span class="sr-only">{{ __('search.close') }}</span>
-                    <x-icon.cross width="24" height="24" />
-                </button>
-            </x-kocina.search-bar>
         </div>
     </div>
 
