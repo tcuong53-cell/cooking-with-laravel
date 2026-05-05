@@ -62,7 +62,39 @@
 
 @media (--kocina-media-breakpoint-m-min) {
   .hero-title,
-  .hero-text {
+  .hero-text,
+  .hero-import {
     width: 60%;
   }
+}
+
+.hero-import {
+  position: relative;
+  margin-top: 1.5rem;
+}
+
+.hero-import-form {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 100%;
+}
+
+.hero-import-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-gray-light);
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(235, 74, 54, 0.2);
+  }
+}
+
+.hero-import-btn {
+  white-space: nowrap;
 }

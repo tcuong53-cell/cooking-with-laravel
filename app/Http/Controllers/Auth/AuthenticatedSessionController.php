@@ -41,7 +41,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->intended();
         }
 
-        return Inertia::location(RouteServiceProvider::HOME);
+        return Inertia::location(route('home'));
     }
 
     /**
@@ -57,6 +57,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return Inertia::location(RouteServiceProvider::HOME);
+        return Inertia::location(route('home'));
     }
 }

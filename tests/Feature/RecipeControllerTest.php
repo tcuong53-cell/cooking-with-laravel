@@ -91,10 +91,26 @@ class RecipeControllerTest extends TestCase
             'instructions' => '[]',
         ]);
 
-        $response = $this->get(route('home')); // Assuming home is index
+        $response = $this->get(route('home'));
 
         $response->assertStatus(200);
         $response->assertSee('My Recipe');
+    }
+
+    public function test_recipe_index_page_shows_recipe_author_when_enabled_on_card()
+    {
+        $user = User::factory()->create([
+            'name' => 'Jane Cook',
+        ]);
+
+        Recipe::factory()->create([
+            'user_id' => $user->id,
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertStatus(200);
+        $response->assertSee(__('users.public_url_suffix').' Jane Cook');
     }
 
     public function test_edit_recipe_page_loads_for_authenticated_user()
@@ -136,6 +152,65 @@ class RecipeControllerTest extends TestCase
         $response = $this->get(route('recipes.edit.nl', $recipe));
 
         $response->assertRedirect(route('login.nl'));
+    }
+
+    public function test_edit_recipe_page_returns_forbidden_for_non_owner()
+    {
+        $owner = User::factory()->create();
+        $otherUser = User::factory()->create();
+        $recipe = Recipe::factory()->create([
+            'user_id' => $owner->id,
+        ]);
+
+        $response = $this->actingAs($otherUser)
+            ->get(route('recipes.edit.en', $recipe));
+
+        $response->assertForbidden();
+    }
+
+    public function test_recipe_card_hides_edit_link_for_non_owner()
+    {
+        $owner = User::factory()->create();
+        $otherUser = User::factory()->create();
+        $recipe = Recipe::factory()->create([
+            'user_id' => $owner->id,
+        ]);
+
+        $recipe->translations()->create([
+            'locale' => 'en',
+            'title' => 'Owner Recipe',
+            'slug' => 'owner-recipe',
+            'ingredients' => '[]',
+            'instructions' => '[]',
+        ]);
+
+        $response = $this->actingAs($otherUser)->get(route('home'));
+
+        $response->assertOk();
+        $response->assertDontSee(route('recipes.edit.en', $recipe));
+    }
+
+    public function test_recipe_card_shows_edit_link_for_owner()
+    {
+        $owner = User::factory()->create();
+        $recipe = Recipe::factory()->create([
+            'user_id' => $owner->id,
+        ]);
+
+        if ($recipe->translations()->where('locale', 'nl')->doesntExist()) {
+            $recipe->translations()->create([
+                'locale' => 'nl',
+                'title' => 'Owner Recipe',
+                'slug' => 'owner-recipe',
+                'ingredients' => '[]',
+                'instructions' => '[]',
+            ]);
+        }
+
+        $response = $this->actingAs($owner)->get(route('home'));
+
+        $response->assertOk();
+        $response->assertSee(route('recipes.edit.nl', $recipe));
     }
 
     public function test_recipe_can_be_created_with_visibility_private()

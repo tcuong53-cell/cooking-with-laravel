@@ -19,4 +19,6 @@ return [
     'add_recipe_mobile' => 'Voeg een recept toe',
     'user_menu_mobile' => 'Gebruikersmenu',
     'privacy' => 'Privacy',
+    'register' => 'Registreren',
+    'my_recipes' => 'Mijn recepten',
 ];

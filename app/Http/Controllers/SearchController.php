@@ -20,8 +20,10 @@ class SearchController extends Controller
             ->add(
                 Recipe::with('author', 'media', 'tags', 'translations')
                     ->whereHas('author'),
-                ['translations.title', 'translations.ingredients', 'translations.instructions', 'tags.name']
+                ['translations.title', 'translations.ingredients', 'translations.instructions', 'tags.name'],
+                'created_at'
             )
+            ->orderByDesc()
             ->paginate(12)
             ->beginWithWildcard()
             ->search(strtolower($searchKey))
@@ -36,7 +38,9 @@ class SearchController extends Controller
                     'slug' => $recipe->getSlugForLocale($translation->locale),
                     'locale' => $translation?->locale ?? config('app.fallback_locale'),
                     'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
+                    'author' => $recipe->author->name,
                     'no_index' => $recipe->no_index,
+                    'can_update' => auth()->check() ? auth()->user()->can('update', $recipe) : false,
                 ];
             });
 

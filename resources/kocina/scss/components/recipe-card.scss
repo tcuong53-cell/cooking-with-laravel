@@ -72,6 +72,12 @@
   }
 }
 
+.recipe-card-meta {
+  text-align: right;
+  color: var(--color-gray);
+  font-size: 0.75rem;
+}
+
 .recipe-card-edit {
   position: absolute;
   top: 0.5rem;
@@ -90,7 +96,7 @@
   }
 
   &:hover {
-    transform: scale(1.2) rotate(365deg);
+    transform: scale(1.2) rotate(15deg);
 
     svg {
       fill: var(--color-primary);

@@ -1,6 +1,7 @@
 @props([
   "recipe",
   "title_tag" => "h3",
+  "show_author" => false,
 ])
 
 <div class="recipe-card">
@@ -22,11 +23,19 @@
     {{-- @formatter:off --}}
     <{{ $title_tag }} class="recipe-card-title" lang="{{ $recipe["locale"] ?? "nl" }}">{{ $recipe["title"] }}</{{ $title_tag }}>
     {{-- @formatter:on --}}
+
+    @if ($show_author && ! empty($recipe["author"]))
+      <div class="recipe-card-meta">
+        {{ __('recipes.user_suffix', ['author' => $recipe["author"]]) }}
+      </div>
+    @endif
   </a>
 
   @auth
-    <a href="{{ route('recipes.edit.' . app()->getLocale(), $recipe['id']) }}" class="recipe-card-edit">
-      <x-icon.pen />
-    </a>
+    @if (!empty($recipe['can_update']))
+      <a href="{{ route('recipes.edit.' . app()->getLocale(), $recipe['id']) }}" class="recipe-card-edit">
+        <x-icon.pen />
+      </a>
+    @endif
   @endauth
 </div>
