@@ -33,7 +33,7 @@ a {
   text-decoration: none;
 }
 
-a:hover {
+a:not(.button):hover {
   color: #000;
   text-decoration: none;
 }
