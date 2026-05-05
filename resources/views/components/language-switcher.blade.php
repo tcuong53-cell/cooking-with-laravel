@@ -26,19 +26,17 @@
          <ul>
              <template x-for="locale in availableLocales" :key="locale">
                 <li>
-                    <form :action="'{{ route('locale.update') }}'" method="POST">
-                        @csrf
-                        <input type="hidden" name="locale" x-bind:value="locale">
-                        <button type="submit" class="navbar-language-menu-item" :class="locale === '{{ app()->getLocale() }}' && 'navbar-language-menu-item-active'">
-                            <template x-if="locale === 'en'">
-                                <x-icon.flag-gb width="20" height="20" />
-                            </template>
-                            <template x-if="locale === 'nl'">
-                                <x-icon.flag-nl width="20" height="20" />
-                            </template>
-                            <span x-text="localeNames[locale]"></span>
-                        </button>
-                    </form>
+                    <a :href="locale === 'nl' ? '{{ switch_locale_route('nl') }}' : '{{ switch_locale_route('en') }}'"
+                       class="navbar-language-menu-item"
+                       :class="locale === '{{ app()->getLocale() }}' && 'navbar-language-menu-item-active'">
+                        <template x-if="locale === 'en'">
+                            <x-icon.flag-gb width="20" height="20" />
+                        </template>
+                        <template x-if="locale === 'nl'">
+                            <x-icon.flag-nl width="20" height="20" />
+                        </template>
+                        <span x-text="localeNames[locale]"></span>
+                    </a>
                 </li>
             </template>
         </ul>

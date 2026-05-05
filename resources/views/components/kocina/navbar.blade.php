@@ -1,7 +1,7 @@
 <div id="navbar" class="navbar" x-data="navbar" x-bind="events" :class="{ 'navbar-search-open' : openSearch }">
     <div class="container navbar-container">
         <div class="navbar-left">
-            <a href="{{ route('home') }}" class="navbar-title">{{ config('app.name') }}</a>
+            <a href="{{ Auth::check() ? route('users.my-recipes.' . app()->getLocale()) : route('home') }}" class="navbar-title">{{ config('app.name') }}</a>
             <nav class="navbar-menu-list">
                 <x-kocina.nav-list />
             </nav>
@@ -10,10 +10,6 @@
         <div class="navbar-right">
             <x-language-switcher />
             
-            <button class="navbar-button navbar-search-button" @click="toggleSearch()">
-                <x-icon.magnify-glass width="24" height="24" />
-            </button>
-
             <button
                 aria-label="{{ __('nav.expand_menu') }}"
                 class="navbar-button navbar-nav-button"
@@ -32,6 +28,8 @@
                 @endguest
 
                 @auth
+                    <a href="{{ route('users.my-recipes.' . app()->getLocale()) }}" class="button button-primary">{{ __('nav.my_recipes') }}</a>
+
                     <button class="navbar-button navbar-user-button" @click="toggleAddRecipeMenu()">
                         <x-icon.plus width="24" height="24" />
                     </button>
@@ -66,27 +64,6 @@
                 @endauth
             </div>
         </div>
-
-        <div
-            class="navbar-search-bar"
-            x-cloak
-            x-collapse
-            x-show="openSearch"
-            x-transition
-            x-trap="openSearch"
-            @keyup.escape="if(openSearch) openSearch = false"
-        >
-            <x-kocina.search-bar>
-                <button
-                    type="button"
-                    class="navbar-search-bar-close-button"
-                    @click="openSearch = false"
-                >
-                    <span class="sr-only">{{ __('search.close') }}</span>
-                    <x-icon.cross width="24" height="24" />
-                </button>
-            </x-kocina.search-bar>
-        </div>
     </div>
 
     <div
@@ -113,6 +90,7 @@
             @endguest
 
             @auth
+                <a href="{{ route('users.my-recipes.' . app()->getLocale()) }}" class="button button-primary" style="display: inline-block; margin-bottom: 1rem;">{{ __('nav.my_recipes') }}</a>
                 <x-kocina.nav-list-add-recipe />
                 <x-kocina.nav-list-user />
             @endauth

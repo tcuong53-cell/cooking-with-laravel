@@ -42,6 +42,7 @@ return [
         'default_visibility' => 'Standaard zichtbaarheid',
         'default_visibility_help' => 'Dit is de standaard zichtbaarheid wanneer je een nieuw recept toevoegt.',
         'save' => 'Opslaan',
+        'public_url_reserved' => 'Dit woord is gereserveerd en kan niet gebruikt worden.',
     ],
     'flash' => [
         'created_warning' => 'De gebruiker “<i>:name</i>” is succesvol toegevoegd, maar er kon geen email gestuurd worden met instructies om een wachtwoord aan te maken. De volgende melding is terug gegeven: <em>:status</em>',
