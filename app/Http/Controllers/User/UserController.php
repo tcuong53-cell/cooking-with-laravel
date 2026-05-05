@@ -255,11 +255,6 @@ class UserController extends Controller
     }
 
     /**
-<<<<<<< HEAD
-     * Display the specified user's recipes.
-     */
-    public function recipes(Request $request, string $public_url): \Illuminate\View\View
-=======
      * Display the authenticated user's recipes.
      */
     public function myRecipes(Request $request): View
@@ -276,15 +271,10 @@ class UserController extends Controller
      * Display the specified user's recipes.
      */
     public function recipes(Request $request, string $public_url): View
->>>>>>> main
     {
         $user = User::where('public_url', $public_url)->firstOrFail();
 
         $routeName = $request->route()->getName();
-<<<<<<< HEAD
-        $locale = $routeName === 'users.recipes.nl' ? 'nl' : 'en';
-
-=======
         $locale = str_ends_with($routeName, '.nl') ? 'nl' : 'en';
 
         return $this->getRecipesView($request, $user, $locale);
@@ -295,7 +285,6 @@ class UserController extends Controller
      */
     private function getRecipesView(Request $request, User $user, string $locale): View
     {
->>>>>>> main
         // Set the app locale for this request
         app()->setLocale($locale);
 
@@ -325,10 +314,7 @@ class UserController extends Controller
                     'locale' => $translation?->locale ?? config('app.fallback_locale'),
                     'image' => $recipe->getFirstMediaUrl('recipe_image', 'card'),
                     'no_index' => $recipe->no_index,
-<<<<<<< HEAD
-=======
                     'can_update' => auth()->check() ? auth()->user()->can('update', $recipe) : false,
->>>>>>> main
                 ];
             });
 
@@ -339,8 +325,6 @@ class UserController extends Controller
     }
 
     /**
-<<<<<<< HEAD
-=======
      * Search the specified user's recipes.
      */
     public function search(Request $request, string $public_url): View
@@ -400,7 +384,6 @@ class UserController extends Controller
     }
 
     /**
->>>>>>> main
      * Remove the specified resource from storage.
      */
     public function destroy(User $user): RedirectResponse
