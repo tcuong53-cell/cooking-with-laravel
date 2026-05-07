@@ -30,6 +30,7 @@ class User extends Authenticatable
         'public_url',
         'default_language',
         'default_visibility',
+        'is_admin',
     ];
 
     /**

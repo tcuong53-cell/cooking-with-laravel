@@ -7,6 +7,7 @@ return [
         'search' => 'Search...',
         'no_users_found' => 'No user found with :search in the name.',
         'edit' => 'Edit user',
+        'settings' => 'User settings',
         'delete' => 'Delete user',
         'confirm_delete' => 'Are you sure you want to delete this user?',
     ],
@@ -35,6 +36,7 @@ return [
     ],
     'settings' => [
         'title' => 'Settings',
+        'title_for_user' => 'Settings for :name',
         'public_url' => 'Public URL',
         'public_url_help' => 'This is the URL where your public recipes will be available:',
         'public_url_suffix' => 'by',

@@ -140,6 +140,12 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'en|nl']], functio
 
             Route::delete('/gebruikers/{user}', [UserController::class, 'destroy'])->name('users.destroy.nl');
             Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy.en');
+
+            Route::get('/gebruikers/{user}/instellingen', [UserSettingsController::class, 'edit'])->name('users.settings.for-user.edit.nl');
+            Route::get('/users/{user}/settings', [UserSettingsController::class, 'edit'])->name('users.settings.for-user.edit.en');
+
+            Route::patch('/gebruikers/{user}/instellingen', [UserSettingsController::class, 'update'])->name('users.settings.for-user.update.nl');
+            Route::patch('/users/{user}/settings', [UserSettingsController::class, 'update'])->name('users.settings.for-user.update.en');
         });
     });
 
