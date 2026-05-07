@@ -48,6 +48,10 @@ class HandleInertiaRequests extends Middleware
                 'en' => __('app.languages.en'),
                 'nl' => __('app.languages.nl'),
             ],
+            'localeUrls' => [
+                'en' => switch_locale_route('en'),
+                'nl' => switch_locale_route('nl'),
+            ],
             'ziggy' => function () use ($request) {
                 return array_merge((new Ziggy)->toArray(), [
                     'location' => $request->url(),
