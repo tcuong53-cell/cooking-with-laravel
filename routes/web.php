@@ -112,11 +112,11 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'en|nl']], functio
         Route::patch('/gebruikers/instellingen', [UserSettingsController::class, 'update'])->name('users.settings.update.nl');
         Route::patch('/users/settings', [UserSettingsController::class, 'update'])->name('users.settings.update.en');
 
-        Route::get('/gebruikers/bewerken', [UserController::class, 'editProfile'])->name('users.profile.edit.nl');
-        Route::get('/users/edit', [UserController::class, 'editProfile'])->name('users.profile.edit.en');
+        Route::get('/gebruikers/bewerken', [UserController::class, 'edit'])->name('users.profile.edit.nl');
+        Route::get('/users/edit', [UserController::class, 'edit'])->name('users.profile.edit.en');
 
-        Route::patch('/gebruikers/bewerken', [UserController::class, 'updateProfile'])->name('users.profile.update.nl');
-        Route::patch('/users/edit', [UserController::class, 'updateProfile'])->name('users.profile.update.en');
+        Route::patch('/gebruikers/bewerken', [UserController::class, 'update'])->name('users.profile.update.nl');
+        Route::patch('/users/edit', [UserController::class, 'update'])->name('users.profile.update.en');
 
         Route::middleware(['admin'])->group(function () {
             Route::get('/gebruikers', [UserController::class, 'index'])->name('users.index.nl');
