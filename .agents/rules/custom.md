@@ -18,6 +18,10 @@ Here are some example commands you can use:
 ./vendor/bin/sail artisan
 ```
 
+### Skip
+
+Never run `./vendor/bin/sail npm run build`. There is a watcher active that keeps track of changes. The watcher breaks when you execute `./vendor/bin/sail npm run build`, so don't.
+
 ## Code comments
 
 Never include comments in the code unless absolutely necessary. If you feel like you need to add a comment, consider if the code can be refactored to be more readable instead. Take the example below. These comments do not add anything. The color might change and then the comment must change too. So skip comments like these.
