@@ -275,6 +275,7 @@ const toggleNav = (nav) => {
                     </DropdownLink>
 
                     <DropdownLink
+                      v-if="$page.props.auth.user.is_admin"
                       :href="route(`users.index.${$page.props.locale}`)"
                       :active="route().current(`users.index.${$page.props.locale}`)"
                     >
@@ -550,6 +551,7 @@ const toggleNav = (nav) => {
               </ResponsiveNavLink>
 
               <ResponsiveNavLink
+                v-if="$page.props.auth.user.is_admin"
                 :href="route(`users.index.${$page.props.locale}`)"
                 :active="route().current(`users.index.${$page.props.locale}`)"
               >
