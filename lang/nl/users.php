@@ -24,6 +24,7 @@ return [
         'save' => 'Opslaan',
         'delete' => 'Verwijderen',
         'confirm_delete' => 'Weet je zeker dat je deze gebruiker wilt verwijderen?',
+        'back_to_index' => 'Terug naar gebruikersoverzicht',
     ],
     'password' => [
         'title' => 'Wijzig je wachtwoord',

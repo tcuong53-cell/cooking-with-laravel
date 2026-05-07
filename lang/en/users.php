@@ -24,6 +24,7 @@ return [
         'save' => 'Save',
         'delete' => 'Delete',
         'confirm_delete' => 'Are you sure you want to delete this user?',
+        'back_to_index' => 'Back to users overview',
     ],
     'password' => [
         'title' => 'Change your password',
