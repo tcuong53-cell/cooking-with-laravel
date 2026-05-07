@@ -62,6 +62,13 @@ const copyToClipboard = async () => {
   <DefaultLayout>
     <template #header>
       {{ title }}
+      <a
+        v-if="attrs.auth.user.is_admin"
+        :href="route(`users.index.${attrs.locale}`)"
+        class="ml-4 text-sm"
+      >
+        {{ $t("users.edit.back_to_index") }}
+      </a>
     </template>
 
     <form class="mx-auto max-w-2xl" @submit.prevent="submit">
