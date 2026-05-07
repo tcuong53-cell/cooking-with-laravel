@@ -20,6 +20,8 @@ const attrs = useAttrs();
 let form = useForm({
   name: props.name,
   email: props.email,
+  password: "",
+  password_confirmation: "",
 });
 
 let submit = () => {
@@ -72,6 +74,32 @@ function confirmDeletion() {
             <Input v-model="form.email" type="email" required class="block w-full" autocomplete="email" />
             <InputError :message="form.errors.email" />
           </div>
+
+          <template v-if="attrs.auth.user.is_admin && !isProfile">
+            <div class="col-span-6 space-y-1 sm:col-span-4">
+              <Label for="password" :value="$t('users.password.new_password')" />
+              <Input
+                id="password"
+                v-model="form.password"
+                type="password"
+                class="block w-full"
+                autocomplete="new-password"
+              />
+              <InputError :message="form.errors.password" />
+            </div>
+
+            <div class="col-span-6 space-y-1 sm:col-span-4">
+              <Label for="password_confirmation" :value="$t('users.password.confirm_password')" />
+              <Input
+                id="password_confirmation"
+                v-model="form.password_confirmation"
+                type="password"
+                class="block w-full"
+                autocomplete="new-password"
+              />
+              <InputError :message="form.errors.password_confirmation" />
+            </div>
+          </template>
         </div>
       </div>
 

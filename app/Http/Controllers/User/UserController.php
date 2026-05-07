@@ -122,7 +122,18 @@ class UserController extends Controller
             $this->authorize('update', $targetUser);
         }
 
-        $targetUser->update($request->validated());
+        $attributes = $request->validated();
+
+        if (! empty($attributes['password'])) {
+            if (! $request->user()->is_admin) {
+                abort(403);
+            }
+            $attributes['password'] = Hash::make($attributes['password']);
+        } else {
+            unset($attributes['password']);
+        }
+
+        $targetUser->update($attributes);
 
         if ($user && $user->exists) {
             return redirect()

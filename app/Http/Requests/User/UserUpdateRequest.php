@@ -5,6 +5,8 @@ namespace App\Http\Requests\User;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
+use Illuminate\Validation\Rules;
+
 class UserUpdateRequest extends FormRequest
 {
     /**
@@ -21,6 +23,7 @@ class UserUpdateRequest extends FormRequest
                 'email',
                 Rule::unique('users', 'email')->ignore($this->route('user')?->id ?? $this->user()->id),
             ],
+            'password' => ['nullable', 'confirmed', Rules\Password::defaults()],
         ];
     }
 }
