@@ -112,6 +112,12 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'en|nl']], functio
         Route::patch('/gebruikers/instellingen', [UserSettingsController::class, 'update'])->name('users.settings.update.nl');
         Route::patch('/users/settings', [UserSettingsController::class, 'update'])->name('users.settings.update.en');
 
+        Route::get('/gebruikers/{user}/bewerken', [UserController::class, 'edit'])->name('users.edit.nl');
+        Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit.en');
+
+        Route::patch('/gebruikers/{user}', [UserController::class, 'update'])->name('users.update.nl');
+        Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.update.en');
+
         Route::middleware(['admin'])->group(function () {
             Route::get('/gebruikers', [UserController::class, 'index'])->name('users.index.nl');
             Route::get('/users', [UserController::class, 'index'])->name('users.index.en');
@@ -125,12 +131,6 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'en|nl']], functio
 
             Route::post('/gebruikers', [UserController::class, 'store'])->name('users.store.nl');
             Route::post('/users', [UserController::class, 'store'])->name('users.store.en');
-
-            Route::get('/gebruikers/{user}/bewerken', [UserController::class, 'edit'])->name('users.edit.nl');
-            Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit.en');
-
-            Route::patch('/gebruikers/{user}', [UserController::class, 'update'])->name('users.update.nl');
-            Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.update.en');
 
             Route::delete('/gebruikers/{user}', [UserController::class, 'destroy'])->name('users.destroy.nl');
             Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy.en');
