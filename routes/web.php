@@ -112,11 +112,11 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'en|nl']], functio
         Route::patch('/gebruikers/instellingen', [UserSettingsController::class, 'update'])->name('users.settings.update.nl');
         Route::patch('/users/settings', [UserSettingsController::class, 'update'])->name('users.settings.update.en');
 
-        Route::get('/gebruikers/{user}/bewerken', [UserController::class, 'edit'])->name('users.edit.nl');
-        Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit.en');
+        Route::get('/gebruikers/bewerken', [UserController::class, 'editProfile'])->name('users.profile.edit.nl');
+        Route::get('/users/edit', [UserController::class, 'editProfile'])->name('users.profile.edit.en');
 
-        Route::patch('/gebruikers/{user}', [UserController::class, 'update'])->name('users.update.nl');
-        Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.update.en');
+        Route::patch('/gebruikers/bewerken', [UserController::class, 'updateProfile'])->name('users.profile.update.nl');
+        Route::patch('/users/edit', [UserController::class, 'updateProfile'])->name('users.profile.update.en');
 
         Route::middleware(['admin'])->group(function () {
             Route::get('/gebruikers', [UserController::class, 'index'])->name('users.index.nl');
@@ -124,6 +124,12 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'en|nl']], functio
 
             Route::get('/gebruikers/toevoegen', [UserController::class, 'create'])->name('users.create.nl');
             Route::get('/users/create', [UserController::class, 'create'])->name('users.create.en');
+
+            Route::get('/gebruikers/{user}/bewerken', [UserController::class, 'edit'])->name('users.edit.nl');
+            Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit.en');
+
+            Route::patch('/gebruikers/{user}', [UserController::class, 'update'])->name('users.update.nl');
+            Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.update.en');
 
             Route::get('/gebruikers/{user}', [UserController::class, 'show'])->name('users.show.nl');
             // For now, let's stick with user for show as well

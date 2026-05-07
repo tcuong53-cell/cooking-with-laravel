@@ -126,6 +126,42 @@ class UserController extends Controller
     }
 
     /**
+     * Show the form for editing the authenticated user's profile.
+     *
+     * @return \Inertia\Response
+     */
+    public function editProfile()
+    {
+        $user = auth()->user();
+        return Inertia::render('Users/Edit', [
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'isProfile' => true,
+        ]);
+    }
+
+    /**
+     * Update the authenticated user's profile.
+     *
+     * @return \Illuminate\Http\RedirectResponse
+     */
+    public function updateProfile(Request $request)
+    {
+        $user = auth()->user();
+        $attributes = $request->validate([
+            'name' => 'required',
+            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
+        ]);
+
+        $user->update($attributes);
+
+        return redirect()->route('users.profile.edit.'.app()->getLocale())->with('success', __('users.flash.updated', [
+            'name' => $user->name,
+        ]));
+    }
+
+    /**
      * Display the authenticated user's recipes.
      */
     public function myRecipes(Request $request): View

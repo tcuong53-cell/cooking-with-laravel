@@ -254,8 +254,8 @@ const toggleNav = (nav) => {
 
                   <template #content>
                     <DropdownLink
-                      :href="route(`users.edit.${$page.props.locale}`, $page.props.auth.user.id)"
-                      :active="route().current(`users.edit.${$page.props.locale}`, { id: $page.props.auth.user.id })"
+                      :href="route(`users.profile.edit.${$page.props.locale}`)"
+                      :active="route().current(`users.profile.edit.${$page.props.locale}`)"
                     >
                       {{ $t("nav.edit_profile") }}
                     </DropdownLink>
@@ -530,8 +530,8 @@ const toggleNav = (nav) => {
 
             <div class="space-y-1 border-t border-gray-200 py-1">
               <ResponsiveNavLink
-                :href="route(`users.edit.${$page.props.locale}`, $page.props.auth.user.id)"
-                :active="route().current(`users.edit.${$page.props.locale}`, { id: $page.props.auth.user.id })"
+                :href="route(`users.profile.edit.${$page.props.locale}`)"
+                :active="route().current(`users.profile.edit.${$page.props.locale}`)"
               >
                 {{ $t("nav.edit_profile") }}
               </ResponsiveNavLink>

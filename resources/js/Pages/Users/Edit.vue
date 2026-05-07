@@ -12,6 +12,7 @@ let props = defineProps({
   id: String,
   name: String,
   email: String,
+  isProfile: Boolean,
 });
 
 const attrs = useAttrs();
@@ -22,7 +23,11 @@ let form = useForm({
 });
 
 let submit = () => {
-  form.patch(route(`users.update.${attrs.locale}`, props.id));
+  if (props.isProfile) {
+    form.patch(route(`users.profile.update.${attrs.locale}`));
+  } else {
+    form.patch(route(`users.update.${attrs.locale}`, props.id));
+  }
 };
 
 const title = computed(() =>
@@ -75,7 +80,13 @@ function confirmDeletion() {
       >
         <Button class="text-xs" type="submit" :disabled="form.processing">{{ $t("users.edit.save") }}</Button>
 
-        <Button class="text-xs" button-style="danger" :disabled="form.processing" @click="confirmDeletion()">
+        <Button
+          v-if="!isProfile"
+          class="text-xs"
+          button-style="danger"
+          :disabled="form.processing"
+          @click="confirmDeletion()"
+        >
           {{ $t("users.edit.delete") }}
         </Button>
       </div>
