@@ -1,11 +1,16 @@
-<div class="navbar-language-group" x-data="{
-    openLangDropdown: false,
-    availableLocales: ['en', 'nl'],
-    localeNames: {
-        'en': '{{ __('app.languages.en') }}',
-        'nl': '{{ __('app.languages.nl') }}'
+<div 
+    {{ $attributes->merge([
+        'class' => 'navbar-language-group'
+    ]) }}
+    x-data="{
+        openLangDropdown: false,
+        availableLocales: ['en', 'nl'],
+        localeNames: {
+            'en': '{{ __('app.languages.en') }}',
+            'nl': '{{ __('app.languages.nl') }}'
     }
-}">
+    }"
+>
     <button 
         class="navbar-button"
         :aria-label="'{{ __('app.languages.switch_language') }}'"

@@ -24,6 +24,7 @@
             <div class="navbar-user-button-group">
                 @guest
                     <a href="{{ route('login.' . app()->getLocale()) }}" class="button button-primary">{{ __('nav.login') }}</a>
+                    <a href="{{ route('register.' . app()->getLocale()) }}" class="button button-primary-outline">{{ __('nav.register') }}</a>
                 @endguest
 
                 @auth
@@ -85,7 +86,10 @@
 
         <div class="navbar-menu-offcanvas-user">
             @guest
-                <a href="{{ route('login.' . app()->getLocale()) }}" class="button button-primary">{{ __('nav.login') }}</a>
+                <ul>
+                    <li><a href="{{ route('login.' . app()->getLocale()) }}" class="button button-primary">{{ __('nav.login') }}</a></li>
+                    <li><a href="{{ route('register.' . app()->getLocale()) }}" class="button button-primary-outline">{{ __('nav.register') }}</a></li>
+                </ul>
             @endguest
 
             @auth
