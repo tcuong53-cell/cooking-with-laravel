@@ -65,8 +65,8 @@ class UserController extends Controller
     {
         $this->authorize('create', User::class);
         $attributes = $request->validate([
-            'name' => 'required',
-            'email' => ['required', 'email', 'unique:users'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users'],
         ]);
 
         $attributes['password'] = Hash::make(Str::random(32));
