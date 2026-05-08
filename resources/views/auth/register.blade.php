@@ -11,10 +11,6 @@
                     <h1 class="text-3xl font-bold tracking-tight text-gray-900">{{ __('auth.register') }}</h1>
                 </div>
 
-                <div class="text-center mb-8">
-                    <p class="text-gray-600">{{ __('auth.register_with_email') }}</p>
-                </div>
-
                 <x-validation-errors class="mb-6" />
 
                 <form class="space-y-6" method="POST" action="{{ url()->current() }}">
@@ -81,12 +77,6 @@
                         >
                             {{ __('auth.register') }}
                         </button>
-                    </div>
-                    <div class="text-center">
-                        <p class="text-sm text-gray-600">
-                            {{ __('auth.agree_terms') }}
-                            <a class="text-[#eb4a36] hover:underline" href="#">{{ __('auth.terms') }}</a>.
-                        </p>
                     </div>
                 </form>
             </div>
