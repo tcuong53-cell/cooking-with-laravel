@@ -59,8 +59,8 @@ class User extends Authenticatable
         static::creating(function (User $user) {
             if (! $user->public_url) {
                 $client = new Client;
-                $alphabet = '0123456789abcdefghijklmnopqrstuvwxyz';
-                $suffix = $client->formattedId($alphabet, 10);
+                $alphabet = '0123456789';
+                $suffix = $client->formattedId($alphabet, 6);
 
                 $name = Str::slug($user->name);
                 $name = Str::limit($name, 39, '');

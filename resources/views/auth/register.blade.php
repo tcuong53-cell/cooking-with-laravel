@@ -87,7 +87,7 @@
                 style="background-image: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1453&q=80');"
             >
                 <div class="p-8 md:p-12 text-center">
-                    <h2 class="text-4xl font-bold mb-6 tracking-tight">{{ __('auth.welcome_back') }}</h2>
+                    <h2 class="text-4xl text-white font-bold mb-6 tracking-tight">{{ __('auth.welcome_back') }}</h2>
                     <p class="text-lg mb-10 text-gray-100 max-w-sm mx-auto">{{ __('auth.already_registered_text') }}</p>
                     <div>
                         <a
