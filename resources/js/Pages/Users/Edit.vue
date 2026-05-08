@@ -25,10 +25,14 @@ let form = useForm({
 });
 
 let submit = () => {
+  const options = {
+    onSuccess: () => form.reset("password", "password_confirmation"),
+  };
+
   if (props.isProfile) {
-    form.patch(route(`users.profile.update.${attrs.locale}`));
+    form.patch(route(`users.profile.update.${attrs.locale}`), options);
   } else {
-    form.patch(route(`users.update.${attrs.locale}`, props.id));
+    form.patch(route(`users.update.${attrs.locale}`, props.id), options);
   }
 };
 
