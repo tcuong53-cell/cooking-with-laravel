@@ -6,6 +6,7 @@ use App\Services\RecipeParsing\Contracts\RecipeParserInterface;
 use App\Services\RecipeParsing\Data\ParsedRecipeData;
 use App\Services\RecipeParsing\Data\ParserResult;
 use App\Services\RecipeParsing\Exceptions\ApiKeyMissingException;
+use App\Services\RecipeParsing\Exceptions\FirecrawlQuotaExceededException;
 use App\Services\RecipeParsing\Exceptions\RecipeParsingException;
 use Illuminate\Http\Client\Factory as HttpFactory;
 use Illuminate\Support\Facades\Auth;
@@ -73,6 +74,14 @@ class FirecrawlRecipeParserService implements RecipeParserInterface
             if ($result['success']) {
                 return $this->processSuccessfulResponse($result['data'], $result['requestDuration'], $startTime, $url);
             } else {
+                if ($this->isQuotaExceeded($result)) {
+                    throw new FirecrawlQuotaExceededException(
+                        message: 'Firecrawl credits exhausted: '.$result['failureReason'],
+                        url: $url,
+                        parser: $this->getName()
+                    );
+                }
+
                 throw new RecipeParsingException(
                     message: 'Firecrawl scraping failed: '.$result['failureReason'],
                     url: $url,
@@ -117,6 +126,25 @@ class FirecrawlRecipeParserService implements RecipeParserInterface
     public function getIdentifier(): string
     {
         return 'firecrawl';
+    }
+
+    private function isQuotaExceeded(array $result): bool
+    {
+        $statusCode = $result['response']->status();
+        $failureReason = $result['failureReason'] ?? '';
+        $quotaKeywords = ['quota', 'insufficient credit', 'payment required', 'billing', '402'];
+
+        if ($statusCode === 402) {
+            return true;
+        }
+
+        foreach ($quotaKeywords as $keyword) {
+            if (stripos($failureReason, $keyword) !== false) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private function getRecipeSchema(): array

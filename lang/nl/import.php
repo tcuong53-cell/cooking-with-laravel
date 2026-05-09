@@ -31,5 +31,6 @@ return [
     'errors' => [
         'no_recipe_found' => 'Helaas, het is niet gelukt om een recept te vinden op deze pagina. Je kan een andere methode proberen. Als dat niet werkt, dan moet je het recept handmatig invoeren.',
         'url_required' => 'URL-parameter is verplicht',
+        'firecrawl_quota_exceeded' => 'Firecrawl credits zijn op. Recepten kunnen niet worden geïmporteerd via Firecrawl totdat de credits zijn bijgevuld. Probeer het later opnieuw of neem contact op met support als het probleem aanhoudt.',
     ],
 ];
