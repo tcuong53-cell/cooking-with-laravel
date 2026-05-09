@@ -35,7 +35,7 @@ return [
     'terms' => 'terms',
     'welcome_back' => 'Welcome Back',
     'already_registered_text' => 'Already signed up, enter your details and start cooking your first meal today',
-    'registration_successful' => 'Thanks for signing up! We have sent you a verification email. You can start using the application after you have verified your email address.',
+    'registration_successful' => 'Thanks for signing up! We have sent you a verification email. You can get started as soon as you have verified your email address.',
 
     'forgot_password' => [
         'title' => 'Forgot Password',

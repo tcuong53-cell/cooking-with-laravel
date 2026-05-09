@@ -35,7 +35,7 @@ return [
     'terms' => 'voorwaarden',
     'welcome_back' => 'Welkom terug',
     'already_registered_text' => 'Ben je al geregistreerd? Log dan in en begin vandaag nog met het koken van je eerste maaltijd.',
-    'registration_successful' => 'Bedankt voor je registratie! We hebben je een verificatie-e-mail gestuurd. Je kunt de applicatie gaan gebruiken nadat je je e-mailadres hebt geverifieerd.',
+    'registration_successful' => 'Bedankt voor je registratie! We hebben je een verificatie-e-mail gestuurd. Je kan aan de slag zodra je je e-mailadres hebt geverifieerd.',
 
     'forgot_password' => [
         'title' => 'Wachtwoord vergeten',
