@@ -31,7 +31,7 @@ class RegistrationEmailLocalizationTest extends TestCase
             $mail = $notification->toMail($user);
             $this->assertEquals('Verifieer je e-mailadres', $mail->subject);
             $this->assertStringContainsString('Klik op de knop hieronder om je e-mailadres te verifiëren.', $mail->introLines[0]);
-            $this->assertStringContainsString('Als je geen account hebt aangemaakt, is geen verdere actie vereist.', $mail->introLines[1]);
+            $this->assertStringContainsString('Als je geen account hebt aangemaakt, is geen verdere actie vereist.', $mail->outroLines[0]);
             $this->assertEquals('Verifieer je e-mailadres', $mail->actionText);
 
             return true;
@@ -57,7 +57,7 @@ class RegistrationEmailLocalizationTest extends TestCase
             $mail = $notification->toMail($user);
             $this->assertEquals('Verify Email Address', $mail->subject);
             $this->assertStringContainsString('Please click the button below to verify your email address.', $mail->introLines[0]);
-            $this->assertStringContainsString('If you did not create an account, no further action is required.', $mail->introLines[1]);
+            $this->assertStringContainsString('If you did not create an account, no further action is required.', $mail->outroLines[0]);
             $this->assertEquals('Verify Email Address', $mail->actionText);
 
             return true;

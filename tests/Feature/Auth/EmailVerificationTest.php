@@ -20,7 +20,7 @@ class EmailVerificationTest extends TestCase
             'email_verified_at' => null,
         ]);
 
-        $response = $this->actingAs($user)->get('/email-verification');
+        $response = $this->actingAs($user)->get('/en/email-verification');
 
         $response->assertStatus(200);
     }
@@ -36,7 +36,7 @@ class EmailVerificationTest extends TestCase
         $verificationUrl = URL::temporarySignedRoute(
             'verification.verify.en',
             now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1($user->email)]
+            ['id' => $user->id, 'hash' => sha1($user->email), 'locale' => 'en']
         );
 
         $response = $this->actingAs($user)->get($verificationUrl);
@@ -55,7 +55,7 @@ class EmailVerificationTest extends TestCase
         $verificationUrl = URL::temporarySignedRoute(
             'verification.verify.en',
             now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1('wrong-email')]
+            ['id' => $user->id, 'hash' => sha1('wrong-email'), 'locale' => 'en']
         );
 
         $this->actingAs($user)->get($verificationUrl);

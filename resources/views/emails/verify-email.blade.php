@@ -1,14 +1,14 @@
 @component('mail::message')
-# {{ __('Verify Email Address') }}
+# {{ __('auth.emails.verify_email.subject') }}
 
-{{ __('Please click the button below to verify your email address.') }}
+{{ __('auth.emails.verify_email.line_1') }}
 
 @component('mail::button', ['url' => $actionUrl ?? $url])
-{{ $actionText ?? __('Verify Email Address') }}
+{{ $actionText ?? __('auth.emails.verify_email.action') }}
 @endcomponent
 
-{{ __('If you did not create an account, no further action is required.') }}
+{{ __('auth.emails.verify_email.line_2') }}
 
-{{ __('Thanks,') }}<br>
+{{ __('auth.emails.general.thanks') }}<br>
 {{ config('app.name') }}
 @endcomponent
