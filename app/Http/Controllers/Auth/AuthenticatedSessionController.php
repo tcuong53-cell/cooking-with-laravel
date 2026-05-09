@@ -15,14 +15,11 @@ class AuthenticatedSessionController extends Controller
     /**
      * Display the login view.
      *
-     * @return \Inertia\Response
+     * @return \Illuminate\View\View
      */
     public function create()
     {
-        return Inertia::render('Auth/Login', [
-            'canResetPassword' => Route::has('password.request.'.app()->getLocale()),
-            'status' => session('status'),
-        ]);
+        return view('auth.login');
     }
 
     /**

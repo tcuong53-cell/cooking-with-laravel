@@ -90,7 +90,7 @@
         <div class="hidden md:flex p-8 lg:p-12 items-center justify-center text-white">
             <div
                 class="bg-cover bg-no-repeat bg-center bg-black/40 bg-blend-overlay rounded-3xl w-full h-full max-h-[700px] flex items-center justify-center overflow-hidden"
-                style="background-image: url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1453&q=80');"
+                style="background-image: url('{{ Vite::asset('resources/kocina/img/photo-1490645935967-10de6ba17061.avif') }}');"
             >
                 <div class="p-8 md:p-12 text-center">
                     <h2 class="text-4xl text-white font-bold mb-6 tracking-tight">{{ __('auth.welcome_back') }}</h2>
