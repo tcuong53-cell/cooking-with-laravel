@@ -14,7 +14,7 @@ module.exports = {
         extend: {
             fontFamily: {
                 sans: ['Nunito', ...defaultTheme.fontFamily.sans],
-                sans: ['Montserrat', ...defaultTheme.fontFamily.sans],
+                sansNew: ['Montserrat', ...defaultTheme.fontFamily.sans],
                 title: ['Leckerli One', ...defaultTheme.fontFamily.sans],
             },
             minWidth: {
