@@ -26,7 +26,8 @@ class RegistrationTest extends TestCase
             'password_confirmation' => 'password',
         ]);
 
-        $this->assertAuthenticated();
-        $response->assertRedirect(route('home', ['locale' => 'en']));
+        $this->assertGuest();
+        $response->assertRedirect('/en/register');
+        $response->assertSessionHas('status', __('auth.registration_successful'));
     }
 }

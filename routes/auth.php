@@ -44,6 +44,13 @@ Route::middleware('guest')->group(function () {
         ->name('password.update.nl');
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.update.en');
+
+    Route::get('email-verifieren/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify.nl');
+    Route::get('email-verification/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify.en');
 });
 
 Route::middleware('auth')->group(function () {
@@ -52,12 +59,6 @@ Route::middleware('auth')->group(function () {
     Route::get('email-verification', [EmailVerificationPromptController::class, '__invoke'])
         ->name('verification.notice.en');
 
-    Route::get('email-verifieren/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
-        ->middleware(['signed', 'throttle:6,1'])
-        ->name('verification.verify.nl');
-    Route::get('email-verification/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
-        ->middleware(['signed', 'throttle:6,1'])
-        ->name('verification.verify.en');
 
     Route::post('email-verificatie-melding', [EmailVerificationNotificationController::class, 'store'])
         ->middleware('throttle:6,1')
