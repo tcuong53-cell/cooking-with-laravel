@@ -7,6 +7,7 @@ return [
         'search' => 'Zoeken...',
         'no_users_found' => 'Geen gebruiker gevonden met :search in de naam.',
         'edit' => 'Gebruiker bewerken',
+        'settings' => 'Gebruikersinstellingen',
         'delete' => 'Gebruiker verwijderen',
         'confirm_delete' => 'Weet je zeker dat je deze gebruiker wilt verwijderen?',
     ],
@@ -24,6 +25,7 @@ return [
         'save' => 'Opslaan',
         'delete' => 'Verwijderen',
         'confirm_delete' => 'Weet je zeker dat je deze gebruiker wilt verwijderen?',
+        'back_to_index' => 'Terug naar gebruikersoverzicht',
     ],
     'password' => [
         'title' => 'Wijzig je wachtwoord',
@@ -34,6 +36,7 @@ return [
     ],
     'settings' => [
         'title' => 'Instellingen',
+        'title_for_user' => 'Instellingen voor :name',
         'public_url' => 'Publieke URL',
         'public_url_help' => 'Dit is de URL waar je publieke recepten beschikbaar zijn:',
         'public_url_suffix' => 'van',

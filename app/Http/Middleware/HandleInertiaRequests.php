@@ -33,6 +33,7 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request)
     {
         return array_merge(parent::share($request), [
+            'appName' => config('app.name'),
             'auth' => [
                 'user' => $request->user(),
             ],
@@ -46,6 +47,10 @@ class HandleInertiaRequests extends Middleware
             'localeNames' => [
                 'en' => __('app.languages.en'),
                 'nl' => __('app.languages.nl'),
+            ],
+            'localeUrls' => [
+                'en' => switch_locale_route('en'),
+                'nl' => switch_locale_route('nl'),
             ],
             'ziggy' => function () use ($request) {
                 return array_merge((new Ziggy)->toArray(), [

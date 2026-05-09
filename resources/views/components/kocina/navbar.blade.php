@@ -10,10 +10,6 @@
         <div class="navbar-right">
             <x-language-switcher />
             
-            <button class="navbar-button navbar-search-button" @click="toggleSearch()">
-                <x-icon.magnify-glass width="24" height="24" />
-            </button>
-
             <button
                 aria-label="{{ __('nav.expand_menu') }}"
                 class="navbar-button navbar-nav-button"
@@ -28,10 +24,11 @@
             <div class="navbar-user-button-group">
                 @guest
                     <a href="{{ route('login.' . app()->getLocale()) }}" class="button button-primary">{{ __('nav.login') }}</a>
+                    <a href="{{ route('register.' . app()->getLocale()) }}" class="button button-primary-outline">{{ __('nav.register') }}</a>
                 @endguest
 
                 @auth
-                    <a href="{{ route('users.my-recipes.' . app()->getLocale()) }}" class="button button-primary" style="margin-right: 0.5rem;">{{ __('nav.my_recipes') }}</a>
+                    <a href="{{ route('users.my-recipes.' . app()->getLocale()) }}" class="button button-primary">{{ __('nav.my_recipes') }}</a>
 
                     <button class="navbar-button navbar-user-button" @click="toggleAddRecipeMenu()">
                         <x-icon.plus width="24" height="24" />
@@ -67,27 +64,6 @@
                 @endauth
             </div>
         </div>
-
-        <div
-            class="navbar-search-bar"
-            x-cloak
-            x-collapse
-            x-show="openSearch"
-            x-transition
-            x-trap="openSearch"
-            @keyup.escape="if(openSearch) openSearch = false"
-        >
-            <x-kocina.search-bar>
-                <button
-                    type="button"
-                    class="navbar-search-bar-close-button"
-                    @click="openSearch = false"
-                >
-                    <span class="sr-only">{{ __('search.close') }}</span>
-                    <x-icon.cross width="24" height="24" />
-                </button>
-            </x-kocina.search-bar>
-        </div>
     </div>
 
     <div
@@ -110,7 +86,10 @@
 
         <div class="navbar-menu-offcanvas-user">
             @guest
-                <a href="{{ route('login.' . app()->getLocale()) }}" class="button button-primary">{{ __('nav.login') }}</a>
+                <ul>
+                    <li><a href="{{ route('login.' . app()->getLocale()) }}" class="button button-primary">{{ __('nav.login') }}</a></li>
+                    <li><a href="{{ route('register.' . app()->getLocale()) }}" class="button button-primary-outline">{{ __('nav.register') }}</a></li>
+                </ul>
             @endguest
 
             @auth
