@@ -1,5 +1,5 @@
 <script setup>
-import { faEdit, faTrash } from "@fortawesome/free-solid-svg-icons";
+import { faEdit, faTrash, faCog } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import { Head, router } from "@inertiajs/vue3";
 import { useAttrs } from "vue";
@@ -77,6 +77,14 @@ function confirmDeletion(user_id) {
                   :aria-label="$t('users.index.edit')"
                 >
                   <FontAwesomeIcon :icon="faEdit" />
+                </Button>
+ 
+                <Button
+                  :href="route(`users.settings.for-user.edit.${attrs.locale}`, user.id)"
+                  class="text-indigo-600 no-underline hover:text-indigo-900 hover:underline"
+                  :aria-label="$t('users.index.settings')"
+                >
+                  <FontAwesomeIcon :icon="faCog" />
                 </Button>
 
                 <Button
