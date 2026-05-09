@@ -46,8 +46,6 @@ class RegisteredUserController extends Controller
 
         event(new Registered($user));
 
-        Auth::login($user);
-
-        return redirect(route('home', ['locale' => app()->getLocale()]));
+        return redirect(url()->current())->with('status', __('auth.registration_successful'));
     }
 }

@@ -35,6 +35,7 @@ return [
     'terms' => 'terms',
     'welcome_back' => 'Welcome Back',
     'already_registered_text' => 'Already signed up, enter your details and start cooking your first meal today',
+    'registration_successful' => 'Thanks for signing up! We have sent you a verification email. You can get started as soon as you have verified your email address.',
 
     'forgot_password' => [
         'title' => 'Forgot Password',
@@ -51,5 +52,35 @@ return [
         'password' => 'Password',
         'confirm_password' => 'Confirm Password',
         'button' => 'Reset your password',
+    ],
+
+    'emails' => [
+        'verify_email' => [
+            'subject' => 'Verify Email Address',
+            'line_1' => 'Please click the button below to verify your email address.',
+            'action' => 'Verify Email Address',
+            'line_2' => 'If you did not create an account, no further action is required.',
+        ],
+        'reset_password' => [
+            'subject' => 'Reset Password Notification',
+            'line_1' => 'You are receiving this email because we received a password reset request for your account.',
+            'action' => 'Reset Password',
+            'line_2' => 'This password reset link will expire in :count minutes.',
+            'line_3' => 'If you did not request a password reset, no further action is required.',
+        ],
+        'user_created' => [
+            'subject' => 'Your account on :app',
+            'line_1' => 'An account has been created for you on :app. You have to reset your password before you can use your account and start to collect all you favorite recipes.',
+            'action' => 'Reset your password',
+            'line_2' => 'This password reset link will expire in :count minutes.',
+            'line_3' => 'If you did not request an account, no further action is required.',
+        ],
+        'general' => [
+            'hello' => 'Hello!',
+            'regards' => 'Regards,',
+            'thanks' => 'Thanks,',
+            'all_rights_reserved' => 'All rights reserved.',
+            'trouble_clicking' => 'If you\'re having trouble clicking the ":actionText" button, copy and paste the URL below into your web browser:',
+        ],
     ],
 ];

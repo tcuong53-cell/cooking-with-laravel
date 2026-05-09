@@ -35,6 +35,7 @@ return [
     'terms' => 'voorwaarden',
     'welcome_back' => 'Welkom terug',
     'already_registered_text' => 'Ben je al geregistreerd? Log dan in en begin vandaag nog met het koken van je eerste maaltijd.',
+    'registration_successful' => 'Bedankt voor je registratie! We hebben je een verificatie-e-mail gestuurd. Je kan aan de slag zodra je je e-mailadres hebt geverifieerd.',
 
     'forgot_password' => [
         'title' => 'Wachtwoord vergeten',
@@ -52,5 +53,35 @@ return [
         'password' => 'Wachtwoord',
         'confirm_password' => 'Bevestig je wachtwoord',
         'button' => 'Reset je wachtwoord',
+    ],
+
+    'emails' => [
+        'verify_email' => [
+            'subject' => 'Verifieer je e-mailadres',
+            'line_1' => 'Klik op de knop hieronder om je e-mailadres te verifiëren.',
+            'action' => 'Verifieer je e-mailadres',
+            'line_2' => 'Als je geen account hebt aangemaakt, is geen verdere actie vereist.',
+        ],
+        'reset_password' => [
+            'subject' => 'Wachtwoordherstel melding',
+            'line_1' => 'Je ontvangt deze e-mail omdat we een wachtwoordherstelverzoek voor jouw account hebben ontvangen.',
+            'action' => 'Wachtwoord herstellen',
+            'line_2' => 'Deze link voor wachtwoordherstel verloopt over :count minuten.',
+            'line_3' => 'Als je geen wachtwoordherstel hebt aangevraagd, is geen verdere actie vereist.',
+        ],
+        'user_created' => [
+            'subject' => 'Jouw account op :app',
+            'line_1' => 'Er is een account voor je aangemaakt op :app. Je moet je wachtwoord resetten voordat je je account kunt gebruiken en al je favoriete recepten kunt verzamelen.',
+            'action' => 'Herstel je wachtwoord',
+            'line_2' => 'Deze link voor wachtwoordherstel verloopt over :count minuten.',
+            'line_3' => 'Als je geen account hebt aangevraagd, is geen verdere actie vereist.',
+        ],
+        'general' => [
+            'hello' => 'Hi!',
+            'regards' => 'Groeten,',
+            'thanks' => 'Bedankt,',
+            'all_rights_reserved' => 'Alle rechten voorbehouden.',
+            'trouble_clicking' => 'Als je problemen hebt met het klikken op de ":actionText" knop, kopieer en plak de onderstaande link dan in je webbrowser:',
+        ],
     ],
 ];

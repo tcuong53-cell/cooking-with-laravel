@@ -44,6 +44,13 @@ Route::middleware('guest')->group(function () {
         ->name('password.update.nl');
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.update.en');
+
+    Route::get('email-verifieren/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify.nl');
+    Route::get('email-verification/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify.en');
 });
 
 Route::middleware('auth')->group(function () {
@@ -52,12 +59,10 @@ Route::middleware('auth')->group(function () {
     Route::get('email-verification', [EmailVerificationPromptController::class, '__invoke'])
         ->name('verification.notice.en');
 
-    Route::get('email-verifieren/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
-        ->middleware(['signed', 'throttle:6,1'])
-        ->name('verification.verify.nl');
-    Route::get('email-verification/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
-        ->middleware(['signed', 'throttle:6,1'])
-        ->name('verification.verify.en');
+    Route::get('email-verification-prompt', function () {
+        return redirect()->route('verification.notice.' . app()->getLocale());
+    })->name('verification.notice');
+
 
     Route::post('email-verificatie-melding', [EmailVerificationNotificationController::class, 'store'])
         ->middleware('throttle:6,1')
@@ -70,6 +75,10 @@ Route::middleware('auth')->group(function () {
         ->name('password.confirm.nl');
     Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
         ->name('password.confirm.en');
+
+    Route::get('password-confirmation', function () {
+        return redirect()->route('password.confirm.' . app()->getLocale());
+    })->name('password.confirm');
 
     Route::post('wachtwoord-bevestigen', [ConfirmablePasswordController::class, 'store']);
     Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
