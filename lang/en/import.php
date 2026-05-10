@@ -31,6 +31,6 @@ return [
     'errors' => [
         'no_recipe_found' => 'Unfortunately, we could not find a recipe on this page. You can try another method. If that doesn\'t work, you will need to enter the recipe manually.',
         'url_required' => 'URL parameter is required',
-        'firecrawl_quota_exceeded' => 'Firecrawl credits are exhausted. Recipes cannot be imported using Firecrawl until credits are replenished. Please try again later or contact support if this issue persists.',
+        'firecrawl_quota_exceeded' => 'Due to a technical issue, we are temporarily unable to import recipes using AI. Please try again later or contact support if this issue persists.',
     ],
 ];
