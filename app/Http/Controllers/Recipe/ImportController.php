@@ -68,7 +68,7 @@ class ImportController extends Controller
                     'url' => $recipeUrl,
                     'title' => $recipe->getTitleForLocale($locale),
                 ]))
-                ->with('import_url', $url);
+                ->with('import_url', $cleanUrl);
         }
 
         // Render form with loading state
@@ -210,7 +210,7 @@ class ImportController extends Controller
             $errorMessage = __('import.errors.firecrawl_error');
 
             $request->session()->flash('error', $errorMessage);
-            $request->session()->flash('import_url', $url);
+            $request->session()->flash('import_url', $cleanUrl);
             $request->session()->flash('parser', $parser);
             $request->session()->flash('force_import', $forceImport);
 
@@ -231,7 +231,7 @@ class ImportController extends Controller
             $errorMessage = __('import.errors.firecrawl_error');
 
             $request->session()->flash('error', $errorMessage);
-            $request->session()->flash('import_url', $url);
+            $request->session()->flash('import_url', $cleanUrl);
             $request->session()->flash('parser', $parser);
             $request->session()->flash('force_import', $forceImport);
 

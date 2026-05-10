@@ -88,6 +88,8 @@ class FirecrawlRecipeParserService implements RecipeParserInterface
                     parser: $this->getName()
                 );
             }
+        } catch (FirecrawlQuotaExceededException $e) {
+            throw $e;
         } catch (\Exception $e) {
             $totalDuration = (microtime(true) - $startTime) * 1000;
 
@@ -266,6 +268,11 @@ class FirecrawlRecipeParserService implements RecipeParserInterface
     private function shouldRetryWithStealth($response, $data): bool
     {
         $statusCode = $response->status();
+
+        // Do not retry on quota exhaustion
+        if ($statusCode === 402) {
+            return false;
+        }
 
         // Retry on blocking status codes
         if (in_array($statusCode, [401, 403, 500])) {

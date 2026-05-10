@@ -15,7 +15,7 @@ class ImportControllerTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->get(route('import.index.en'));
+        $response = $this->actingAs($user)->get(route('import.index.en', ['locale' => 'en']));
 
         $response->assertStatus(200);
         $response->assertInertia(fn ($page) => $page->component('Import/Index')
@@ -28,7 +28,7 @@ class ImportControllerTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->get(route('import.index.en'));
+        $response = $this->actingAs($user)->get(route('import.index.en', ['locale' => 'en']));
 
         $response->assertStatus(200);
 
@@ -45,7 +45,7 @@ class ImportControllerTest extends TestCase
         $user = User::factory()->create();
 
         // Mock the import by directly calling store with valid data
-        $response = $this->actingAs($user)->post(route('import.store.en'), [
+        $response = $this->actingAs($user)->post(route('import.store.en', ['locale' => 'en']), [
             'locale' => 'en',
             'title' => 'Imported Recipe',
             'servings' => 4,
@@ -67,7 +67,7 @@ class ImportControllerTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $response = $this->actingAs($user)->post(route('import.store.en'), [
+        $response = $this->actingAs($user)->post(route('import.store.en', ['locale' => 'en']), [
             'locale' => 'en',
             'title' => 'Imported Recipe Public',
             'servings' => 4,
