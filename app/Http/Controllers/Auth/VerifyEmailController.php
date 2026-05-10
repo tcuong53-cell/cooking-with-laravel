@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Providers\RouteServiceProvider;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\Request;
@@ -28,7 +27,7 @@ class VerifyEmailController extends Controller
  
         if ($user->hasVerifiedEmail()) {
             Auth::login($user);
-            return redirect()->intended(route('home', ['locale' => app()->getLocale()]).'?verified=1');
+            return redirect()->intended(route('users.my-recipes.' . app()->getLocale()).'?verified=1');
         }
  
         if ($user->markEmailAsVerified()) {
@@ -37,6 +36,6 @@ class VerifyEmailController extends Controller
  
         Auth::login($user);
  
-        return redirect()->intended(route('home', ['locale' => app()->getLocale()]).'?verified=1');
+        return redirect()->intended(route('users.my-recipes.' . app()->getLocale()).'?verified=1');
     }
 }

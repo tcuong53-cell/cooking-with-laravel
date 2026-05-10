@@ -65,4 +65,6 @@ Run `vendor/bin/dep deploy` to deploy changes.
   - <https://www.svgrepo.com/collection/phosphor-thin-icons>
   - <https://www.svgrepo.com/collection/decathlon-payment-vectors/>
   - <https://www.iconbolt.com/iconsets/voyage-icons/meal>
+- Login and register screens are made possible by:
+  - <https://unsplash.com/photos/toast-bread-with-blueberry-on-black-plate-zcUgjyqEwe8>
 - Favicons are made possible by <https://realfavicongenerator.net/>
