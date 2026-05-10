@@ -222,7 +222,7 @@ class ImportController extends Controller
                 [
                     'user_id' => Auth::id(),
                     'user_email' => $user?->email,
-                    'url' => $url,
+                    'url' => $cleanUrl,
                     'parser' => $parser,
                     'error_message' => $e->getMessage(),
                 ]
@@ -243,7 +243,7 @@ class ImportController extends Controller
                 [
                     'user_id' => Auth::id(),
                     'user_email' => $user?->email,
-                    'url' => $url,
+                    'url' => $cleanUrl,
                     'parser' => $parser,
                     'error_message' => $e->getMessage(),
                 ]

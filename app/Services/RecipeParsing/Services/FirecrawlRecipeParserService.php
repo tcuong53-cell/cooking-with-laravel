@@ -136,7 +136,7 @@ class FirecrawlRecipeParserService implements RecipeParserInterface
     {
         $statusCode = $result['response']->status();
         $failureReason = $result['failureReason'] ?? '';
-        $quotaKeywords = ['quota', 'insufficient credit', 'payment required', 'billing', '402'];
+        $quotaKeywords = ['quota', 'insufficient credit', 'payment required', 'billing', '402', 'credit limit', 'no credits left', 'over quota'];
 
         if ($statusCode === 402) {
             return true;
@@ -269,12 +269,12 @@ class FirecrawlRecipeParserService implements RecipeParserInterface
 
     private function shouldRetryWithStealth($response, $data): bool
     {
-        $statusCode = $response->status();
-
         // Do not retry on quota exhaustion
-        if ($statusCode === 402) {
+        if ($this->isQuotaExceeded(['response' => $response, 'failureReason' => $this->getFailureReason($response, $data)])) {
             return false;
         }
+
+        $statusCode = $response->status();
 
         // Retry on blocking status codes
         if (in_array($statusCode, [401, 403, 500])) {
@@ -295,11 +295,11 @@ class FirecrawlRecipeParserService implements RecipeParserInterface
         $statusCode = $response->status();
         $metadataStatusCode = $data['metadata']['statusCode'] ?? null;
 
-        if (in_array($statusCode, [401, 403, 500])) {
+        if (in_array($statusCode, [401, 402, 403, 500])) {
             return "HTTP {$statusCode}";
         }
 
-        if ($metadataStatusCode && in_array($metadataStatusCode, [401, 403, 500])) {
+        if ($metadataStatusCode && in_array($metadataStatusCode, [401, 402, 403, 500])) {
             return "Metadata status {$metadataStatusCode}";
         }
 
