@@ -38,7 +38,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->intended();
         }
 
-        return Inertia::location(route('home'));
+        return Inertia::location(route('users.my-recipes.' . app()->getLocale()));
     }
 
     /**
