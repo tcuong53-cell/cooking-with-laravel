@@ -7,7 +7,6 @@ use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 class AuthenticatedSessionController extends Controller
 {
@@ -37,7 +36,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->intended();
         }
 
-        return Inertia::location(route('users.my-recipes.' . app()->getLocale()));
+        return redirect()->route('users.my-recipes.' . app()->getLocale());
     }
 
     /**
@@ -53,6 +52,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return Inertia::location(route('home'));
+        return redirect()->route('users.my-recipes.' . app()->getLocale());
     }
 }
