@@ -184,6 +184,8 @@ class ImportController extends Controller
                 'locale' => $locale,
                 'languages' => \App\Support\LanguageHelper::getAllLanguagesWithTranslation(),
             ];
+        } catch (FirecrawlQuotaExceededException $e) {
+            throw $e;
         } catch (\Exception $e) {
             Log::error('Failed to import recipe', [
                 'url' => $cleanUrl,

@@ -90,6 +90,8 @@ class FirecrawlRecipeParserService implements RecipeParserInterface
             }
         } catch (FirecrawlQuotaExceededException $e) {
             throw $e;
+        } catch (RecipeParsingException $e) {
+            throw $e;
         } catch (\Exception $e) {
             $totalDuration = (microtime(true) - $startTime) * 1000;
 

@@ -95,6 +95,8 @@ class RecipeParsingService
 
             return $result;
 
+        } catch (FirecrawlQuotaExceededException $e) {
+            throw $e;
         } catch (RecipeParsingException $e) {
             $totalDuration = (microtime(true) - $startTime) * 1000;
 
