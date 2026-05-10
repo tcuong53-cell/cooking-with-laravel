@@ -207,7 +207,7 @@ class ImportController extends Controller
 
             return response()->json($data);
         } catch (FirecrawlQuotaExceededException $e) {
-            $errorMessage = __('import.errors.firecrawl_quota_exceeded');
+            $errorMessage = __('import.errors.firecrawl_error');
 
             $request->session()->flash('error', $errorMessage);
             $request->session()->flash('import_url', $url);
@@ -228,12 +228,26 @@ class ImportController extends Controller
 
             return response()->json(['error' => $errorMessage], 402);
         } catch (\Exception $e) {
-            $request->session()->flash('warning', $e->getMessage());
+            $errorMessage = __('import.errors.firecrawl_error');
+
+            $request->session()->flash('error', $errorMessage);
             $request->session()->flash('import_url', $url);
             $request->session()->flash('parser', $parser);
             $request->session()->flash('force_import', $forceImport);
 
-            return response()->json(['error' => $e->getMessage()], 400);
+            Bugsnag::notifyError(
+                'error',
+                'Firecrawl error',
+                [
+                    'user_id' => Auth::id(),
+                    'user_email' => $user?->email,
+                    'url' => $url,
+                    'parser' => $parser,
+                    'error_message' => $e->getMessage(),
+                ]
+            );
+
+            return response()->json(['error' => $errorMessage], 400);
         }
     }
 
