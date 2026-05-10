@@ -33,8 +33,10 @@ return [
     'confirm_password_button' => 'Confirm',
     'agree_terms' => 'By signing up you agree to our',
     'terms' => 'terms',
-    'welcome_back' => 'Welcome Back',
-    'already_registered_text' => 'Already signed up, enter your details and start cooking your first meal today',
+    'welcome' => 'Welcome!',
+    'register_text' => 'Sign up and start collecting and cooking your favorite dishes.',
+    'welcome_back' => 'Welcome back!',
+    'already_registered_text' => 'Already signed up? Sign in and start collecting and cooking your favorite dishes.',
     'registration_successful' => 'Thanks for signing up! We have sent you a verification email. You can get started as soon as you have verified your email address.',
 
     'forgot_password' => [

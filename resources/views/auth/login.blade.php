@@ -80,8 +80,8 @@
                 style="background-image: url('{{ Vite::asset('resources/kocina/img/joseph-gonzalez-zcUgjyqEwe8-unsplash.avif') }}');"
             >
                 <div class="p-8 md:p-12 text-center">
-                    <h2 class="text-4xl text-white font-bold mb-6 tracking-tight">{{ __('auth.welcome_back') }}</h2>
-                    <p class="text-lg mb-10 text-gray-100 max-w-sm mx-auto">{{ __('auth.already_registered_text') }}</p>
+                    <h2 class="text-4xl text-white font-bold mb-6 tracking-tight">{{ __('auth.welcome') }}</h2>
+                    <p class="text-lg mb-10 text-gray-100 max-w-sm mx-auto">{{ __('auth.register_text') }}</p>
                     <div>
                         <a
                             href="{{ route('register.' . app()->getLocale()) }}"
