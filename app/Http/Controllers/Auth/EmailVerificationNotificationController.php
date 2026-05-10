@@ -16,7 +16,7 @@ class EmailVerificationNotificationController extends Controller
     public function store(Request $request)
     {
         if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->intended(route('home'));
+            return redirect()->intended(route('users.my-recipes.' . app()->getLocale()));
         }
 
         $request->user()->sendEmailVerificationNotification();

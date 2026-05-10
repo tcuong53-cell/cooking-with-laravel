@@ -373,7 +373,7 @@ class RecipeController extends Controller
 
         Session::flash('success', __('recipes.flash.deleted', ['title' => $translation?->title ?? 'Untitled']));
 
-        return Inertia::location(route('home'));
+        return Inertia::location(route('users.my-recipes.' . app()->getLocale()));
     }
 
     private function notFound($slug): \Illuminate\Http\Response
