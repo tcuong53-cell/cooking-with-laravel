@@ -11,7 +11,7 @@
                     <h1 class="text-3xl font-bold tracking-tight text-gray-900">{{ __('auth.register') }}</h1>
                 </div>
 
-                <x-validation-errors class="mb-6" />
+                <x-validation-errors class="mb-6 text-center" />
 
                 @if (session('status'))
                     <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm text-center font-medium">
