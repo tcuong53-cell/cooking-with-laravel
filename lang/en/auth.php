@@ -16,6 +16,7 @@ return [
     'failed' => 'These credentials do not match our records.',
     'incorrect_password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'verified' => 'Your email address has been successfully verified. You can now get started!',
     'register' => 'Register',
     'email' => 'Email',
     'password' => 'Password',

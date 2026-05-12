@@ -16,6 +16,7 @@ return [
     'failed' => 'Deze logingegevens komen niet voor in het systeem.',
     'incorrect_password' => 'Het ingevulde wachtwoord is onjuist.',
     'throttle' => 'Te veel mislukte login pogingen. Probeer het over :seconds seconden nog eens.',
+    'verified' => 'Je e-mailadres is succesvol geverifieerd. Je kan nu aan de slag!',
     'register' => 'Registreren',
     'email' => 'E-mailadres',
     'password' => 'Wachtwoord',
