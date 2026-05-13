@@ -12,7 +12,7 @@
                 </div>
 
                 <x-validation-errors class="mb-6 text-center" />
-
+ 
                  @if ($status)
                      <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm text-center">
                          {{ $status }}
@@ -79,7 +79,7 @@
 
                     <div class="mt-8 text-sm text-center">
                         <a href="{{ route('login.' . app()->getLocale()) }}" class="font-medium text-[#eb4a36] hover:underline">
-                            {{ __('auth.forgot_password.back_to_login') }}
+                            {{ __('auth.back_to_login') }}
                         </a>
                     </div>
                 </form>

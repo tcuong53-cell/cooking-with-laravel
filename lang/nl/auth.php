@@ -44,8 +44,8 @@ return [
         'title' => 'Wachtwoord vergeten',
         'description' => 'Wachtwoord vergeten? Geen probleem. Laat je e-mailadres achter en we sturen je een wachtwoord herstel link waarmee je een nieuw wachtwoord kunt aanmaken.',
         'send_password_reset_link' => 'Wachtwoord herstel link sturen',
-        'back_to_login' => 'Terug naar inloggen',
     ],
+    'back_to_login' => 'Terug naar inloggen',
     'login' => [
         'forgot_password' => 'Wachtwoord vergeten?',
         'title' => 'Inloggen',

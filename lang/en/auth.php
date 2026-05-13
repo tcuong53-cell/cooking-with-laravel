@@ -44,8 +44,8 @@ return [
         'title' => 'Forgot Password',
         'description' => 'Forgot your password? No problem. Leave your email address and we will send you a password reset link with which you can create a new password.',
         'send_password_reset_link' => 'Send password reset link',
-        'back_to_login' => 'Back to login',
     ],
+    'back_to_login' => 'Back to login',
     'login' => [
         'forgot_password' => 'Forgot your password?',
         'title' => 'Login',

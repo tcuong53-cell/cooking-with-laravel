@@ -52,7 +52,7 @@
                 </form>
                 <div class="mt-8 text-sm text-center">
                     <a href="{{ route('login.' . app()->getLocale()) }}" class="font-medium text-[#eb4a36] hover:underline">
-                        {{ __('auth.forgot_password.back_to_login') }}
+                        {{ __('auth.back_to_login') }}
                     </a>
                 </div>
             </div>
