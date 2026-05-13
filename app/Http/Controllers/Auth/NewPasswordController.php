@@ -23,6 +23,7 @@ class NewPasswordController extends Controller
         return view('auth.reset-password', [
             'email' => $request->email,
             'token' => $request->route('token'),
+            'status' => session('status'),
         ]);
     }
 

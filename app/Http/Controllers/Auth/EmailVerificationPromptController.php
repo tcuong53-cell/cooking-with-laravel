@@ -17,6 +17,8 @@ class EmailVerificationPromptController extends Controller
     {
         return $request->user()->hasVerifiedEmail()
                     ? redirect()->intended(route('users.my-recipes.' . app()->getLocale()))
-                    : view('auth.verify-email');
+                    : view('auth.verify-email', [
+                        'status' => session('status'),
+                    ]);
     }
 }

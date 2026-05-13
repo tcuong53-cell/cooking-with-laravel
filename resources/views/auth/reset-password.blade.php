@@ -13,6 +13,12 @@
 
                 <x-validation-errors class="mb-6 text-center" />
 
+                 @if ($status)
+                     <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm text-center">
+                         {{ $status }}
+                     </div>
+                 @endif
+
                 <form class="space-y-6" method="POST" action="{{ route('password.update.' . app()->getLocale()) }}">
                     @csrf
 

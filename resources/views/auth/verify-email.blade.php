@@ -15,8 +15,8 @@
                     {{ __('auth.verify_email_description') }}
                 </div>
 
-                @if (session('status') == 'verification-link-sent')
-                    <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm text-center font-medium">
+                @if ($status == 'verification-link-sent')
+                    <div class="mb-6 p-4 rounded-xl bg-green-50 border border-green-200 text-green-700 text-sm text-center">
                         {{ __('auth.verification_link_sent') }}
                     </div>
                 @endif
