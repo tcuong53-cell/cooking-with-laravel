@@ -32,7 +32,6 @@
                         <input
                             id="email"
                             name="email"
-                            value="{{ old('email') }}"
                             class="w-full px-4 py-3 rounded-full border border-gray-300 focus:ring-2 focus:ring-[#eb4a36] focus:border-[#eb4a36] text-center transition-all"
                             type="email"
                             required
