@@ -4,7 +4,11 @@
   --color-gray: #787878;
   --color-gray-dark: #4a4a4a;
   --color-gray-light: #eaecf0;
-  --color-primary: #eb4a36;
+  --color-primary-rgb: 235 74 54;
+  --color-primary-hover-rgb: 233 53 31;
+
+  --color-primary: rgb(var(--color-primary-rgb));
+  --color-primary-hover: rgb(var(--color-primary-hover-rgb));
 
   --color-accent: rgb(249, 245, 244);
   --color-background: #fefdfd;
@@ -18,7 +22,7 @@
 
   --button-primary-text-color: var(--color-white);
   --button-primary-bg-color: var(--color-primary);
-  --button-primary-bg-color-hover: #e9351f;
+  --button-primary-bg-color-hover: var(--color-primary-hover);
 
   --button-outline-text-color: var(--color-primary);
   --button-outline-text-color-active: var(--color-white);

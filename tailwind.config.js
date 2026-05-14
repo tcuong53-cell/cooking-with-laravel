@@ -12,6 +12,10 @@ module.exports = {
 
     theme: {
         extend: {
+            colors: {
+                primary: 'rgb(var(--color-primary-rgb))',
+                'primary-hover': 'rgb(var(--color-primary-hover-rgb))',
+            },
             fontFamily: {
                 sans: ['Nunito', ...defaultTheme.fontFamily.sans],
                 sansNew: ['Montserrat', ...defaultTheme.fontFamily.sans],

@@ -30,8 +30,8 @@ const toggleNav = (nav) => {
           <div class="flex h-16 justify-between">
             <div class="flex">
               <!-- Logo -->
-              <div class="flex shrink-0 items-center">
-                <a :href="route('home')">
+              <div class="flex shrink-0 items-center leading-none">
+                <a :href="route('home')" class="text-[#eb5d35] hover:text-black no-underline">
                   <ApplicationLogo class="block h-9 w-auto" />
                 </a>
               </div>
@@ -208,6 +208,10 @@ const toggleNav = (nav) => {
                   </template>
                 </Dropdown>
 
+              <Button :href="route(`users.my-recipes.${$page.props.locale}`)" button-style="primary">
+                {{ $t("nav.my_recipes") }}
+              </Button>
+
                 <Dropdown align="left" width="48">
                   <template #trigger>
                     <span class="inline-flex rounded-md">
@@ -292,11 +296,9 @@ const toggleNav = (nav) => {
 
             <!-- Menu for guests -->
             <div v-else class="flex space-x-1">
-              <NavLink
-                :href="route(`login.${$page.props.locale}`)"
-                :active="route().current(`login.${$page.props.locale}`)"
-                >{{ $t("nav.login") }}</NavLink
-              >
+              <NavLink :href="route(`login.${$page.props.locale}`)" :active="route().current(`login.${$page.props.locale}`)">
+                {{ $t("nav.login") }}
+              </NavLink>
             </div>
 
             <!-- Responsive Menu -->
