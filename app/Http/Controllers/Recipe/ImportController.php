@@ -12,11 +12,14 @@ use App\Models\Recipe;
 use App\Services\ImportLogService;
 use App\Services\LanguageDetectionService;
 use App\Services\RecipeParsing\Data\ParsedRecipeData;
+use App\Services\RecipeParsing\Exceptions\FirecrawlQuotaExceededException;
 use App\Services\RecipeParsing\Services\RecipeParsingService;
 use App\Support\FileHelper;
 use App\Support\ImageTypeHelper;
+use Bugsnag\BugsnagLaravel\BugsnagFacade as Bugsnag;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
@@ -65,7 +68,7 @@ class ImportController extends Controller
                     'url' => $recipeUrl,
                     'title' => $recipe->getTitleForLocale($locale),
                 ]))
-                ->with('import_url', $url);
+                ->with('import_url', $cleanUrl);
         }
 
         // Render form with loading state
@@ -181,6 +184,8 @@ class ImportController extends Controller
                 'locale' => $locale,
                 'languages' => \App\Support\LanguageHelper::getAllLanguagesWithTranslation(),
             ];
+        } catch (FirecrawlQuotaExceededException $e) {
+            throw $e;
         } catch (\Exception $e) {
             Log::error('Failed to import recipe', [
                 'url' => $cleanUrl,
@@ -203,13 +208,48 @@ class ImportController extends Controller
             $data = $this->parseAndPrepareRecipeData($cleanUrl, $parser, $forceImport, $user);
 
             return response()->json($data);
-        } catch (\Exception $e) {
-            $request->session()->flash('warning', $e->getMessage());
-            $request->session()->flash('import_url', $url);
+        } catch (FirecrawlQuotaExceededException $e) {
+            $errorMessage = __('import.errors.firecrawl_error');
+
+            $request->session()->flash('error', $errorMessage);
+            $request->session()->flash('import_url', $cleanUrl);
             $request->session()->flash('parser', $parser);
             $request->session()->flash('force_import', $forceImport);
 
-            return response()->json(['error' => $e->getMessage()], 400);
+            Bugsnag::notifyError(
+                'warning',
+                'Firecrawl credits exhausted',
+                [
+                    'user_id' => Auth::id(),
+                    'user_email' => $user?->email,
+                    'url' => $cleanUrl,
+                    'parser' => $parser,
+                    'error_message' => $e->getMessage(),
+                ]
+            );
+
+            return response()->json(['error' => $errorMessage], 402);
+        } catch (\Exception $e) {
+            $errorMessage = __('import.errors.firecrawl_error');
+
+            $request->session()->flash('error', $errorMessage);
+            $request->session()->flash('import_url', $cleanUrl);
+            $request->session()->flash('parser', $parser);
+            $request->session()->flash('force_import', $forceImport);
+
+            Bugsnag::notifyError(
+                'error',
+                'Firecrawl error',
+                [
+                    'user_id' => Auth::id(),
+                    'user_email' => $user?->email,
+                    'url' => $cleanUrl,
+                    'parser' => $parser,
+                    'error_message' => $e->getMessage(),
+                ]
+            );
+
+            return response()->json(['error' => $errorMessage], 400);
         }
     }
 

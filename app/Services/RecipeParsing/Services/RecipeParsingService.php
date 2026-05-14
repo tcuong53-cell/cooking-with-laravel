@@ -5,6 +5,7 @@ namespace App\Services\RecipeParsing\Services;
 use App\Services\RecipeParsing\Contracts\RecipeParserInterface;
 use App\Services\RecipeParsing\Data\ParsedRecipeData;
 use App\Services\RecipeParsing\Data\ParserResult;
+use App\Services\RecipeParsing\Exceptions\FirecrawlQuotaExceededException;
 use App\Services\RecipeParsing\Exceptions\RecipeParsingException;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
@@ -94,6 +95,8 @@ class RecipeParsingService
 
             return $result;
 
+        } catch (FirecrawlQuotaExceededException $e) {
+            throw $e;
         } catch (RecipeParsingException $e) {
             $totalDuration = (microtime(true) - $startTime) * 1000;
 
@@ -185,6 +188,19 @@ class RecipeParsingService
                     ]);
                 }
 
+            } catch (FirecrawlQuotaExceededException $e) {
+                $attemptDuration = (microtime(true) - $attemptStart) * 1000;
+
+                Log::warning('Firecrawl quota exceeded - stopping fallback', [
+                    'url' => $url,
+                    'parser' => $parser->getName(),
+                    'error_message' => $e->getMessage(),
+                    'attempt_duration_ms' => round($attemptDuration, 2),
+                    'user_id' => Auth::id(),
+                ]);
+
+                // Re-throw immediately - don't try other parsers
+                throw $e;
             } catch (RecipeParsingException $e) {
                 $attemptDuration = (microtime(true) - $attemptStart) * 1000;
 
