@@ -7,19 +7,19 @@ use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Validation\ValidationException;
-use Inertia\Inertia;
 
 class PasswordResetLinkController extends Controller
 {
     /**
      * Display the password reset link request view.
      *
-     * @return \Inertia\Response
+     * @return \Illuminate\View\View
      */
-    public function create()
+    public function create(Request $request)
     {
-        return Inertia::render('Auth/ForgotPassword', [
+        return view('auth.forgot-password', [
             'status' => session('status'),
+            'email' => $request->email,
         ]);
     }
 

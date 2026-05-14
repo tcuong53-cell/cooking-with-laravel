@@ -16,6 +16,7 @@ return [
     'failed' => 'These credentials do not match our records.',
     'incorrect_password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'verified' => 'Your email address has been successfully verified. You can now get started!',
     'register' => 'Register',
     'email' => 'Email',
     'password' => 'Password',
@@ -44,6 +45,7 @@ return [
         'description' => 'Forgot your password? No problem. Leave your email address and we will send you a password reset link with which you can create a new password.',
         'send_password_reset_link' => 'Send password reset link',
     ],
+    'back_to_login' => 'Back to login',
     'login' => [
         'forgot_password' => 'Forgot your password?',
         'title' => 'Login',
@@ -61,7 +63,8 @@ return [
             'subject' => 'Verify Email Address',
             'line_1' => 'Please click the button below to verify your email address.',
             'action' => 'Verify Email Address',
-            'line_2' => 'If you did not create an account, no further action is required.',
+            'line_2' => 'This email verification link will expire in :count minutes.',
+            'line_3' => 'If you did not create an account, no further action is required.',
         ],
         'reset_password' => [
             'subject' => 'Reset Password Notification',

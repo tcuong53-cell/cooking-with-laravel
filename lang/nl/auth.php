@@ -16,6 +16,7 @@ return [
     'failed' => 'Deze logingegevens komen niet voor in het systeem.',
     'incorrect_password' => 'Het ingevulde wachtwoord is onjuist.',
     'throttle' => 'Te veel mislukte login pogingen. Probeer het over :seconds seconden nog eens.',
+    'verified' => 'Je e-mailadres is succesvol geverifieerd. Je kan nu aan de slag!',
     'register' => 'Registreren',
     'email' => 'E-mailadres',
     'password' => 'Wachtwoord',
@@ -44,6 +45,7 @@ return [
         'description' => 'Wachtwoord vergeten? Geen probleem. Laat je e-mailadres achter en we sturen je een wachtwoord herstel link waarmee je een nieuw wachtwoord kunt aanmaken.',
         'send_password_reset_link' => 'Wachtwoord herstel link sturen',
     ],
+    'back_to_login' => 'Terug naar inloggen',
     'login' => [
         'forgot_password' => 'Wachtwoord vergeten?',
         'title' => 'Inloggen',
@@ -62,7 +64,8 @@ return [
             'subject' => 'Verifieer je e-mailadres',
             'line_1' => 'Klik op de knop hieronder om je e-mailadres te verifiëren.',
             'action' => 'Verifieer je e-mailadres',
-            'line_2' => 'Als je geen account hebt aangemaakt, is geen verdere actie vereist.',
+            'line_2' => 'Deze link voor e-mailverificatie verloopt over :count minuten.',
+            'line_3' => 'Als je geen account hebt aangemaakt, is geen verdere actie vereist.',
         ],
         'reset_password' => [
             'subject' => 'Wachtwoordherstel melding',
