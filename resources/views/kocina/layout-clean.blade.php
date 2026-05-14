@@ -3,7 +3,9 @@
     <x-language-switcher />
   </div>  
 
-  {{ $slot }}
+  <div class="container">
+    {{ $slot }}
+  </div>  
 
   <div class="container footer">
     <div class="footer-text">
