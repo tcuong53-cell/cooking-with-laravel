@@ -1,5 +1,7 @@
 <?php
 
+use Spatie\Csp\AddCspHeaders;
+
 /*
 |--------------------------------------------------------------------------
 | Create The Application
