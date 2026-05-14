@@ -10,23 +10,24 @@ class RegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    // public function test_registration_screen_can_be_rendered()
-    // {
-    //     $response = $this->get('/register');
+    public function test_registration_screen_can_be_rendered()
+    {
+        $response = $this->get('/en/register');
 
-    //     $response->assertStatus(200);
-    // }
+        $response->assertStatus(200);
+    }
 
-    // public function test_new_users_can_register()
-    // {
-    //     $response = $this->post('/register', [
-    //         'name' => 'Test User',
-    //         'email' => 'test@example.com',
-    //         'password' => 'password',
-    //         'password_confirmation' => 'password',
-    //     ]);
+    public function test_new_users_can_register()
+    {
+        $response = $this->post('/en/register', [
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ]);
 
-    //     $this->assertAuthenticated();
-    //     $response->assertRedirect(RouteServiceProvider::HOME);
-    // }
+        $this->assertGuest();
+        $response->assertRedirect('/en/register');
+        $response->assertSessionHas('status', __('auth.registration_successful'));
+    }
 }

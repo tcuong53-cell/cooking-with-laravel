@@ -22,7 +22,7 @@ class UserSettingsRequest extends FormRequest
                 'max:50',
                 'alpha_dash',
                 Rule::notIn(['me', 'mij']),
-                Rule::unique('users', 'public_url')->ignore($this->user()->id),
+                Rule::unique('users', 'public_url')->ignore($this->route('user')?->id ?? $this->user()->id),
             ],
             'default_language' => [
                 'required',

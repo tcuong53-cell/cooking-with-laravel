@@ -10,20 +10,20 @@ use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
-use Inertia\Inertia;
 
 class NewPasswordController extends Controller
 {
     /**
      * Display the password reset view.
      *
-     * @return \Inertia\Response
+     * @return \Illuminate\View\View
      */
     public function create(Request $request)
     {
-        return Inertia::render('Auth/ResetPassword', [
+        return view('auth.reset-password', [
             'email' => $request->email,
             'token' => $request->route('token'),
+            'status' => session('status'),
         ]);
     }
 

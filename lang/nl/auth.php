@@ -16,6 +16,7 @@ return [
     'failed' => 'Deze logingegevens komen niet voor in het systeem.',
     'incorrect_password' => 'Het ingevulde wachtwoord is onjuist.',
     'throttle' => 'Te veel mislukte login pogingen. Probeer het over :seconds seconden nog eens.',
+    'verified' => 'Je e-mailadres is succesvol geverifieerd. Je kan nu aan de slag!',
     'register' => 'Registreren',
     'email' => 'E-mailadres',
     'password' => 'Wachtwoord',
@@ -31,12 +32,20 @@ return [
     'confirm_password_title' => 'Bevestig je wachtwoord',
     'confirm_password_description' => 'Dit is een beveiligd gedeelte van de website. Bevestig je wachtwoord voordat je doorgaat.',
     'confirm_password_button' => 'Bevestig',
+    'agree_terms' => 'Door je te registreren ga je akkoord met onze',
+    'terms' => 'voorwaarden',
+    'welcome' => 'Welkom!',
+    'register_text' => 'Registreer je en begin direct met het verzamelen en koken van je favoriete gerechten.',
+    'welcome_back' => 'Welkom terug!',
+    'already_registered_text' => 'Ben je al geregistreerd? Log dan in en begin direct met het verzamelen en koken van je favoriete gerechten.',
+    'registration_successful' => 'Bedankt voor je registratie! We hebben je een verificatie-e-mail gestuurd. Je kan aan de slag zodra je je e-mailadres hebt geverifieerd.',
 
     'forgot_password' => [
         'title' => 'Wachtwoord vergeten',
         'description' => 'Wachtwoord vergeten? Geen probleem. Laat je e-mailadres achter en we sturen je een wachtwoord herstel link waarmee je een nieuw wachtwoord kunt aanmaken.',
         'send_password_reset_link' => 'Wachtwoord herstel link sturen',
     ],
+    'back_to_login' => 'Terug naar inloggen',
     'login' => [
         'forgot_password' => 'Wachtwoord vergeten?',
         'title' => 'Inloggen',
@@ -48,5 +57,36 @@ return [
         'password' => 'Wachtwoord',
         'confirm_password' => 'Bevestig je wachtwoord',
         'button' => 'Reset je wachtwoord',
+    ],
+
+    'emails' => [
+        'verify_email' => [
+            'subject' => 'Verifieer je e-mailadres',
+            'line_1' => 'Klik op de knop hieronder om je e-mailadres te verifiëren.',
+            'action' => 'Verifieer je e-mailadres',
+            'line_2' => 'Deze link voor e-mailverificatie verloopt over :count minuten.',
+            'line_3' => 'Als je geen account hebt aangemaakt, is geen verdere actie vereist.',
+        ],
+        'reset_password' => [
+            'subject' => 'Wachtwoordherstel melding',
+            'line_1' => 'Je ontvangt deze e-mail omdat we een wachtwoordherstelverzoek voor jouw account hebben ontvangen.',
+            'action' => 'Wachtwoord herstellen',
+            'line_2' => 'Deze link voor wachtwoordherstel verloopt over :count minuten.',
+            'line_3' => 'Als je geen wachtwoordherstel hebt aangevraagd, is geen verdere actie vereist.',
+        ],
+        'user_created' => [
+            'subject' => 'Jouw account op :app',
+            'line_1' => 'Er is een account voor je aangemaakt op :app. Je moet je wachtwoord resetten voordat je je account kunt gebruiken en al je favoriete recepten kunt verzamelen.',
+            'action' => 'Herstel je wachtwoord',
+            'line_2' => 'Deze link voor wachtwoordherstel verloopt over :count minuten.',
+            'line_3' => 'Als je geen account hebt aangevraagd, is geen verdere actie vereist.',
+        ],
+        'general' => [
+            'hello' => 'Hi!',
+            'regards' => 'Groeten,',
+            'thanks' => 'Bedankt,',
+            'all_rights_reserved' => 'Alle rechten voorbehouden.',
+            'trouble_clicking' => 'Als je problemen hebt met het klikken op de ":actionText" knop, kopieer en plak de onderstaande link dan in je webbrowser:',
+        ],
     ],
 ];

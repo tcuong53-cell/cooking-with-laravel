@@ -7,7 +7,11 @@
         {{ __('home.hero_text') }}
       </p>
       <div class="hero-import">
-        <a href="{{ route('register.' . app()->getLocale()) }}" class="button button-primary button-large">{{ __('home.try') }}</a>
+        @auth
+          <a href="{{ route('users.my-recipes.' . app()->getLocale()) }}" class="button button-primary button-large">{{ __('nav.my_recipes') }}</a>
+        @else
+          <a href="{{ route('register.' . app()->getLocale()) }}" class="button button-primary button-large">{{ __('home.try') }}</a>
+        @endauth
       </div>
     </div>
 
@@ -56,7 +60,11 @@
     <div class="cta-section">
       <h3>{{ __('home.cta_title') }}</h3>
       <p>{{ __('home.cta_text') }}</p>
-      <a href="{{ route('register.' . app()->getLocale()) }}" class="button button-primary button-large">{{ __('home.try') }}</a>
+      @auth
+        <a href="{{ route('users.my-recipes.' . app()->getLocale()) }}" class="button button-primary button-large">{{ __('nav.my_recipes') }}</a>
+      @else
+        <a href="{{ route('register.' . app()->getLocale()) }}" class="button button-primary button-large">{{ __('home.try') }}</a>
+      @endauth
     </div>
   </div>
 

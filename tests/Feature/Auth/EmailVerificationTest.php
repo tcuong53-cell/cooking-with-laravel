@@ -20,7 +20,7 @@ class EmailVerificationTest extends TestCase
             'email_verified_at' => null,
         ]);
 
-        $response = $this->actingAs($user)->get('/email-verification');
+        $response = $this->actingAs($user)->get('/en/email-verification');
 
         $response->assertStatus(200);
     }
@@ -36,14 +36,16 @@ class EmailVerificationTest extends TestCase
         $verificationUrl = URL::temporarySignedRoute(
             'verification.verify.en',
             now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1($user->email)]
+            ['id' => $user->id, 'hash' => sha1($user->email), 'locale' => 'en']
         );
 
-        $response = $this->actingAs($user)->get($verificationUrl);
+        $response = $this->get($verificationUrl);
 
         Event::assertDispatched(Verified::class);
         $this->assertTrue($user->fresh()->hasVerifiedEmail());
-        $response->assertRedirect(RouteServiceProvider::HOME.'?verified=1');
+        $this->assertAuthenticatedAs($user);
+        $response->assertRedirect(route('users.my-recipes.en'));
+        $response->assertSessionHas('success', __('auth.verified'));
     }
 
     public function test_email_is_not_verified_with_invalid_hash()
@@ -55,11 +57,30 @@ class EmailVerificationTest extends TestCase
         $verificationUrl = URL::temporarySignedRoute(
             'verification.verify.en',
             now()->addMinutes(60),
-            ['id' => $user->id, 'hash' => sha1('wrong-email')]
+            ['id' => $user->id, 'hash' => sha1('wrong-email'), 'locale' => 'en']
         );
 
-        $this->actingAs($user)->get($verificationUrl);
+        $this->get($verificationUrl);
 
         $this->assertFalse($user->fresh()->hasVerifiedEmail());
+        $this->assertGuest();
+    }
+
+    public function test_authenticated_user_can_verify_email()
+    {
+        $user = User::factory()->create([
+            'email_verified_at' => null,
+        ]);
+
+        $verificationUrl = URL::temporarySignedRoute(
+            'verification.verify.en',
+            now()->addMinutes(60),
+            ['id' => $user->id, 'hash' => sha1($user->email), 'locale' => 'en']
+        );
+
+        $response = $this->actingAs($user)->get($verificationUrl);
+
+        $this->assertTrue($user->fresh()->hasVerifiedEmail());
+        $response->assertRedirect(route('users.my-recipes.en'));
     }
 }
