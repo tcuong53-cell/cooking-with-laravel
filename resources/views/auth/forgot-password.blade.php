@@ -34,6 +34,7 @@
                             name="email"
                             class="w-full px-4 py-3 rounded-full border border-gray-300 focus:ring-2 focus:ring-[#eb4a36] focus:border-[#eb4a36] text-center transition-all"
                             type="email"
+                            value="{{ old('email', $email) }}"
                             required
                             autofocus
                             autocomplete="username"
