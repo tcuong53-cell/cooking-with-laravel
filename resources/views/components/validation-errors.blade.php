@@ -4,7 +4,7 @@
             {{ __('app.validation_errors_title') }}
         </div>
 
-        <ul class="mb-0 mt-3 list-inside list-disc text-sm text-red-600">
+        <ul class="mb-0 mt-3 p-0 list-inside text-sm text-red-600">
             @foreach ($errors->all() as $error)
                 <li>{{ $error }}</li>
             @endforeach

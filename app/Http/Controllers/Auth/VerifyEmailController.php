@@ -27,7 +27,7 @@ class VerifyEmailController extends Controller
  
         if ($user->hasVerifiedEmail()) {
             Auth::login($user);
-            return redirect()->intended(route('users.my-recipes.' . app()->getLocale()).'?verified=1');
+            return redirect()->intended(route('users.my-recipes.' . app()->getLocale()))->with('success', __('auth.verified'));
         }
  
         if ($user->markEmailAsVerified()) {
@@ -36,6 +36,6 @@ class VerifyEmailController extends Controller
  
         Auth::login($user);
  
-        return redirect()->intended(route('users.my-recipes.' . app()->getLocale()).'?verified=1');
+        return redirect()->intended(route('users.my-recipes.' . app()->getLocale()))->with('success', __('auth.verified'));
     }
 }
