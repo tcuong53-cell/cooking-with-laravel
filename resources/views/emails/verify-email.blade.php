@@ -7,7 +7,9 @@
 {{ __('auth.emails.verify_email.action') }}
 @endcomponent
 
-{{ __('auth.emails.verify_email.line_2') }}
+{{ __('auth.emails.verify_email.line_2', ['count' => config('auth.verification.expire', 60)]) }}
+ 
+ {{ __('auth.emails.verify_email.line_3') }}
 
 {{ __('auth.emails.general.thanks') }}<br>
 {{ config('app.name') }}

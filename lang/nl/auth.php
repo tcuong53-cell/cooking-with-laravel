@@ -64,7 +64,8 @@ return [
             'subject' => 'Verifieer je e-mailadres',
             'line_1' => 'Klik op de knop hieronder om je e-mailadres te verifiëren.',
             'action' => 'Verifieer je e-mailadres',
-            'line_2' => 'Als je geen account hebt aangemaakt, is geen verdere actie vereist.',
+            'line_2' => 'Deze link voor e-mailverificatie verloopt over :count minuten.',
+            'line_3' => 'Als je geen account hebt aangemaakt, is geen verdere actie vereist.',
         ],
         'reset_password' => [
             'subject' => 'Wachtwoordherstel melding',

@@ -41,7 +41,8 @@ class AppServiceProvider extends ServiceProvider
                 ->subject(Lang::get('auth.emails.verify_email.subject'))
                 ->line(Lang::get('auth.emails.verify_email.line_1'))
                 ->action(Lang::get('auth.emails.verify_email.action'), $url)
-                ->line(Lang::get('auth.emails.verify_email.line_2'))
+                ->line(Lang::get('auth.emails.verify_email.line_2', ['count' => config('auth.verification.expire', 60)]))
+                ->line(Lang::get('auth.emails.verify_email.line_3'))
                 ->markdown('emails.verify-email', [
                     'url' => $url,
                     'user' => $notifiable,

@@ -63,7 +63,8 @@ return [
             'subject' => 'Verify Email Address',
             'line_1' => 'Please click the button below to verify your email address.',
             'action' => 'Verify Email Address',
-            'line_2' => 'If you did not create an account, no further action is required.',
+            'line_2' => 'This email verification link will expire in :count minutes.',
+            'line_3' => 'If you did not create an account, no further action is required.',
         ],
         'reset_password' => [
             'subject' => 'Reset Password Notification',
