@@ -6,6 +6,8 @@
 
     <title>{{ (! empty($title) ? $title . " - " : "") . config("app.name") }}</title>
 
+    @cspMetaTag
+    
     @if (!empty($meta))
       {{ $meta }}
     @endif
