@@ -4,6 +4,14 @@ return [
     'index' => [
         'title' => 'Recipes',
     ],
+    'admin_index' => [
+        'title' => 'Manage recipes',
+        'search' => 'Search...',
+        'no_recipes_found' => 'No recipe found with :search in the title or author name.',
+        'edit' => 'Edit recipe',
+        'delete' => 'Delete recipe',
+        'confirm_delete' => 'Are you sure you want to delete this recipe?',
+    ],
     'user_suffix' => 'by :author',
     'card_image_alt' => 'A picture of \':title\'',
     'no_recipes' => 'No recipes have been added yet.',

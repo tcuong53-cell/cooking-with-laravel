@@ -278,17 +278,27 @@ const toggleNav = (nav) => {
                       {{ $t("nav.change_password") }}
                     </DropdownLink>
 
-                    <DropdownLink
-                      v-if="$page.props.auth.user.is_admin"
-                      :href="route(`users.index.${$page.props.locale}`)"
-                      :active="route().current(`users.index.${$page.props.locale}`)"
-                    >
-                      {{ $t("nav.manage_users") }}
-                    </DropdownLink>
-
                     <DropdownLink :href="route(`logout.${$page.props.locale}`)" method="post" as="button">{{
                       $t("nav.logout")
                     }}</DropdownLink>
+
+                    <template v-if="$page.props.auth.user.is_admin">
+                      <hr />
+
+                      <DropdownLink
+                        :href="route(`users.index.${$page.props.locale}`)"
+                        :active="route().current(`users.index.${$page.props.locale}`)"
+                      >
+                        {{ $t("nav.manage_users") }}
+                      </DropdownLink>
+                      
+                      <DropdownLink
+                        :href="route(`admin.recipes.index.${$page.props.locale}`)"
+                        :active="route().current(`admin.recipes.index.${$page.props.locale}`)"
+                      >
+                        {{ $t("nav.manage_recipes") }}
+                      </DropdownLink>
+                    </template>
                   </template>
                 </Dropdown>
               </div>
@@ -558,6 +568,14 @@ const toggleNav = (nav) => {
                 :active="route().current(`users.index.${$page.props.locale}`)"
               >
                 {{ $t("nav.manage_users") }}
+              </ResponsiveNavLink>
+
+              <ResponsiveNavLink
+                v-if="$page.props.auth.user.is_admin"
+                :href="route(`admin.recipes.index.${$page.props.locale}`)"
+                :active="route().current(`admin.recipes.index.${$page.props.locale}`)"
+              >
+                {{ $t("nav.manage_recipes") }}
               </ResponsiveNavLink>
 
               <ResponsiveNavLink
