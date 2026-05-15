@@ -358,7 +358,7 @@ class RecipeController extends Controller
 
         $slug = $recipe->getSlugForLocale($attributes['locale']);
 
-        return redirect()->to(route_recipe_show($recipe->public_id, $slug, $attributes['locale']));
+        return Inertia::location(route_recipe_show($recipe->public_id, $slug, $attributes['locale']));
     }
 
     /**
