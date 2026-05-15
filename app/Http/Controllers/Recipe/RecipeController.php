@@ -15,6 +15,7 @@ use Artesaos\SEOTools\Facades\JsonLd;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\URL;
@@ -131,6 +132,10 @@ class RecipeController extends Controller
             ->with('author', 'tags', 'translations')
             ->first();
 
+        if (! Gate::allows('view', $recipe)) {
+            return $this->notFound($slug ?? $publicId);
+        }
+
         $translation = null;
         $routeName = $request->route()->getName();
         $locale = $routeName === 'recipes.show.nl' ? 'nl' : 'en';
@@ -220,6 +225,10 @@ class RecipeController extends Controller
 
         if ($translation && $translation->recipe) {
             $recipe = $translation->recipe;
+
+            if (! Gate::allows('view', $recipe)) {
+                return $this->notFound($slug);
+            }
 
             return redirect()->route(
                 $translation->locale === 'nl' ? 'recipes.show.nl' : 'recipes.show.en',
