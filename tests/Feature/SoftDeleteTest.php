@@ -90,7 +90,7 @@ class SoftDeleteTest extends TestCase
 
         $deletedUser->delete();
 
-        $response = $this->get(route('home'));
+        $response = $this->get(route('recipes.index.en'));
 
         $response->assertStatus(200);
         $response->assertSee($activeRecipe->title);

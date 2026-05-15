@@ -1,0 +1,370 @@
+"""
+<!DOCTYPE html>\n
+<html lang="en">\n
+  <head>\n
+    <meta charset="utf-8" />\n
+    <meta name="viewport" content="width=device-width, initial-scale=1" />\n
+\n
+    <title>Saved Flavors</title>\n
+\n
+        \n
+    \n
+    \n
+    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />\n
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />\n
+    <link rel="shortcut icon" href="/favicon.ico" />\n
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />\n
+    <meta name="apple-mobile-web-app-title" content="MyWebSite" />\n
+    <link rel="manifest" href="/site.webmanifest" />\n
+\n
+    \n
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage"}</script>\n
+  </head>\n
+  <body \n
+    class="navbar-layout"\n
+  >\n
+    <div id="navbar" class="navbar" x-data="navbar" x-bind="events" :class="{ 'navbar-search-open' : openSearch }">\n
+    <div class="container navbar-container">\n
+        <div class="navbar-left">\n
+            <a href="http://localhost:81/en/by/me" class="navbar-title">Saved Flavors</a>\n
+            <nav class="navbar-menu-list">\n
+                <ul >\n
+    <li label="Home" route="http://localhost:81/en">\n
+    <a href="http://localhost:81/en" class="active">\n
+        Home\n
+    </a>\n
+</li>\n
+    <li label="About me" route="http://localhost:81/en/about-me">\n
+    <a href="http://localhost:81/en/about-me" class="">\n
+        About me\n
+    </a>\n
+</li>\n
+</ul>\n
+            </nav>\n
+        </div>\n
+\n
+        <div class="navbar-right">\n
+            <div \n
+    class="navbar-language-group"\n
+    x-data="{\n
+        openLangDropdown: false,\n
+        availableLocales: ['en', 'nl'],\n
+        localeNames: {\n
+            'en': 'English',\n
+            'nl': 'Nederlands'\n
+    }\n
+    }"\n
+>\n
+    <button \n
+        class="navbar-button"\n
+        :aria-label="'Switch language'"\n
+        @click="openLangDropdown = !openLangDropdown"\n
+    >\n
+        <svg fill="currentColor" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" width="24" height="24">\n
+  <path\n
+    d="M222.35693,161.11682a99.99106,99.99106,0,0,0-.02246-66.2959,3.99577,3.99577,0,0,0-.16308-.46191A100.00019,100.00019,0,0,0,33.83105,94.3512a4.01515,4.01515,0,0,0-.17773.50415,99.99136,99.99136,0,0,0,.03125,66.37927,4.14511,4.14511,0,0,0,.13965.3949,100,100,0,0,0,188.34228.02624A3.96321,3.96321,0,0,0,222.35693,161.11682ZM128,216.03064c-14.43311-13.53882-25.105-31.73706-30.93994-52.03027h61.87988C153.105,184.29358,142.43311,202.49182,128,216.03064ZM95.02979,156.00037a130.90714,130.90714,0,0,1-.00049-56h65.9414a130.90714,130.90714,0,0,1-.00049,56ZM36,128.00037a91.65778,91.65778,0,0,1,4.36182-28H86.76123a143.33386,143.33386,0,0,0,.00049,56H40.36182A91.65787,91.65787,0,0,1,36,128.00037Zm92-88.03028c14.43506,13.53858,25.10693,31.73633,30.94092,52.03028H97.05908C102.89307,71.70642,113.56494,53.50867,128,39.97009Zm41.23877,60.03028h46.39941a92.05165,92.05165,0,0,1,0,56h-46.3999a143.33386,143.33386,0,0,0,.00049-56Zm43.42187-8H167.36426c-5.70655-21.50928-16.53174-40.7439-31.61377-55.67041A92.20548,92.20548,0,0,1,212.66064,92.00037ZM120.24951,36.33c-15.082,14.92651-25.90722,34.16113-31.61377,55.67041H43.33936A92.20548,92.20548,0,0,1,120.24951,36.33ZM43.33936,164.00037H88.63574c5.707,21.50879,16.53174,40.74353,31.61377,55.67041A92.20529,92.20529,0,0,1,43.33936,164.00037Zm92.41113,55.67041c15.082-14.92688,25.90674-34.16162,31.61377-55.67041h45.29638A92.20529,92.20529,0,0,1,135.75049,219.67078Z" />\n
+</svg>    </button>\n
+\n
+    <nav \n
+        class="navbar-dropdown-menu"\n
+        x-cloak\n
+        x-show="openLangDropdown"\n
+        x-trap="openLangDropdown"\n
+        @click.outside="openLangDropdown = false"\n
+        @keyup.esc="openLangDropdown = false"\n
+        x-transition\n
+    >\n
+         <ul>\n
+             <template x-for="locale in availableLocales" :key="locale">\n
+                <li>\n
+                    <a :href="locale === 'nl' ? 'http://localhost:81/nl' : 'http://localhost:81/en'"\n
+                       class="navbar-language-menu-item"\n
+                       :class="locale === 'en' && 'navbar-language-menu-item-active'">\n
+                        <template x-if="locale === 'en'">\n
+                            <svg viewBox="0 -4 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20">\n
+<g clip-path="url(#clip0_503_2952)">\n
+<rect width="28" height="20" rx="2" fill="white"/>\n
+<mask id="mask0_503_2952" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="20">\n
+<rect width="28" height="20" rx="2" fill="white"/>\n
+</mask>\n
+<g mask="url(#mask0_503_2952)">\n
+<rect width="28" height="20" fill="#0A17A7"/>\n
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-1.28244 -1.91644L10.6667 6.14335V-1.33333H17.3334V6.14335L29.2825 -1.91644L30.7737 0.294324L21.3263 6.66667H28V13.3333H21.3263L30.7737 19.7057L29.2825 21.9165L17.3334 13.8567V21.3333H10.6667V13.8567L-1.28244 21.9165L-2.77362 19.7057L6.67377 13.3333H2.95639e-05V6.66667H6.67377L-2.77362 0.294324L-1.28244 -1.91644Z" fill="white"/>\n
+<path d="M18.668 6.33219L31.3333 -2" stroke="#DB1F35" stroke-width="0.666667" stroke-linecap="round"/>\n
+<path d="M20.0128 13.6975L31.3666 21.3503" stroke="#DB1F35" stroke-width="0.666667" stroke-linecap="round"/>\n
+<path d="M8.00555 6.31046L-3.83746 -1.67099" stroke="#DB1F35" stroke-width="0.666667" stroke-linecap="round"/>\n
+<path d="M9.29006 13.6049L-3.83746 22.3105" stroke="#DB1F35" stroke-width="0.666667" stroke-linecap="round"/>\n
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 12H12V20H16V12H28V8H16V0H12V8H0V12Z" fill="#E6273E"/>\n
+</g>\n
+</g>\n
+<defs>\n
+<clipPath id="clip0_503_2952">\n
+<rect width="28" height="20" rx="2" fill="white"/>\n
+</clipPath>\n
+</defs>\n
+</svg>                        </template>\n
+                        <template x-if="locale === 'nl'">\n
+                            <svg viewBox="0 -4 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20">\n
+<g clip-path="url(#clip0_503_2742)">\n
+<rect x="0.25" y="0.25" width="27.5" height="19.5" rx="1.75" fill="white" stroke="#F5F5F5" stroke-width="0.5"/>\n
+<mask id="mask0_503_2742" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="28" height="20">\n
+<rect x="0.25" y="0.25" width="27.5" height="19.5" rx="1.75" fill="white" stroke="white" stroke-width="0.5"/>\n
+</mask>\n
+<g mask="url(#mask0_503_2742)">\n
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 6.66667H28V0H0V6.66667Z" fill="#CA2B39"/>\n
+<path fill-rule="evenodd" clip-rule="evenodd" d="M0 20H28V13.3333H0V20Z" fill="#2C56A2"/>\n
+</g>\n
+</g>\n
+<defs>\n
+<clipPath id="clip0_503_2742">\n
+<rect width="28" height="20" rx="2" fill="white"/>\n
+</clipPath>\n
+</defs>\n
+</svg>                        </template>\n
+                        <span x-text="localeNames[locale]"></span>\n
+                    </a>\n
+                </li>\n
+            </template>\n
+        </ul>\n
+    </nav>\n
+</div>            \n
+            <button\n
+                aria-label="Expand menu"\n
+                class="navbar-button navbar-nav-button"\n
+                :class="{'navbar-nav-button-active' : openNav}"\n
+                @click="toggleNav()"\n
+            >\n
+                <span class="bar"></span>\n
+                <span class="bar"></span>\n
+                <span class="bar"></span>\n
+            </button>\n
+\n
+            <div class="navbar-user-button-group">\n
+                \n
+                                    <a href="http://localhost:81/en/by/me" class="button button-primary">My recipes</a>\n
+\n
+                    <button class="navbar-button navbar-user-button" @click="toggleAddRecipeMenu()">\n
+                        <svg fill="currentColor" viewBox="0 0 256 256" xmlns="http://www.w3.org/2000/svg" width="24" height="24">\n
+    <path\n
+        d="M220,128a4.0002,4.0002,0,0,1-4,4H132v84a4,4,0,0,1-8,0V132H40a4,4,0,0,1,0-8h84V40a4,4,0,0,1,8,0v84h84A4.0002,4.0002,0,0,1,220,128Z" />\n
+</svg>\n
+                    </button>\n
+\n
+                    <nav\n
+                        class="navbar-dropdown-menu"\n
+                        x-cloak\n
+                        x-show="openAddRecipeMenu"\n
+                        x-trap="openAddRecipeMenu"\n
+                        @click.outside="if(openAddRecipeMenu) toggleAddRecipeMenu()"\n
+                        @keyup.esc="if(openAddRecipeMenu) toggleAddRecipeMenu()"\n
+                        x-transition\n
+                    >\n
+                        <ul >\n
+    <li label="Add recipe" route="http://localhost:81/en/recipes/create">\n
+    <a href="http://localhost:81/en/recipes/create" class="">\n
+        Add recipe\n
+    </a>\n
+</li>\n
+    <li label="Import recipe" route="http://localhost:81/en/recipes/import">\n
+    <a href="http://localhost:81/en/recipes/import" class="">\n
+        Import recipe\n
+    </a>\n
+</li>\n
+</ul>\n
+                    </nav>\n
+\n
+                    <button class="navbar-button navbar-user-button" @click="toggleUserMenu()">\n
+                        <svg fill="currentColor" viewBox="0 0 256 256"\n
+     xmlns="http://www.w3.org/2000/svg" width="24" height="24">\n
+    <path\n
+        d="M228.47461,213.98975a116.52651,116.52651,0,0,0-74.73389-55.06446,68,68,0,1,0-51.48144,0,116.5263,116.5263,0,0,0-74.73242,55.062,4.00024,4.00024,0,1,0,6.9248,4.00684,108.03687,108.03687,0,0,1,187.09814.00147,4,4,0,0,0,6.92481-4.00586ZM68,96a60,60,0,1,1,60,60A60.06812,60.06812,0,0,1,68,96Z" />\n
+</svg>\n
+                    </button>\n
+\n
+                    <nav\n
+                        class="navbar-dropdown-menu"\n
+                        x-cloak\n
+                        x-show="openUserMenu"\n
+                        x-trap="openUserMenu"\n
+                        @click.outside="if(openUserMenu) toggleUserMenu()"\n
+                        @keyup.esc="if(openUserMenu) toggleUserMenu()"\n
+                        x-transition\n
+                    >\n
+                        <p>Hi Ms. Lempi Ruecker!</p>\n
+\n
+<ul >\n
+    <li label="Edit your profile" route="http://localhost:81/en/users/edit">\n
+    <a href="http://localhost:81/en/users/edit" class="">\n
+        Edit your profile\n
+    </a>\n
+</li>\n
+    <li label="Settings" route="http://localhost:81/en/users/settings">\n
+    <a href="http://localhost:81/en/users/settings" class="">\n
+        Settings\n
+    </a>\n
+</li>\n
+    <li label="Change your password" route="http://localhost:81/en/users/change-password">\n
+    <a href="http://localhost:81/en/users/change-password" class="">\n
+        Change your password\n
+    </a>\n
+</li>\n
+        <li>\n
+        <form method="post" action="http://localhost:81/en/logout">\n
+            <input type="hidden" name="_token" value="TVNs7PhogwBHxXPxWacfDaKVnyaSabzBmGK0te2A" autocomplete="off">            <button type="submit">Logout</button>\n
+        </form>\n
+    </li>\n
+</ul>\n
+                    </nav>\n
+                            </div>\n
+        </div>\n
+    </div>\n
+\n
+    <div\n
+        x-cloak\n
+        x-show="openNav"\n
+        x-bind="offcanvasOverlayTransition"\n
+        @click="toggleNav"\n
+        class="navbar-menu-offcanvas-overlay"\n
+    >\n
+    </div>\n
+\n
+    <nav\n
+        x-cloak\n
+        x-show="openNav"\n
+        x-trap.noscroll="openNav"\n
+        x-bind="offcanvasTransition"\n
+        class="navbar-menu-offcanvas"\n
+    >\n
+        <ul >\n
+    <li label="Home" route="http://localhost:81/en">\n
+    <a href="http://localhost:81/en" class="active">\n
+        Home\n
+    </a>\n
+</li>\n
+    <li label="About me" route="http://localhost:81/en/about-me">\n
+    <a href="http://localhost:81/en/about-me" class="">\n
+        About me\n
+    </a>\n
+</li>\n
+</ul>\n
+\n
+        <div class="navbar-menu-offcanvas-user">\n
+            \n
+                            <a href="http://localhost:81/en/by/me" class="button button-primary" style="display: inline-block; margin-bottom: 1rem;">My recipes</a>\n
+                <ul >\n
+    <li label="Add recipe" route="http://localhost:81/en/recipes/create">\n
+    <a href="http://localhost:81/en/recipes/create" class="">\n
+        Add recipe\n
+    </a>\n
+</li>\n
+    <li label="Import recipe" route="http://localhost:81/en/recipes/import">\n
+    <a href="http://localhost:81/en/recipes/import" class="">\n
+        Import recipe\n
+    </a>\n
+</li>\n
+</ul>\n
+                <p>Hi Ms. Lempi Ruecker!</p>\n
+\n
+<ul >\n
+    <li label="Edit your profile" route="http://localhost:81/en/users/edit">\n
+    <a href="http://localhost:81/en/users/edit" class="">\n
+        Edit your profile\n
+    </a>\n
+</li>\n
+    <li label="Settings" route="http://localhost:81/en/users/settings">\n
+    <a href="http://localhost:81/en/users/settings" class="">\n
+        Settings\n
+    </a>\n
+</li>\n
+    <li label="Change your password" route="http://localhost:81/en/users/change-password">\n
+    <a href="http://localhost:81/en/users/change-password" class="">\n
+        Change your password\n
+    </a>\n
+</li>\n
+        <li>\n
+        <form method="post" action="http://localhost:81/en/logout">\n
+            <input type="hidden" name="_token" value="TVNs7PhogwBHxXPxWacfDaKVnyaSabzBmGK0te2A" autocomplete="off">            <button type="submit">Logout</button>\n
+        </form>\n
+    </li>\n
+</ul>\n
+                    </div>\n
+\n
+        <button class="navbar-menu-offcanvas-button" @click="toggleNav">\n
+            <span class="sr-only">Collapse menu</span>\n
+        </button>\n
+    </nav>\n
+</div>\n
+\n
+    \n
+    <div class="container recipes-page">\n
+    <div class="hero hero-plates-mirrored">\n
+      <div class="hero-overlay"></div>\n
+      <h1 class="hero-title">All your favorite recipes in one place</h1>\n
+      <p class="hero-text">\n
+        Save recipes from any website, tweak them to your taste, cook without your screen turning off, and share them easily with friends.\n
+      </p>\n
+      <div class="hero-import">\n
+                  <a href="http://localhost:81/en/by/me" class="button button-primary button-large">My recipes</a>\n
+              </div>\n
+    </div>\n
+\n
+    <div class="usps-section">\n
+      <div class="usp-item usp-zig-zag">\n
+        <div class="usp-content">\n
+          <h3 class="usp-title">Skip the life story and get straight to the recipe</h3>\n
+          <p class="usp-text">Tired of scrolling past endless photos and personal essays just to find the ingredients? Just paste a link, and we&#039;ll instantly extract a clean, easy-to-read recipe. No ads, no pop-ups, just food.</p>\n
+        </div>\n
+        <div class="usp-visual">\n
+          <img src="" alt="Skip the life story and get straight to the recipe" class="usp-image">\n
+        </div>\n
+      </div>\n
+\n
+      <div class="usp-item usp-zig-zag usp-reverse">\n
+        <div class="usp-content">\n
+          <h3 class="usp-title">Your kitchen, your rules</h3>\n
+          <p class="usp-text">Added an extra clove of garlic? Swapped the butter for oil? Tweak ingredients directly on the recipe so you remember exactly how you perfected it for next time.</p>\n
+        </div>\n
+        <div class="usp-visual">\n
+          <img src="" alt="Your kitchen, your rules" class="usp-image">\n
+        </div>\n
+      </div>\n
+\n
+      <div class="usp-item usp-zig-zag">\n
+        <div class="usp-content">\n
+          <h3 class="usp-title">Built for flour-covered hands</h3>\n
+          <p class="usp-text">Take your recipes right to the counter. Our dedicated Cooking Mode keeps your screen awake while you cook, so you never have to tap your phone with messy fingers.</p>\n
+        </div>\n
+        <div class="usp-visual">\n
+          <img src="" alt="Built for flour-covered hands" class="usp-image">\n
+        </div>\n
+      </div>\n
+\n
+      <div class="usp-item usp-zig-zag usp-reverse">\n
+        <div class="usp-content">\n
+          <h3 class="usp-title">Good food is meant to be shared</h3>\n
+          <p class="usp-text">Easily scale servings for dinner parties, and share your personalized recipes with friends and family with just a click. Build your ultimate shared cookbook together.</p>\n
+        </div>\n
+        <div class="usp-visual">\n
+          <img src="" alt="Good food is meant to be shared" class="usp-image">\n
+        </div>\n
+      </div>\n
+    </div>\n
+\n
+    <div class="cta-section">\n
+      <h3>Ready to get started?</h3>\n
+      <p>Create your free account today and discover how easy it is to organize your favorite recipes.</p>\n
+              <a href="http://localhost:81/en/by/me" class="button button-primary button-large">My recipes</a>\n
+          </div>\n
+  </div>\n
+\n
+    <div class="container footer">\n
+      <div class="footer-text">\n
+        Born from the passion for programming of <a href="https://mghollander.nl" target="_blank">Marc</a>.\n
+      </div>\n
+      <div class="footer-links"><a href="http://localhost:81/en/privacy-policy">Privacy</a></div>\n
+    </div>\n
+\n
+      </body>\n
+</html>\n
+""" // tests/Feature/RecipeControllerTest.php:220
+Fatal error: Premature end of PHP process when running Tests\Feature\RecipeControllerTest::test_recipe_card_shows_edit_link_for_owner.

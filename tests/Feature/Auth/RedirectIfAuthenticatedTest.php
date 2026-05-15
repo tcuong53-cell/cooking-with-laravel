@@ -15,7 +15,6 @@ class RedirectIfAuthenticatedTest extends TestCase
         $user = User::factory()->create();
 
         $response = $this->actingAs($user)->get('/nl/inloggen');
-
         $response->assertRedirect(route('users.my-recipes.nl'));
     }
 

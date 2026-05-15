@@ -11,7 +11,7 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 use Spatie\Honeypot\ProtectAgainstSpam;
 
-Route::middleware('guest')->middleware(ProtectAgainstSpam::class)->group(function () {
+Route::middleware(['guest', ProtectAgainstSpam::class])->group(function () {
     Route::get('registreren', [RegisteredUserController::class, 'create'])->name('register.nl');
     Route::get('register', [RegisteredUserController::class, 'create'])->name('register.en');
 

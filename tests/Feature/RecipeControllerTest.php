@@ -81,6 +81,7 @@ class RecipeControllerTest extends TestCase
         $user = User::factory()->create();
         $recipe = Recipe::factory()->create([
             'user_id' => $user->id,
+            'visibility' => RecipeVisibility::Public,
         ]);
 
         $recipe->translations()->create([
@@ -91,7 +92,7 @@ class RecipeControllerTest extends TestCase
             'instructions' => '[]',
         ]);
 
-        $response = $this->get(route('home'));
+        $response = $this->get(route('recipes.index.en'));
 
         $response->assertStatus(200);
         $response->assertSee('My Recipe');
@@ -105,12 +106,13 @@ class RecipeControllerTest extends TestCase
 
         Recipe::factory()->create([
             'user_id' => $user->id,
+            'visibility' => RecipeVisibility::Public,
         ]);
 
-        $response = $this->get(route('home'));
+        $response = $this->get(route('recipes.index.en'));
 
         $response->assertStatus(200);
-        $response->assertSee(__('users.public_url_suffix').' Jane Cook');
+        $response->assertSee(__('recipes.user_suffix', ['author' => 'Jane Cook']));
     }
 
     public function test_edit_recipe_page_loads_for_authenticated_user()
@@ -149,6 +151,9 @@ class RecipeControllerTest extends TestCase
             'user_id' => $user->id,
         ]);
 
+        \Illuminate\Support\Facades\URL::defaults(['locale' => 'nl']);
+        $this->app->setLocale('nl');
+
         $response = $this->get(route('recipes.edit.nl', $recipe));
 
         $response->assertRedirect(route('login.nl'));
@@ -174,6 +179,7 @@ class RecipeControllerTest extends TestCase
         $otherUser = User::factory()->create();
         $recipe = Recipe::factory()->create([
             'user_id' => $owner->id,
+            'visibility' => RecipeVisibility::Public,
         ]);
 
         $recipe->translations()->create([
@@ -184,7 +190,7 @@ class RecipeControllerTest extends TestCase
             'instructions' => '[]',
         ]);
 
-        $response = $this->actingAs($otherUser)->get(route('home'));
+        $response = $this->actingAs($otherUser)->get(route('recipes.index.en'));
 
         $response->assertOk();
         $response->assertDontSee(route('recipes.edit.en', $recipe));
@@ -195,11 +201,12 @@ class RecipeControllerTest extends TestCase
         $owner = User::factory()->create();
         $recipe = Recipe::factory()->create([
             'user_id' => $owner->id,
+            'visibility' => RecipeVisibility::Public,
         ]);
 
-        if ($recipe->translations()->where('locale', 'nl')->doesntExist()) {
+        if ($recipe->translations()->where('locale', 'en')->doesntExist()) {
             $recipe->translations()->create([
-                'locale' => 'nl',
+                'locale' => 'en',
                 'title' => 'Owner Recipe',
                 'slug' => 'owner-recipe',
                 'ingredients' => '[]',
@@ -207,10 +214,10 @@ class RecipeControllerTest extends TestCase
             ]);
         }
 
-        $response = $this->actingAs($owner)->get(route('home'));
+        $response = $this->actingAs($owner)->get(route('recipes.index.en'));
 
         $response->assertOk();
-        $response->assertSee(route('recipes.edit.nl', $recipe));
+        $response->assertSee(route('recipes.edit.en', $recipe));
     }
 
     public function test_recipe_can_be_created_with_visibility_private()
