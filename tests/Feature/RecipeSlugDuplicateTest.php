@@ -15,7 +15,10 @@ class RecipeSlugDuplicateTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $recipe1 = Recipe::factory()->create(['user_id' => $user->id]);
+        $recipe1 = Recipe::factory()->create([
+            'user_id' => $user->id,
+            'visibility' => \App\Enums\RecipeVisibility::Public,
+        ]);
         $recipe1->translations()->create([
             'locale' => 'en',
             'title' => 'Duplicate Title',
@@ -23,7 +26,10 @@ class RecipeSlugDuplicateTest extends TestCase
             'instructions' => '[]',
         ]);
 
-        $recipe2 = Recipe::factory()->create(['user_id' => $user->id]);
+        $recipe2 = Recipe::factory()->create([
+            'user_id' => $user->id,
+            'visibility' => \App\Enums\RecipeVisibility::Public,
+        ]);
         $recipe2->translations()->create([
             'locale' => 'en',
             'title' => 'Duplicate Title',
@@ -55,7 +61,10 @@ class RecipeSlugDuplicateTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $recipe1 = Recipe::factory()->create(['user_id' => $user->id]);
+        $recipe1 = Recipe::factory()->create([
+            'user_id' => $user->id,
+            'visibility' => \App\Enums\RecipeVisibility::Public,
+        ]);
         $recipe1->translations()->create([
             'locale' => 'en',
             'title' => 'Duplicate Title',
@@ -63,7 +72,10 @@ class RecipeSlugDuplicateTest extends TestCase
             'instructions' => '[]',
         ]);
 
-        $recipe2 = Recipe::factory()->create(['user_id' => $user->id]);
+        $recipe2 = Recipe::factory()->create([
+            'user_id' => $user->id,
+            'visibility' => \App\Enums\RecipeVisibility::Public,
+        ]);
         $recipe2->translations()->create([
             'locale' => 'en',
             'title' => 'Duplicate Title',

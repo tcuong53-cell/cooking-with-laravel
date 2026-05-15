@@ -17,6 +17,7 @@ class RecipeControllerTest extends TestCase
         $user = User::factory()->create();
         $recipe = Recipe::factory()->create([
             'user_id' => $user->id,
+            'visibility' => RecipeVisibility::Public,
         ]);
 
         $recipe->translations()->create([
@@ -36,7 +37,10 @@ class RecipeControllerTest extends TestCase
     public function test_legacy_recipe_url_without_public_id_redirects()
     {
         $user = User::factory()->create();
-        $recipe = Recipe::factory()->create(['user_id' => $user->id]);
+        $recipe = Recipe::factory()->create([
+            'user_id' => $user->id,
+            'visibility' => RecipeVisibility::Public,
+        ]);
 
         $recipe->translations()->create([
             'locale' => 'en',
@@ -55,7 +59,10 @@ class RecipeControllerTest extends TestCase
     public function test_self_healing_url_redirects_to_correct_slug()
     {
         $user = User::factory()->create();
-        $recipe = Recipe::factory()->create(['user_id' => $user->id]);
+        $recipe = Recipe::factory()->create([
+            'user_id' => $user->id,
+            'visibility' => RecipeVisibility::Public,
+        ]);
 
         $recipe->translations()->create([
             'locale' => 'en',
