@@ -148,16 +148,13 @@ class UserController extends Controller
 
 
     /**
-     * Display the authenticated user's recipes.
+     * Redirect to the authenticated user's recipes.
      */
-    public function myRecipes(Request $request): View
+    public function myRecipes(Request $request): RedirectResponse
     {
-        $user = auth()->user();
-
-        $routeName = $request->route()->getName();
-        $locale = str_ends_with($routeName, '.nl') ? 'nl' : 'en';
-
-        return $this->getRecipesView($request, $user, $locale);
+        return redirect()->route('users.recipes.' . app()->getLocale(), [
+            'public_url' => $request->user()->public_url,
+        ]);
     }
 
     /**
