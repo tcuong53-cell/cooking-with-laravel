@@ -358,7 +358,7 @@ class RecipeController extends Controller
 
         $slug = $recipe->getSlugForLocale($attributes['locale']);
 
-        return redirect()->to(route_recipe_show($recipe->public_id, $slug, $attributes['locale']));
+        return Inertia::location(route_recipe_show($recipe->public_id, $slug, $attributes['locale']));
     }
 
     /**
@@ -382,7 +382,7 @@ class RecipeController extends Controller
 
         Session::flash('success', __('recipes.flash.deleted', ['title' => $translation?->title ?? 'Untitled']));
 
-        return redirect()->route('users.my-recipes.' . app()->getLocale());
+        return Inertia::location(route('users.my-recipes.' . app()->getLocale()));
     }
 
     private function notFound($slug): \Illuminate\Http\Response

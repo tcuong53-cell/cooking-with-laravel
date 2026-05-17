@@ -7,6 +7,7 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\User\ChangePasswordController;
 use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\UserSettingsController;
+use App\Http\Controllers\Admin\RecipeController as AdminRecipeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -121,6 +122,9 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'en|nl']], functio
         Route::middleware(['admin'])->group(function () {
             Route::get('/gebruikers', [UserController::class, 'index'])->name('users.index.nl');
             Route::get('/users', [UserController::class, 'index'])->name('users.index.en');
+
+            Route::get('/admin/recepten', [AdminRecipeController::class, 'index'])->name('admin.recipes.index.nl');
+            Route::get('/admin/recipes', [AdminRecipeController::class, 'index'])->name('admin.recipes.index.en');
 
             Route::get('/gebruikers/toevoegen', [UserController::class, 'create'])->name('users.create.nl');
             Route::get('/users/create', [UserController::class, 'create'])->name('users.create.en');
