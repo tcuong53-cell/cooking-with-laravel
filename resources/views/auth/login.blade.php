@@ -21,6 +21,7 @@
 
                 <form class="space-y-6" method="POST" action="{{ url()->current() }}">
                     @csrf
+                    @honeypot
                     <div>
                         <label class="block text-sm text-center font-medium text-gray-700 mb-2" for="email">
                             {{ __('auth.email') }}
