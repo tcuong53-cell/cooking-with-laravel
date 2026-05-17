@@ -21,6 +21,7 @@
 
                 <form class="space-y-6" method="POST" action="{{ route('password.update.' . app()->getLocale()) }}">
                     @csrf
+                    @honeypot
 
                     <input type="hidden" name="token" value="{{ $token }}">
 

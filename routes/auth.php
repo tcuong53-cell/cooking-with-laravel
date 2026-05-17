@@ -11,20 +11,24 @@ use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 use Spatie\Honeypot\ProtectAgainstSpam;
 
-Route::middleware(['guest', ProtectAgainstSpam::class])->group(function () {
+Route::middleware('guest')->group(function () {
     Route::get('registreren', [RegisteredUserController::class, 'create'])->name('register.nl');
     Route::get('register', [RegisteredUserController::class, 'create'])->name('register.en');
 
-    Route::post('registreren', [RegisteredUserController::class, 'store']);
-    Route::post('register', [RegisteredUserController::class, 'store']);
+    Route::post('registreren', [RegisteredUserController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class]);
+    Route::post('register', [RegisteredUserController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class]);
 
     Route::get('inloggen', [AuthenticatedSessionController::class, 'create'])
         ->name('login.nl');
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login.en');
 
-    Route::post('inloggen', [AuthenticatedSessionController::class, 'store']);
-    Route::post('login', [AuthenticatedSessionController::class, 'store']);
+    Route::post('inloggen', [AuthenticatedSessionController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class]);
+    Route::post('login', [AuthenticatedSessionController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class]);
 
     Route::get('wachtwoord-vergeten', [PasswordResetLinkController::class, 'create'])
         ->name('password.request.nl');
@@ -32,8 +36,10 @@ Route::middleware(['guest', ProtectAgainstSpam::class])->group(function () {
         ->name('password.request.en');
 
     Route::post('wachtwoord-vergeten', [PasswordResetLinkController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class])
         ->name('password.email.nl');
     Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class])
         ->name('password.email.en');
 
     Route::get('reset-wachtwoord/{token}', [NewPasswordController::class, 'create'])
@@ -42,17 +48,12 @@ Route::middleware(['guest', ProtectAgainstSpam::class])->group(function () {
         ->name('password.reset.en');
 
     Route::post('reset-wachtwoord', [NewPasswordController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class])
         ->name('password.update.nl');
     Route::post('reset-password', [NewPasswordController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class])
         ->name('password.update.en');
 });
-
-Route::get('email-verifieren/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
-    ->middleware(['signed', 'throttle:6,1'])
-    ->name('verification.verify.nl');
-Route::get('email-verification/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
-    ->middleware(['signed', 'throttle:6,1'])
-    ->name('verification.verify.en');
 
 Route::middleware('auth')->group(function () {
     Route::get('email-verifieren', [EmailVerificationPromptController::class, '__invoke'])
@@ -60,10 +61,12 @@ Route::middleware('auth')->group(function () {
     Route::get('email-verification', [EmailVerificationPromptController::class, '__invoke'])
         ->name('verification.notice.en');
 
-    Route::get('email-verification-prompt', function () {
-        return redirect()->route('verification.notice.' . app()->getLocale());
-    })->name('verification.notice');
-
+    Route::get('email-verifieren/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify.nl');
+    Route::get('email-verification/{id}/{hash}', [VerifyEmailController::class, '__invoke'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify.en');
 
     Route::post('email-verificatie-melding', [EmailVerificationNotificationController::class, 'store'])
         ->middleware('throttle:6,1')
@@ -76,10 +79,6 @@ Route::middleware('auth')->group(function () {
         ->name('password.confirm.nl');
     Route::get('confirm-password', [ConfirmablePasswordController::class, 'show'])
         ->name('password.confirm.en');
-
-    Route::get('password-confirmation', function () {
-        return redirect()->route('password.confirm.' . app()->getLocale());
-    })->name('password.confirm');
 
     Route::post('wachtwoord-bevestigen', [ConfirmablePasswordController::class, 'store']);
     Route::post('confirm-password', [ConfirmablePasswordController::class, 'store']);
