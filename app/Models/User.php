@@ -28,6 +28,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'is_admin',
         'is_activated',
         'is_early_bird',
+        'activation_denied_reason',
+        'activation_denied_at',
     ];
 
     protected $hidden = [

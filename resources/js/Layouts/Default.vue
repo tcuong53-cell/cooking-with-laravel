@@ -289,14 +289,14 @@ const toggleNav = (nav) => {
                         :href="route(`users.index.${$page.props.locale}`)"
                         :active="route().current(`users.index.${$page.props.locale}`)"
                       >
-                        { $t("nav.manage_users") }
+                        {{ $t("nav.manage_users") }}
                       </DropdownLink>
                       
                       <DropdownLink
                         :href="route(`admin.waitinglist.index.${$page.props.locale}`)"
                         :active="route().current(`admin.waitinglist.index.${$page.props.locale}`)"
                       >
-                        {{{ $t("nav.manage_waitinglist") }}}
+                        {{ $t("nav.manage_waitinglist") }}
                       </DropdownLink>
                       
                       <DropdownLink
