@@ -18,6 +18,7 @@ return [
     'throttle' => 'Te veel mislukte login pogingen. Probeer het over :seconds seconden nog eens.',
     'verified' => 'Je e-mailadres is succesvol geverifieerd. Je kan nu aan de slag!',
     'register' => 'Registreren',
+    'register_waitinglist' => 'Registreren voor de wachtlijst',
     'email' => 'E-mailadres',
     'password' => 'Wachtwoord',
     'remember_me' => 'Onthoud mij',
@@ -39,12 +40,9 @@ return [
     'welcome_back' => 'Welkom terug!',
     'already_registered_text' => 'Ben je al geregistreerd? Log dan in en begin direct met het verzamelen en koken van je favoriete gerechten.',
     'registration_successful' => 'Bedankt voor je registratie! We hebben je een verificatie-e-mail gestuurd. Je kan aan de slag zodra je je e-mailadres hebt geverifieerd.',
-
     'waitinglist_registration_successful' => 'Bedankt voor het aanmelden! Je bent toegevoegd aan onze wachtlijst. We sturen je een e-mail zodra je account geactiveerd wordt.',
     'waitinglist_not_activated' => 'Je account staat nog op de wachtlijst. Je ontvangt een e-mail zodra je account geactiveerd wordt.',
-    'early_access_title' => 'Early Access Programma',
-    'early_access_description' => 'Deze website is in actieve ontwikkeling. Je kunt vroegtijdige toegang krijgen door je aan te melden. De website zal bugs bevatten en functies kunnen wijzigen.',
-    'early_access_feedback' => 'Alle feedback wordt gewaardeerd en kan worden gestuurd naar :email',
+    'early_access_description' => 'Deze website is in actieve ontwikkeling. Je kunt vroegtijdige toegang krijgen door je te registreren voor de wachtlijst.',
 
     'forgot_password' => [
         'title' => 'Wachtwoord vergeten',

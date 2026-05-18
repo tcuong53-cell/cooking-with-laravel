@@ -18,6 +18,7 @@ return [
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
     'verified' => 'Your email address has been successfully verified. You can now get started!',
     'register' => 'Register',
+    'register_waitinglist' => 'Register for the waitinglist',
     'email' => 'Email',
     'password' => 'Password',
     'remember_me' => 'Remember me',
@@ -42,9 +43,7 @@ return [
 
     'waitinglist_registration_successful' => 'Thanks for signing up! You have been added to our waitinglist. We will send you an email when your account is activated.',
     'waitinglist_not_activated' => 'Your account is still on the waitinglist. You will receive an email when your account is activated.',
-    'early_access_title' => 'Early Access Program',
-    'early_access_description' => 'This website is in active development. You can get early access by signing up. The website will contain bugs and features may change.',
-    'early_access_feedback' => 'All feedback is appreciated and can be sent to :email',
+    'early_access_description' => 'This website is in active development. You can get early access by signing up for the waitinglist.',
 
     'forgot_password' => [
         'title' => 'Forgot Password',
