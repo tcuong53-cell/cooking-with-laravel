@@ -81,6 +81,12 @@ const submit = () => {
           <p class="text-gray-600">{{ $t("auth.register_with_email") }}</p>
         </div>
 
+        <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center text-sm text-amber-800">
+          <p class="mb-2 font-semibold">{{ $t("auth.early_access_title") }}</p>
+          <p class="mb-2">{{ $t("auth.early_access_description") }}</p>
+          <p v-html="$t('auth.early_access_feedback', { email: '<a href="mailto:marc@savedflavors.com" class="underline">marc@savedflavors.com</a>' })"></p>
+        </div>
+
         <ValidationErrors class="mb-6" />
 
         <form class="space-y-6" @submit.prevent="submit">

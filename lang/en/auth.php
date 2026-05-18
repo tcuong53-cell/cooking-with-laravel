@@ -40,6 +40,12 @@ return [
     'already_registered_text' => 'Already signed up? Sign in and start collecting and cooking your favorite dishes.',
     'registration_successful' => 'Thanks for signing up! We have sent you a verification email. You can get started as soon as you have verified your email address.',
 
+    'waitinglist_registration_successful' => 'Thanks for signing up! You have been added to our waitinglist. We will send you an email when your account is activated.',
+    'waitinglist_not_activated' => 'Your account is still on the waitinglist. You will receive an email when your account is activated.',
+    'early_access_title' => 'Early Access Program',
+    'early_access_description' => 'This website is in active development. You can get early access by signing up. The website will contain bugs and features may change.',
+    'early_access_feedback' => 'All feedback is appreciated and can be sent to :email',
+
     'forgot_password' => [
         'title' => 'Forgot Password',
         'description' => 'Forgot your password? No problem. Leave your email address and we will send you a password reset link with which you can create a new password.',
@@ -79,6 +85,24 @@ return [
             'action' => 'Reset your password',
             'line_2' => 'This password reset link will expire in :count minutes.',
             'line_3' => 'If you did not request an account, no further action is required.',
+        ],
+        'waitinglist_confirmation' => [
+            'subject' => 'You are on the waitinglist for :app',
+            'line_1' => 'Thank you for signing up for :app!',
+            'line_2' => 'Your account has been added to our waitinglist. We will notify you via email as soon as your account is activated.',
+            'line_3' => 'We appreciate your patience and look forward to having you join us.',
+        ],
+        'account_accepted' => [
+            'subject' => 'Your :app account has been activated!',
+            'line_1' => 'Great news! Your account on :app has been activated.',
+            'line_2' => 'You can now login and start collecting your favorite recipes.',
+            'action' => 'Login',
+        ],
+        'account_denied' => [
+            'subject' => 'Your :app registration',
+            'line_1' => 'Unfortunately, your registration on :app has not been accepted.',
+            'line_2' => 'Reason: :reason',
+            'line_3' => 'Your account has been deleted from our system.',
         ],
         'general' => [
             'hello' => 'Hello!',

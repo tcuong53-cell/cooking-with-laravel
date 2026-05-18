@@ -7,8 +7,14 @@
                         {{ config('app.name') }}
                     </a>
                 </div>
-                <div class="text-center mb-10">
+                <div class="text-center mb-6">
                     <h1 class="text-3xl font-bold tracking-tight text-gray-900">{{ __('auth.register') }}</h1>
+                </div>
+
+                <div class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center text-sm text-amber-800">
+                    <p class="mb-2 font-semibold">{{ __('auth.early_access_title') }}</p>
+                    <p class="mb-2">{{ __('auth.early_access_description') }}</p>
+                    <p>{!! __('auth.early_access_feedback', ['email' => '<a href="mailto:marc@savedflavors.com" class="underline">marc@savedflavors.com</a>']) !!}</p>
                 </div>
 
                 <x-validation-errors class="mb-6 text-center" />

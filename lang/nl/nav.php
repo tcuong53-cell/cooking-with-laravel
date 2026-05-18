@@ -21,4 +21,5 @@ return [
     'privacy' => 'Privacy',
     'register' => 'Registreren',
     'my_recipes' => 'Mijn recepten',
+    'manage_waitinglist' => 'Beheer wachtlijst',
 ];

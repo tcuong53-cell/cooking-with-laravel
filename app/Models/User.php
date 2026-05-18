@@ -18,11 +18,6 @@ class User extends Authenticatable implements MustVerifyEmail
 {
     use HasApiTokens, HasFactory, HasUuidOrId, HasUuids, Notifiable, SoftDeletes;
 
-    /**
-     * The attributes that are mass assignable.
-     *
-     * @var array<int, string>
-     */
     protected $fillable = [
         'name',
         'email',
@@ -31,53 +26,50 @@ class User extends Authenticatable implements MustVerifyEmail
         'default_language',
         'default_visibility',
         'is_admin',
+        'is_activated',
+        'is_early_bird',
     ];
 
-    /**
-     * The attributes that should be hidden for serialization.
-     *
-     * @var array<int, string>
-     */
     protected $hidden = [
         'password',
         'remember_token',
     ];
 
-    /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-        'is_admin' => 'boolean',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'email_verified_at' => 'datetime',
+            'password' => 'hashed',
+            'is_admin' => 'boolean',
+            'is_activated' => 'boolean',
+            'is_early_bird' => 'boolean',
+            'activation_denied_at' => 'datetime',
+        ];
+    }
 
-    protected static function booted()
+    protected static function booted(): void
     {
         static::creating(function (User $user) {
             if (! $user->public_url) {
                 $client = new Client;
                 $alphabet = '0123456789';
                 $suffix = $client->formattedId($alphabet, 6);
-
                 $name = Str::slug($user->name);
                 $name = Str::limit($name, 39, '');
-
                 $user->public_url = $name.'-'.$suffix;
             }
-
             if (! $user->default_language) {
                 $user->default_language = app()->getLocale();
             }
-
             if (! $user->default_visibility) {
                 $user->default_visibility = 'private';
             }
+            if (! isset($user->is_activated)) {
+                $user->is_activated = false;
+            }
         });
 
-        static::deleted(function ($user) {
+        static::deleted(function (User $user) {
             if (! $user->isForceDeleting()) {
                 DeleteUserWithRecipes::dispatch($user->id);
             }

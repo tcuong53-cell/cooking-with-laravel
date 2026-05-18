@@ -53,6 +53,14 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (! $this->user()->is_activated) {
+            Auth::logout();
+
+            throw ValidationException::withMessages([
+                'email' => trans('auth.waitinglist_not_activated'),
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 
