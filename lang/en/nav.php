@@ -6,9 +6,10 @@ return [
     'add_recipe' => 'Add recipe',
     'import_recipe' => 'Import recipe',
     'edit_profile' => 'Edit your profile',
-    'settings' => 'Settings',
+    'settings' => 'Change your settings',
     'change_password' => 'Change your password',
     'manage_users' => 'Manage users',
+    'manage_recipes' => 'Manage recipes',
     'logout' => 'Logout',
     'login' => 'Login',
     'expand_menu' => 'Expand menu',
@@ -20,4 +21,5 @@ return [
     'privacy' => 'Privacy',
     'register' => 'Register',
     'my_recipes' => 'My recipes',
+    'manage_waitinglist' => 'Manage waitinglist',
 ];

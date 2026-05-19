@@ -48,7 +48,7 @@ class UserRecipesSearchTest extends TestCase
             'instructions' => 'direct',
         ]);
 
-        $response = $this->actingAs($user)->get("/by/{$user->public_url}/search?q=chocolate");
+        $response = $this->actingAs($user)->get("/en/by/{$user->public_url}/search?q=chocolate");
 
         $response->assertStatus(200);
         // Should show all recipes that match search
@@ -81,7 +81,7 @@ class UserRecipesSearchTest extends TestCase
             'instructions' => 'private instructions',
         ]);
 
-        $response = $this->actingAs($viewer)->get("/by/{$owner->public_url}/search?q=public");
+        $response = $this->actingAs($viewer)->get("/en/by/{$owner->public_url}/search?q=public");
 
         $response->assertStatus(200);
         $response->assertSee('Public Recipe');
@@ -113,7 +113,7 @@ class UserRecipesSearchTest extends TestCase
             'instructions' => 'private instructions',
         ]);
 
-        $response = $this->get("/by/{$user->public_url}/search?q=public");
+        $response = $this->get("/en/by/{$user->public_url}/search?q=public");
 
         $response->assertStatus(200);
         $response->assertSee('Public Recipe');
@@ -122,7 +122,7 @@ class UserRecipesSearchTest extends TestCase
 
     public function test_user_search_returns_404_for_non_existent_user()
     {
-        $response = $this->get('/by/non-existent-user/search?q=test');
+        $response = $this->get('/en/by/non-existent-user/search?q=test');
 
         $response->assertStatus(404);
     }
@@ -136,7 +136,7 @@ class UserRecipesSearchTest extends TestCase
             'visibility' => RecipeVisibility::Public,
         ]);
 
-        $response = $this->get("/van/{$user->public_url}/zoeken?q=recipe");
+        $response = $this->get("/nl/van/{$user->public_url}/zoeken?q=recipe");
 
         $response->assertStatus(200);
     }
@@ -168,7 +168,7 @@ class UserRecipesSearchTest extends TestCase
             'instructions' => 'Cook pasta',
         ]);
 
-        $response = $this->get("/by/{$user->public_url}/search?q=chocolate");
+        $response = $this->get("/en/by/{$user->public_url}/search?q=chocolate");
 
         $response->assertStatus(200);
         $response->assertSee('Chocolate Cake');

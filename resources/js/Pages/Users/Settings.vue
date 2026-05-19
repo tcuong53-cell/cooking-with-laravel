@@ -14,6 +14,7 @@ const props = defineProps({
   default_language: String,
   default_visibility: String,
   languages: Object,
+  user: Object,
 });
 
 const attrs = useAttrs();
@@ -25,10 +26,16 @@ const form = useForm({
 });
 
 const submit = () => {
-  form.patch(route(`users.settings.update.${attrs.locale}`));
+  if (props.user) {
+    form.patch(route(`users.settings.for-user.update.${attrs.locale}`, props.user.id));
+  } else {
+    form.patch(route(`users.settings.update.${attrs.locale}`));
+  }
 };
 
-const title = computed(() => trans("users.settings.title"));
+const title = computed(() => {
+  return props.user ? trans("users.settings.title_for_user", { name: props.user.name }) : trans("users.settings.title");
+});
 
 const fullPublicUrl = computed(() => {
   return `${window.location.origin}/${trans("users.settings.public_url_suffix")}/${form.public_url}`;
@@ -55,6 +62,13 @@ const copyToClipboard = async () => {
   <DefaultLayout>
     <template #header>
       {{ title }}
+      <a
+        v-if="attrs.auth.user.is_admin"
+        :href="route(`users.index.${attrs.locale}`)"
+        class="ml-4 text-sm"
+      >
+        {{ $t("users.edit.back_to_index") }}
+      </a>
     </template>
 
     <form class="mx-auto max-w-2xl" @submit.prevent="submit">

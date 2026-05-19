@@ -6,9 +6,10 @@ return [
     'add_recipe' => 'Recept toevoegen',
     'import_recipe' => 'Recept importeren',
     'edit_profile' => 'Bewerk je gegevens',
-    'settings' => 'Instellingen',
+    'settings' => 'Wijzig je instellingen',
     'change_password' => 'Wijzig je wachtwoord',
     'manage_users' => 'Beheer gebruikers',
+    'manage_recipes' => 'Beheer recepten',
     'logout' => 'Uitloggen',
     'login' => 'Inloggen',
     'expand_menu' => 'Menu uitklappen',
@@ -20,4 +21,5 @@ return [
     'privacy' => 'Privacy',
     'register' => 'Registreren',
     'my_recipes' => 'Mijn recepten',
+    'manage_waitinglist' => 'Beheer wachtlijst',
 ];

@@ -13,7 +13,7 @@ class AuthenticationTest extends TestCase
 
     public function test_login_screen_can_be_rendered()
     {
-        $response = $this->get('/inloggen');
+        $response = $this->get('/nl/inloggen');
 
         $response->assertStatus(200);
     }
@@ -22,13 +22,13 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $response = $this->post('/inloggen', [
+        $response = $this->post('/nl/inloggen', [
             'email' => $user->email,
             'password' => 'password',
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(RouteServiceProvider::HOME);
+        $response->assertRedirect(route('users.my-recipes.nl'));
     }
 
     public function test_users_can_not_authenticate_with_invalid_password()

@@ -11,11 +11,6 @@ use Illuminate\Support\Str;
  */
 class UserFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition()
     {
         return [
@@ -24,14 +19,12 @@ class UserFactory extends Factory
             'email_verified_at' => now(),
             'password' => Hash::make('password'),
             'remember_token' => Str::random(10),
+            'is_admin' => false,
+            'is_activated' => true,
+            'is_early_bird' => false,
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     *
-     * @return static
-     */
     public function unverified()
     {
         return $this->state(function (array $attributes) {
@@ -41,16 +34,20 @@ class UserFactory extends Factory
         });
     }
 
-    /**
-     * Indicate that the model should be soft deleted.
-     *
-     * @return static
-     */
     public function trashed()
     {
         return $this->state(function (array $attributes) {
             return [
                 'deleted_at' => now(),
+            ];
+        });
+    }
+
+    public function unactivated()
+    {
+        return $this->state(function (array $attributes) {
+            return [
+                'is_activated' => false,
             ];
         });
     }

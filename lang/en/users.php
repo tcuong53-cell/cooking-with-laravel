@@ -7,6 +7,7 @@ return [
         'search' => 'Search...',
         'no_users_found' => 'No user found with :search in the name.',
         'edit' => 'Edit user',
+        'settings' => 'User settings',
         'delete' => 'Delete user',
         'confirm_delete' => 'Are you sure you want to delete this user?',
     ],
@@ -24,6 +25,7 @@ return [
         'save' => 'Save',
         'delete' => 'Delete',
         'confirm_delete' => 'Are you sure you want to delete this user?',
+        'back_to_index' => 'Back to users overview',
     ],
     'password' => [
         'title' => 'Change your password',
@@ -34,6 +36,7 @@ return [
     ],
     'settings' => [
         'title' => 'Settings',
+        'title_for_user' => 'Settings for :name',
         'public_url' => 'Public URL',
         'public_url_help' => 'This is the URL where your public recipes will be available:',
         'public_url_suffix' => 'by',
@@ -43,6 +46,29 @@ return [
         'default_visibility_help' => 'This is the default visibility when you add a new recipe.',
         'save' => 'Save',
         'public_url_reserved' => 'This word is reserved and cannot be used.',
+    ],
+    'waitinglist' => [
+        'index' => [
+            'title' => 'Manage waitinglist',
+            'search' => 'Search...',
+            'no_users_found' => 'No users found on the waitinglist.',
+            'accept' => 'Accept user',
+            'deny' => 'Deny user',
+            'confirm_accept' => 'Are you sure you want to accept this user?',
+            'deny_title' => 'Deny :name',
+            'deny_description' => 'This will delete their account after sending a notification.',
+            'deny_reason_placeholder' => 'Explain why this user is being denied...',
+            'cancel' => 'Cancel',
+            'early_bird' => 'Early Bird',
+            'early_bird_badge' => 'Early Bird',
+            'signup_date' => 'Signup date',
+            'name' => 'Name',
+            'actions' => 'Actions',
+        ],
+        'flash' => [
+            'accepted' => 'User ":name" has been accepted and notified!',
+            'denied' => 'User ":name" has been denied and removed.',
+        ],
     ],
     'flash' => [
         'created_warning' => 'User “<i>:name</i>” was successfully added, but we could not send an email with instructions to create a password. The following message was returned: <em>:status</em>',

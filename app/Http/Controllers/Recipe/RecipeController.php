@@ -15,6 +15,7 @@ use Artesaos\SEOTools\Facades\JsonLd;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Session;
 use Illuminate\Support\Facades\URL;
@@ -119,7 +120,7 @@ class RecipeController extends Controller
 
         Session::flash('success', __('recipes.flash.created'));
 
-        return Inertia::location(route('recipes.edit.'.app()->getLocale(), $recipe->id));
+        return redirect()->route('recipes.edit.'.app()->getLocale(), $recipe->id);
     }
 
     /**
@@ -130,6 +131,10 @@ class RecipeController extends Controller
         $recipe = Recipe::where('public_id', $publicId)
             ->with('author', 'tags', 'translations')
             ->first();
+
+        if (! Gate::allows('view', $recipe)) {
+            return $this->notFound($slug ?? $publicId);
+        }
 
         $translation = null;
         $routeName = $request->route()->getName();
@@ -220,6 +225,10 @@ class RecipeController extends Controller
 
         if ($translation && $translation->recipe) {
             $recipe = $translation->recipe;
+
+            if (! Gate::allows('view', $recipe)) {
+                return $this->notFound($slug);
+            }
 
             return redirect()->route(
                 $translation->locale === 'nl' ? 'recipes.show.nl' : 'recipes.show.en',
@@ -373,7 +382,7 @@ class RecipeController extends Controller
 
         Session::flash('success', __('recipes.flash.deleted', ['title' => $translation?->title ?? 'Untitled']));
 
-        return Inertia::location(route('home'));
+        return Inertia::location(route('users.my-recipes.' . app()->getLocale()));
     }
 
     private function notFound($slug): \Illuminate\Http\Response

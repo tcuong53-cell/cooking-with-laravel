@@ -7,6 +7,7 @@ return [
         'search' => 'Zoeken...',
         'no_users_found' => 'Geen gebruiker gevonden met :search in de naam.',
         'edit' => 'Gebruiker bewerken',
+        'settings' => 'Gebruikersinstellingen',
         'delete' => 'Gebruiker verwijderen',
         'confirm_delete' => 'Weet je zeker dat je deze gebruiker wilt verwijderen?',
     ],
@@ -24,6 +25,7 @@ return [
         'save' => 'Opslaan',
         'delete' => 'Verwijderen',
         'confirm_delete' => 'Weet je zeker dat je deze gebruiker wilt verwijderen?',
+        'back_to_index' => 'Terug naar gebruikersoverzicht',
     ],
     'password' => [
         'title' => 'Wijzig je wachtwoord',
@@ -34,6 +36,7 @@ return [
     ],
     'settings' => [
         'title' => 'Instellingen',
+        'title_for_user' => 'Instellingen voor :name',
         'public_url' => 'Publieke URL',
         'public_url_help' => 'Dit is de URL waar je publieke recepten beschikbaar zijn:',
         'public_url_suffix' => 'van',
@@ -43,6 +46,29 @@ return [
         'default_visibility_help' => 'Dit is de standaard zichtbaarheid wanneer je een nieuw recept toevoegt.',
         'save' => 'Opslaan',
         'public_url_reserved' => 'Dit woord is gereserveerd en kan niet gebruikt worden.',
+    ],
+    'waitinglist' => [
+        'index' => [
+            'title' => 'Beheer wachtlijst',
+            'search' => 'Zoeken...',
+            'no_users_found' => 'Geen gebruikers gevonden op de wachtlijst.',
+            'accept' => 'Gebruiker accepteren',
+            'deny' => 'Gebruiker weigeren',
+            'confirm_accept' => 'Weet je zeker dat je deze gebruiker wilt accepteren?',
+            'deny_title' => ':name weigeren',
+            'deny_description' => 'Dit verwijdert hun account na het versturen van een notificatie.',
+            'deny_reason_placeholder' => 'Leg uit waarom deze gebruiker wordt geweigerd...',
+            'cancel' => 'Annuleren',
+            'early_bird' => 'Early Bird',
+            'early_bird_badge' => 'Early Bird',
+            'signup_date' => 'Aanmeld datum',
+            'name' => 'Naam',
+            'actions' => 'Acties',
+        ],
+        'flash' => [
+            'accepted' => 'Gebruiker ":name" is geaccepteerd en geïnformeerd!',
+            'denied' => 'Gebruiker ":name" is geweigerd en verwijderd.',
+        ],
     ],
     'flash' => [
         'created_warning' => 'De gebruiker “<i>:name</i>” is succesvol toegevoegd, maar er kon geen email gestuurd worden met instructies om een wachtwoord aan te maken. De volgende melding is terug gegeven: <em>:status</em>',

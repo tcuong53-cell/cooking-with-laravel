@@ -2,6 +2,7 @@
 
 namespace App\Policies;
 
+use App\Enums\RecipeVisibility;
 use App\Models\Recipe;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
@@ -19,8 +20,12 @@ class RecipePolicy
     /**
      * Determine whether the user can view the model.
      */
-    public function view(User $user, Recipe $recipe): bool
+    public function view(?User $user, Recipe $recipe): bool
     {
+        if ($recipe->visibility === RecipeVisibility::Private) {
+            return $user !== null && ($user->is_admin || $user->id === $recipe->user_id);
+        }
+
         return true;
     }
 

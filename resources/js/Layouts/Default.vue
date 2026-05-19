@@ -30,8 +30,8 @@ const toggleNav = (nav) => {
           <div class="flex h-16 justify-between">
             <div class="flex">
               <!-- Logo -->
-              <div class="flex shrink-0 items-center">
-                <a :href="route('home')">
+              <div class="flex shrink-0 items-center leading-none">
+                <a :href="route('home')" class="text-[#eb5d35] hover:text-black no-underline">
                   <ApplicationLogo class="block h-9 w-auto" />
                 </a>
               </div>
@@ -78,13 +78,14 @@ const toggleNav = (nav) => {
                   </template>
 
                   <template #content>
-                    <DropdownLink
-                      :href="route('locale.update')"
-                      method="post"
-                      :data="{ locale: 'en' }"
-                      :active="$page.props.locale === 'en'"
-                      class="flex items-center gap-1"
-                      as="button"
+                    <a
+                      :href="$page.props.localeUrls.en"
+                      class="flex w-full items-center gap-1 border-l-2 px-4 py-2 text-left text-sm leading-5 no-underline transition duration-150 ease-in-out focus:outline-none"
+                      :class="
+                        $page.props.locale === 'en'
+                          ? 'border-indigo-400 bg-indigo-50 text-indigo-700'
+                          : 'border-transparent text-gray-700 hover:bg-gray-100 focus:bg-gray-100'
+                      "
                     >
                       <svg class="h-4 w-4 mr-2" viewBox="0 -4 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_503_2952)">
@@ -145,15 +146,16 @@ const toggleNav = (nav) => {
                         </defs>
                       </svg>
                       {{ $t("app.languages.en") }}
-                    </DropdownLink>
+                    </a>
 
-                    <DropdownLink
-                      :href="route('locale.update')"
-                      method="post"
-                      :data="{ locale: 'nl' }"
-                      :active="$page.props.locale === 'nl'"
-                      class="flex items-center gap-1"
-                      as="button"
+                    <a
+                      :href="$page.props.localeUrls.nl"
+                      class="flex w-full items-center gap-1 border-l-2 px-4 py-2 text-left text-sm leading-5 no-underline transition duration-150 ease-in-out focus:outline-none"
+                      :class="
+                        $page.props.locale === 'nl'
+                          ? 'border-indigo-400 bg-indigo-50 text-indigo-700'
+                          : 'border-transparent text-gray-700 hover:bg-gray-100 focus:bg-gray-100'
+                      "
                     >
                       <svg class="h-4 w-4 mr-2" viewBox="0 -4 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <g clip-path="url(#clip0_503_2742)">
@@ -202,9 +204,13 @@ const toggleNav = (nav) => {
                         </defs>
                       </svg>
                       {{ $t("app.languages.nl") }}
-                    </DropdownLink>
+                    </a>
                   </template>
                 </Dropdown>
+
+              <Button :href="route(`users.my-recipes.${$page.props.locale}`)" button-style="primary">
+                {{ $t("nav.my_recipes") }}
+              </Button>
 
                 <Dropdown align="left" width="48">
                   <template #trigger>
@@ -252,8 +258,8 @@ const toggleNav = (nav) => {
 
                   <template #content>
                     <DropdownLink
-                      :href="route(`users.edit.${$page.props.locale}`, $page.props.auth.user.id)"
-                      :active="route().current(`users.edit.${$page.props.locale}`, { id: $page.props.auth.user.id })"
+                      :href="route(`users.profile.edit.${$page.props.locale}`)"
+                      :active="route().current(`users.profile.edit.${$page.props.locale}`)"
                     >
                       {{ $t("nav.edit_profile") }}
                     </DropdownLink>
@@ -272,16 +278,34 @@ const toggleNav = (nav) => {
                       {{ $t("nav.change_password") }}
                     </DropdownLink>
 
-                    <DropdownLink
-                      :href="route(`users.index.${$page.props.locale}`)"
-                      :active="route().current(`users.index.${$page.props.locale}`)"
-                    >
-                      {{ $t("nav.manage_users") }}
-                    </DropdownLink>
-
                     <DropdownLink :href="route(`logout.${$page.props.locale}`)" method="post" as="button">{{
                       $t("nav.logout")
                     }}</DropdownLink>
+
+                    <template v-if="$page.props.auth.user.is_admin">
+                      <hr />
+
+                      <DropdownLink
+                        :href="route(`users.index.${$page.props.locale}`)"
+                        :active="route().current(`users.index.${$page.props.locale}`)"
+                      >
+                        {{ $t("nav.manage_users") }}
+                      </DropdownLink>
+                      
+                      <DropdownLink
+                        :href="route(`admin.waitinglist.index.${$page.props.locale}`)"
+                        :active="route().current(`admin.waitinglist.index.${$page.props.locale}`)"
+                      >
+                        {{ $t("nav.manage_waitinglist") }}
+                      </DropdownLink>
+                      
+                      <DropdownLink
+                        :href="route(`admin.recipes.index.${$page.props.locale}`)"
+                        :active="route().current(`admin.recipes.index.${$page.props.locale}`)"
+                      >
+                        {{ $t("nav.manage_recipes") }}
+                      </DropdownLink>
+                    </template>
                   </template>
                 </Dropdown>
               </div>
@@ -289,11 +313,9 @@ const toggleNav = (nav) => {
 
             <!-- Menu for guests -->
             <div v-else class="flex space-x-1">
-              <NavLink
-                :href="route(`login.${$page.props.locale}`)"
-                :active="route().current(`login.${$page.props.locale}`)"
-                >{{ $t("nav.login") }}</NavLink
-              >
+              <NavLink :href="route(`login.${$page.props.locale}`)" :active="route().current(`login.${$page.props.locale}`)">
+                {{ $t("nav.login") }}
+              </NavLink>
             </div>
 
             <!-- Responsive Menu -->
@@ -374,13 +396,14 @@ const toggleNav = (nav) => {
           <!-- Responsive Language Menu -->
           <div v-if="showNav === 'language'" class="border-t border-gray-200 py-1">
             <div class="space-y-1">
-              <ResponsiveNavLink
-                :href="route('locale.update')"
-                method="post"
-                :data="{ locale: 'en' }"
-                :active="$page.props.locale === 'en'"
-                as="button"
-                class="flex items-center gap-1 w-full"
+              <a
+                :href="$page.props.localeUrls.en"
+                class="flex w-full items-center gap-1 border-l-4 py-2 pl-3 pr-4 text-base font-medium no-underline transition duration-150 ease-in-out focus:outline-none"
+                :class="
+                  $page.props.locale === 'en'
+                    ? 'border-indigo-400 bg-indigo-50 text-indigo-700 focus:border-indigo-700 focus:bg-indigo-100 focus:text-indigo-800'
+                    : 'border-transparent text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800 focus:border-gray-300 focus:bg-gray-50 focus:text-gray-800'
+                "
               >
                 <svg class="h-4 w-4 mr-2" viewBox="0 -4 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <g clip-path="url(#clip0_503_2952)">
@@ -441,15 +464,16 @@ const toggleNav = (nav) => {
                   </defs>
                 </svg>
                 {{ $t("app.languages.en") }}
-              </ResponsiveNavLink>
+              </a>
 
-              <ResponsiveNavLink
-                :href="route('locale.update')"
-                method="post"
-                :data="{ locale: 'nl' }"
-                :active="$page.props.locale === 'nl'"
-                as="button"
-                class="flex items-center gap-1 w-full"
+              <a
+                :href="$page.props.localeUrls.nl"
+                class="flex w-full items-center gap-1 border-l-4 py-2 pl-3 pr-4 text-base font-medium no-underline transition duration-150 ease-in-out focus:outline-none"
+                :class="
+                  $page.props.locale === 'nl'
+                    ? 'border-indigo-400 bg-indigo-50 text-indigo-700 focus:border-indigo-700 focus:bg-indigo-100 focus:text-indigo-800'
+                    : 'border-transparent text-gray-600 hover:border-gray-300 hover:bg-gray-50 hover:text-gray-800 focus:border-gray-300 focus:bg-gray-50 focus:text-gray-800'
+                "
               >
                 <svg class="h-4 w-4 mr-2" viewBox="0 -4 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <g clip-path="url(#clip0_503_2742)">
@@ -493,7 +517,7 @@ const toggleNav = (nav) => {
                   </defs>
                 </svg>
                 {{ $t("app.languages.nl") }}
-              </ResponsiveNavLink>
+              </a>
             </div>
           </div>
 
@@ -525,8 +549,8 @@ const toggleNav = (nav) => {
 
             <div class="space-y-1 border-t border-gray-200 py-1">
               <ResponsiveNavLink
-                :href="route(`users.edit.${$page.props.locale}`, $page.props.auth.user.id)"
-                :active="route().current(`users.edit.${$page.props.locale}`, { id: $page.props.auth.user.id })"
+                :href="route(`users.profile.edit.${$page.props.locale}`)"
+                :active="route().current(`users.profile.edit.${$page.props.locale}`)"
               >
                 {{ $t("nav.edit_profile") }}
               </ResponsiveNavLink>
@@ -546,10 +570,27 @@ const toggleNav = (nav) => {
               </ResponsiveNavLink>
 
               <ResponsiveNavLink
+                v-if="$page.props.auth.user.is_admin"
                 :href="route(`users.index.${$page.props.locale}`)"
                 :active="route().current(`users.index.${$page.props.locale}`)"
               >
-                {{ $t("nav.manage_users") }}
+                { $t("nav.manage_users") }
+              </ResponsiveNavLink>
+
+              <ResponsiveNavLink
+                v-if="$page.props.auth.user.is_admin"
+                :href="route(`admin.waitinglist.index.${$page.props.locale}`)"
+                :active="route().current(`admin.waitinglist.index.${$page.props.locale}`)"
+              >
+                {{ $t("nav.manage_waitinglist") }}
+              </ResponsiveNavLink>
+
+              <ResponsiveNavLink
+                v-if="$page.props.auth.user.is_admin"
+                :href="route(`admin.recipes.index.${$page.props.locale}`)"
+                :active="route().current(`admin.recipes.index.${$page.props.locale}`)"
+              >
+                {{ $t("nav.manage_recipes") }}
               </ResponsiveNavLink>
 
               <ResponsiveNavLink

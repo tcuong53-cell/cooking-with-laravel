@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\RecipeController as AdminRecipeController;
+use App\Http\Controllers\Admin\WaitinglistController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Recipe\ImportController;
 use App\Http\Controllers\Recipe\RecipeController;
@@ -112,12 +114,27 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'en|nl']], functio
         Route::patch('/gebruikers/instellingen', [UserSettingsController::class, 'update'])->name('users.settings.update.nl');
         Route::patch('/users/settings', [UserSettingsController::class, 'update'])->name('users.settings.update.en');
 
+        Route::get('/gebruikers/bewerken', [UserController::class, 'edit'])->name('users.profile.edit.nl');
+        Route::get('/users/edit', [UserController::class, 'edit'])->name('users.profile.edit.en');
+
+        Route::patch('/gebruikers/bewerken', [UserController::class, 'update'])->name('users.profile.update.nl');
+        Route::patch('/users/edit', [UserController::class, 'update'])->name('users.profile.update.en');
+
         Route::middleware(['admin'])->group(function () {
             Route::get('/gebruikers', [UserController::class, 'index'])->name('users.index.nl');
             Route::get('/users', [UserController::class, 'index'])->name('users.index.en');
 
+            Route::get('/admin/recepten', [AdminRecipeController::class, 'index'])->name('admin.recipes.index.nl');
+            Route::get('/admin/recipes', [AdminRecipeController::class, 'index'])->name('admin.recipes.index.en');
+
             Route::get('/gebruikers/toevoegen', [UserController::class, 'create'])->name('users.create.nl');
             Route::get('/users/create', [UserController::class, 'create'])->name('users.create.en');
+
+            Route::get('/gebruikers/{user}/bewerken', [UserController::class, 'edit'])->name('users.edit.nl');
+            Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit.en');
+
+            Route::patch('/gebruikers/{user}', [UserController::class, 'update'])->name('users.update.nl');
+            Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.update.en');
 
             Route::get('/gebruikers/{user}', [UserController::class, 'show'])->name('users.show.nl');
             // For now, let's stick with user for show as well
@@ -126,14 +143,23 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'en|nl']], functio
             Route::post('/gebruikers', [UserController::class, 'store'])->name('users.store.nl');
             Route::post('/users', [UserController::class, 'store'])->name('users.store.en');
 
-            Route::get('/gebruikers/{user}/bewerken', [UserController::class, 'edit'])->name('users.edit.nl');
-            Route::get('/users/{user}/edit', [UserController::class, 'edit'])->name('users.edit.en');
-
-            Route::patch('/gebruikers/{user}', [UserController::class, 'update'])->name('users.update.nl');
-            Route::patch('/users/{user}', [UserController::class, 'update'])->name('users.update.en');
-
             Route::delete('/gebruikers/{user}', [UserController::class, 'destroy'])->name('users.destroy.nl');
             Route::delete('/users/{user}', [UserController::class, 'destroy'])->name('users.destroy.en');
+
+            Route::get('/gebruikers/{user}/instellingen', [UserSettingsController::class, 'edit'])->name('users.settings.for-user.edit.nl');
+            Route::get('/users/{user}/settings', [UserSettingsController::class, 'edit'])->name('users.settings.for-user.edit.en');
+
+            Route::patch('/gebruikers/{user}/instellingen', [UserSettingsController::class, 'update'])->name('users.settings.for-user.update.nl');
+            Route::patch('/users/{user}/settings', [UserSettingsController::class, 'update'])->name('users.settings.for-user.update.en');
+
+            Route::get('/wachtlijst', [WaitinglistController::class, 'index'])->name('admin.waitinglist.index.nl');
+            Route::get('/waitinglist', [WaitinglistController::class, 'index'])->name('admin.waitinglist.index.en');
+
+            Route::post('/wachtlijst/{user}/accepteren', [WaitinglistController::class, 'accept'])->name('admin.waitinglist.accept.nl');
+            Route::post('/waitinglist/{user}/accept', [WaitinglistController::class, 'accept'])->name('admin.waitinglist.accept.en');
+
+            Route::post('/wachtlijst/{user}/weigeren', [WaitinglistController::class, 'deny'])->name('admin.waitinglist.deny.nl');
+            Route::post('/waitinglist/{user}/deny', [WaitinglistController::class, 'deny'])->name('admin.waitinglist.deny.en');
         });
     });
 

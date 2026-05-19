@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\User;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\User\UserUpdateRequest;
 use App\Models\Recipe;
 use App\Models\User;
 use App\Notifications\UserCreated;
@@ -12,9 +13,9 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use Inertia\Inertia;
+use Inertia\Response;
 use ProtoneMedia\LaravelCrossEloquentSearch\Search;
 
 class UserController extends Controller
@@ -63,8 +64,8 @@ class UserController extends Controller
     {
         $this->authorize('create', User::class);
         $attributes = $request->validate([
-            'name' => 'required',
-            'email' => ['required', 'email', 'unique:users'],
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', 'unique:users'],
         ]);
 
         $attributes['password'] = Hash::make(Str::random(32));
@@ -92,50 +93,67 @@ class UserController extends Controller
 
     /**
      * Show the form for editing the specified resource.
-     *
-     * @return \Inertia\Response
      */
-    public function edit(User $user)
+    public function edit(Request $request, ?User $user = null): Response
     {
-        $this->authorize('update', $user);
+        $targetUser = ($user && $user->exists) ? $user : $request->user();
+
+        if ($targetUser->id !== $request->user()->id) {
+            $this->authorize('update', $targetUser);
+        }
+
         return Inertia::render('Users/Edit', [
-            'id' => $user->id,
-            'name' => $user->name,
-            'email' => $user->email,
+            'id' => $targetUser->id,
+            'name' => $targetUser->name,
+            'email' => $targetUser->email,
+            'isProfile' => $targetUser->id === $request->user()->id,
         ]);
     }
 
     /**
      * Update the specified resource in storage.
-     *
-     * @return \Illuminate\Http\RedirectResponse
      */
-    public function update(Request $request, User $user)
+    public function update(UserUpdateRequest $request, ?User $user = null): RedirectResponse
     {
-        $this->authorize('update', $user);
-        $attributes = $request->validate([
-            'name' => 'required',
-            'email' => ['required', 'email', Rule::unique('users', 'email')->ignore($user->id)],
-        ]);
+        $targetUser = ($user && $user->exists) ? $user : $request->user();
 
-        $user->update($attributes);
+        if ($targetUser->id !== $request->user()->id) {
+            $this->authorize('update', $targetUser);
+        }
 
-        return redirect()->route('users.edit.'.app()->getLocale(), $user->id)->with('success', __('users.flash.updated', [
-            'name' => $user->name,
-        ]));
+        $attributes = $request->validated();
+
+        if (! empty($attributes['password'])) {
+            if (! $request->user()->is_admin) {
+                abort(403);
+            }
+            $attributes['password'] = Hash::make($attributes['password']);
+        } else {
+            unset($attributes['password']);
+        }
+
+        $targetUser->update($attributes);
+
+        if ($user && $user->exists) {
+            return redirect()
+                ->route('users.edit.'.app()->getLocale(), $targetUser->id)
+                ->with('success', __('users.flash.updated', ['name' => $targetUser->name]));
+        }
+
+        return redirect()
+            ->route('users.profile.edit.'.app()->getLocale())
+            ->with('success', __('users.flash.updated', ['name' => $targetUser->name]));
     }
 
+
     /**
-     * Display the authenticated user's recipes.
+     * Redirect to the authenticated user's recipes.
      */
-    public function myRecipes(Request $request): View
+    public function myRecipes(Request $request): RedirectResponse
     {
-        $user = auth()->user();
-
-        $routeName = $request->route()->getName();
-        $locale = str_ends_with($routeName, '.nl') ? 'nl' : 'en';
-
-        return $this->getRecipesView($request, $user, $locale);
+        return redirect()->route('users.recipes.' . app()->getLocale(), [
+            'public_url' => $request->user()->public_url,
+        ]);
     }
 
     /**

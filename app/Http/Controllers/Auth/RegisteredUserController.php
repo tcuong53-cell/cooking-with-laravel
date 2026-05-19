@@ -4,33 +4,22 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Providers\RouteServiceProvider;
-use Illuminate\Auth\Events\Registered;
+use App\Notifications\Admin\NewWaitinglistSignup;
+use App\Notifications\WaitinglistConfirmation;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rules;
-use Inertia\Inertia;
 
 class RegisteredUserController extends Controller
 {
-    /**
-     * Display the registration view.
-     *
-     * @return \Inertia\Response
-     */
     public function create()
     {
-        return Inertia::render('Auth/Register');
+        return view('auth.register', [
+            'status' => session('status'),
+        ]);
     }
 
-    /**
-     * Handle an incoming registration request.
-     *
-     * @return \Illuminate\Http\RedirectResponse
-     *
-     * @throws \Illuminate\Validation\ValidationException
-     */
     public function store(Request $request)
     {
         $request->validate([
@@ -43,12 +32,15 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'is_activated' => false,
+            'is_early_bird' => true,
         ]);
 
-        event(new Registered($user));
+        $user->notify(new WaitinglistConfirmation);
 
-        Auth::login($user);
+        $admins = User::where('is_admin', true)->get();
+        Notification::send($admins, new NewWaitinglistSignup($user));
 
-        return redirect(RouteServiceProvider::HOME);
+        return redirect(url()->current())->with('status', __('auth.waitinglist_registration_successful'));
     }
 }

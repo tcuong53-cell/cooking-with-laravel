@@ -4,6 +4,14 @@ return [
     'index' => [
         'title' => 'Recepten',
     ],
+    'admin_index' => [
+        'title' => 'Recepten beheren',
+        'search' => 'Zoeken...',
+        'no_recipes_found' => 'Geen recept gevonden met :search in de titel of naam van de auteur.',
+        'edit' => 'Recept bewerken',
+        'delete' => 'Recept verwijderen',
+        'confirm_delete' => 'Weet je zeker dat je dit recept wilt verwijderen?',
+    ],
     'user_suffix' => 'van :author',
     'card_image_alt' => 'Een foto van \':title\'',
     'no_recipes' => 'Er zijn nog geen recepten toegevoegd.',

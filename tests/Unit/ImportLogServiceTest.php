@@ -202,23 +202,17 @@ class ImportLogServiceTest extends TestCase
 
         $olderLog = ImportLog::factory()->create([
             'url' => $cleanUrl,
+            'source' => 'structured-data',
             'created_at' => now()->subDays(2),
         ]);
 
         $newerLog = ImportLog::factory()->create([
             'url' => $cleanUrl,
+            'source' => 'structured-data',
             'created_at' => now()->subDay(),
         ]);
 
         $lastImport = $this->service->getLastImportForUrl($url);
-
-        if ($lastImport->id !== $newerLog->id) {
-            dump([
-                'olderLog' => ['id' => $olderLog->id, 'created_at' => $olderLog->created_at->toDateTimeString()],
-                'newerLog' => ['id' => $newerLog->id, 'created_at' => $newerLog->created_at->toDateTimeString()],
-                'lastImport' => ['id' => $lastImport->id, 'created_at' => $lastImport->created_at->toDateTimeString()],
-            ]);
-        }
 
         $this->assertNotNull($lastImport);
         $this->assertEquals($newerLog->id, $lastImport->id);

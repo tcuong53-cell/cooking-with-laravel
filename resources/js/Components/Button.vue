@@ -30,7 +30,7 @@ const props = defineProps({
     class="inline-flex items-center rounded-md border border-transparent px-4 py-2 font-semibold no-underline transition duration-150 ease-in-out focus:ring focus:ring-indigo-200 focus-visible:outline-none focus-visible:ring focus-visible:ring-indigo-200 disabled:opacity-25"
     :class="{
       'bg-gray-800 hover:bg-gray-700 active:bg-gray-900': !buttonStyle,
-      'bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700': buttonStyle === 'primary',
+      'bg-primary hover:bg-primary-hover active:bg-primary-hover focus:ring-primary/30 focus-visible:ring-primary/30': buttonStyle === 'primary',
       'bg-green-600 hover:bg-green-500 active:bg-green-700': buttonStyle === 'success',
       'bg-red-600 hover:bg-red-500 active:bg-red-700': buttonStyle === 'danger',
       'bg-yellow-600 hover:bg-yellow-500 active:bg-yellow-700': buttonStyle === 'warning',

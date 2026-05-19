@@ -9,21 +9,26 @@ use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
+use Spatie\Honeypot\ProtectAgainstSpam;
 
 Route::middleware('guest')->group(function () {
     Route::get('registreren', [RegisteredUserController::class, 'create'])->name('register.nl');
     Route::get('register', [RegisteredUserController::class, 'create'])->name('register.en');
 
-    Route::post('registreren', [RegisteredUserController::class, 'store']);
-    Route::post('register', [RegisteredUserController::class, 'store']);
+    Route::post('registreren', [RegisteredUserController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class]);
+    Route::post('register', [RegisteredUserController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class]);
 
     Route::get('inloggen', [AuthenticatedSessionController::class, 'create'])
         ->name('login.nl');
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login.en');
 
-    Route::post('inloggen', [AuthenticatedSessionController::class, 'store']);
-    Route::post('login', [AuthenticatedSessionController::class, 'store']);
+    Route::post('inloggen', [AuthenticatedSessionController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class]);
+    Route::post('login', [AuthenticatedSessionController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class]);
 
     Route::get('wachtwoord-vergeten', [PasswordResetLinkController::class, 'create'])
         ->name('password.request.nl');
@@ -31,8 +36,10 @@ Route::middleware('guest')->group(function () {
         ->name('password.request.en');
 
     Route::post('wachtwoord-vergeten', [PasswordResetLinkController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class])
         ->name('password.email.nl');
     Route::post('forgot-password', [PasswordResetLinkController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class])
         ->name('password.email.en');
 
     Route::get('reset-wachtwoord/{token}', [NewPasswordController::class, 'create'])
@@ -41,8 +48,10 @@ Route::middleware('guest')->group(function () {
         ->name('password.reset.en');
 
     Route::post('reset-wachtwoord', [NewPasswordController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class])
         ->name('password.update.nl');
     Route::post('reset-password', [NewPasswordController::class, 'store'])
+        ->middleware(['throttle:5,1', ProtectAgainstSpam::class])
         ->name('password.update.en');
 });
 

@@ -8,7 +8,8 @@ use Illuminate\View\Component;
 class Layout extends Component
 {
     public function __construct(
-        public ?string $locale = null
+        public ?string $locale = null,
+        public ?string $bodyClasses = null
     ) {}
 
     public function render(): View
