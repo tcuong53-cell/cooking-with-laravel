@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\RecipeController as AdminRecipeController;
+use App\Http\Controllers\Admin\WaitinglistController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\Recipe\ImportController;
 use App\Http\Controllers\Recipe\RecipeController;
@@ -7,7 +9,6 @@ use App\Http\Controllers\SearchController;
 use App\Http\Controllers\User\ChangePasswordController;
 use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\UserSettingsController;
-use App\Http\Controllers\Admin\RecipeController as AdminRecipeController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -150,6 +151,15 @@ Route::group(['prefix' => '{locale}', 'where' => ['locale' => 'en|nl']], functio
 
             Route::patch('/gebruikers/{user}/instellingen', [UserSettingsController::class, 'update'])->name('users.settings.for-user.update.nl');
             Route::patch('/users/{user}/settings', [UserSettingsController::class, 'update'])->name('users.settings.for-user.update.en');
+
+            Route::get('/wachtlijst', [WaitinglistController::class, 'index'])->name('admin.waitinglist.index.nl');
+            Route::get('/waitinglist', [WaitinglistController::class, 'index'])->name('admin.waitinglist.index.en');
+
+            Route::post('/wachtlijst/{user}/accepteren', [WaitinglistController::class, 'accept'])->name('admin.waitinglist.accept.nl');
+            Route::post('/waitinglist/{user}/accept', [WaitinglistController::class, 'accept'])->name('admin.waitinglist.accept.en');
+
+            Route::post('/wachtlijst/{user}/weigeren', [WaitinglistController::class, 'deny'])->name('admin.waitinglist.deny.nl');
+            Route::post('/waitinglist/{user}/deny', [WaitinglistController::class, 'deny'])->name('admin.waitinglist.deny.en');
         });
     });
 

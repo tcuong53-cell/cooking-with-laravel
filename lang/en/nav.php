@@ -21,4 +21,5 @@ return [
     'privacy' => 'Privacy',
     'register' => 'Register',
     'my_recipes' => 'My recipes',
+    'manage_waitinglist' => 'Manage waitinglist',
 ];

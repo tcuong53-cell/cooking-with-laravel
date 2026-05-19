@@ -293,6 +293,13 @@ const toggleNav = (nav) => {
                       </DropdownLink>
                       
                       <DropdownLink
+                        :href="route(`admin.waitinglist.index.${$page.props.locale}`)"
+                        :active="route().current(`admin.waitinglist.index.${$page.props.locale}`)"
+                      >
+                        {{ $t("nav.manage_waitinglist") }}
+                      </DropdownLink>
+                      
+                      <DropdownLink
                         :href="route(`admin.recipes.index.${$page.props.locale}`)"
                         :active="route().current(`admin.recipes.index.${$page.props.locale}`)"
                       >
@@ -567,7 +574,15 @@ const toggleNav = (nav) => {
                 :href="route(`users.index.${$page.props.locale}`)"
                 :active="route().current(`users.index.${$page.props.locale}`)"
               >
-                {{ $t("nav.manage_users") }}
+                { $t("nav.manage_users") }
+              </ResponsiveNavLink>
+
+              <ResponsiveNavLink
+                v-if="$page.props.auth.user.is_admin"
+                :href="route(`admin.waitinglist.index.${$page.props.locale}`)"
+                :active="route().current(`admin.waitinglist.index.${$page.props.locale}`)"
+              >
+                {{ $t("nav.manage_waitinglist") }}
               </ResponsiveNavLink>
 
               <ResponsiveNavLink

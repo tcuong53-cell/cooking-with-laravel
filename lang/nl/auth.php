@@ -18,6 +18,7 @@ return [
     'throttle' => 'Te veel mislukte login pogingen. Probeer het over :seconds seconden nog eens.',
     'verified' => 'Je e-mailadres is succesvol geverifieerd. Je kan nu aan de slag!',
     'register' => 'Registreren',
+    'register_waitinglist' => 'Registreren voor de wachtlijst',
     'email' => 'E-mailadres',
     'password' => 'Wachtwoord',
     'remember_me' => 'Onthoud mij',
@@ -39,6 +40,9 @@ return [
     'welcome_back' => 'Welkom terug!',
     'already_registered_text' => 'Ben je al geregistreerd? Log dan in en begin direct met het verzamelen en koken van je favoriete gerechten.',
     'registration_successful' => 'Bedankt voor je registratie! We hebben je een verificatie-e-mail gestuurd. Je kan aan de slag zodra je je e-mailadres hebt geverifieerd.',
+    'waitinglist_registration_successful' => 'Bedankt voor het aanmelden! Je bent toegevoegd aan onze wachtlijst. We sturen je een e-mail zodra je account is geactiveerd.',
+    'waitinglist_not_activated' => 'Je account staat nog op de wachtlijst. Je ontvangt een e-mail zodra je account is geactiveerd.',
+    'early_access_description' => ':app is in actieve ontwikkeling. Je kunt vroegtijdige toegang krijgen door je te registreren voor de wachtlijst.',
 
     'forgot_password' => [
         'title' => 'Wachtwoord vergeten',
@@ -80,6 +84,30 @@ return [
             'action' => 'Herstel je wachtwoord',
             'line_2' => 'Deze link voor wachtwoordherstel verloopt over :count minuten.',
             'line_3' => 'Als je geen account hebt aangevraagd, is geen verdere actie vereist.',
+        ],
+        'waitinglist_confirmation' => [
+            'subject' => 'Je staat op de wachtlijst voor :app',
+            'line_1' => 'Bedankt voor het aanmelden bij :app!',
+            'line_2' => 'Je account is toegevoegd aan onze wachtlijst. We sturen je een e-mail zodra je account geactiveerd wordt.',
+            'line_3' => 'We waarderen je patience en kijken ernaar uit om je te verwelkomen.',
+        ],
+        'account_accepted' => [
+            'subject' => 'Je :app account is geactiveerd!',
+            'line_1' => 'Goed nieuws! Je account op :app is geactiveerd.',
+            'line_2' => 'Je kunt nu inloggen en beginnen met het verzamelen van je favoriete recepten.',
+            'action' => 'Inloggen',
+        ],
+        'account_denied' => [
+            'subject' => 'Je :app aanmelding',
+            'line_1' => 'Helaas is je aanmelding voor :app niet geaccepteerd.',
+            'line_2' => 'Reden: :reason',
+            'line_3' => 'Je account is verwijderd uit ons systeem.',
+        ],
+        'admin_waitinglist_signup' => [
+            'subject' => 'Nieuwe aanmelding voor de wachtlijst op :app',
+            'line_1' => 'Een nieuwe gebruiker heeft zich aangemeld voor de wachtlijst: :name (:email).',
+            'action' => 'Beheer wachtlijst',
+            'line_2' => 'Je kunt deze gebruiker accepteren of weigeren in het beheerderspaneel.',
         ],
         'general' => [
             'hello' => 'Hi!',
