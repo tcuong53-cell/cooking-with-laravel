@@ -103,6 +103,12 @@ return [
             'line_2' => 'Reason: :reason',
             'line_3' => 'Your account has been deleted from our system.',
         ],
+        'admin_waitinglist_signup' => [
+            'subject' => 'New waitinglist signup on :app',
+            'line_1' => 'A new user has signed up for the waitinglist: :name (:email).',
+            'action' => 'Manage waitinglist',
+            'line_2' => 'You can accept or deny this user in the admin panel.',
+        ],
         'general' => [
             'hello' => 'Hello!',
             'regards' => 'Regards,',

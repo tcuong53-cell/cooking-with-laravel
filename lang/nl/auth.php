@@ -103,6 +103,12 @@ return [
             'line_2' => 'Reden: :reason',
             'line_3' => 'Je account is verwijderd uit ons systeem.',
         ],
+        'admin_waitinglist_signup' => [
+            'subject' => 'Nieuwe aanmelding voor de wachtlijst op :app',
+            'line_1' => 'Een nieuwe gebruiker heeft zich aangemeld voor de wachtlijst: :name (:email).',
+            'action' => 'Beheer wachtlijst',
+            'line_2' => 'Je kunt deze gebruiker accepteren of weigeren in het beheerderspaneel.',
+        ],
         'general' => [
             'hello' => 'Hi!',
             'regards' => 'Groeten,',
