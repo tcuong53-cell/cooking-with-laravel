@@ -43,7 +43,7 @@ return [
 
     'waitinglist_registration_successful' => 'Thanks for signing up! You have been added to our waitinglist. We will send you an email when your account is activated.',
     'waitinglist_not_activated' => 'Your account is still on the waitinglist. You will receive an email when your account is activated.',
-    'early_access_description' => 'This website is in active development. You can get early access by signing up for the waitinglist.',
+    'early_access_description' => ':app is in active development. You can get early access by signing up for the waitinglist.',
 
     'forgot_password' => [
         'title' => 'Forgot Password',

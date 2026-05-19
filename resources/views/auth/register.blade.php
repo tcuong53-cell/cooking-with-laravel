@@ -18,7 +18,7 @@
                     <div
                         class="mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-center text-sm text-amber-800"
                     >
-                        <p>{{ __("auth.early_access_description") }}</p>
+                        <p class="mb-0">{{ __("auth.early_access_description", ['app' => config("app.name")]) }}</p>
                     </div>
                 @endif
 
