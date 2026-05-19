@@ -40,8 +40,8 @@ return [
     'welcome_back' => 'Welkom terug!',
     'already_registered_text' => 'Ben je al geregistreerd? Log dan in en begin direct met het verzamelen en koken van je favoriete gerechten.',
     'registration_successful' => 'Bedankt voor je registratie! We hebben je een verificatie-e-mail gestuurd. Je kan aan de slag zodra je je e-mailadres hebt geverifieerd.',
-    'waitinglist_registration_successful' => 'Bedankt voor het aanmelden! Je bent toegevoegd aan onze wachtlijst. We sturen je een e-mail zodra je account geactiveerd wordt.',
-    'waitinglist_not_activated' => 'Je account staat nog op de wachtlijst. Je ontvangt een e-mail zodra je account geactiveerd wordt.',
+    'waitinglist_registration_successful' => 'Bedankt voor het aanmelden! Je bent toegevoegd aan onze wachtlijst. We sturen je een e-mail zodra je account is geactiveerd.',
+    'waitinglist_not_activated' => 'Je account staat nog op de wachtlijst. Je ontvangt een e-mail zodra je account is geactiveerd.',
     'early_access_description' => ':app is in actieve ontwikkeling. Je kunt vroegtijdige toegang krijgen door je te registreren voor de wachtlijst.',
 
     'forgot_password' => [
